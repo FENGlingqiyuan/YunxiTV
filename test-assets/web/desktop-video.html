@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>CCTV 风格电脑网页 · 自动全屏测试</title>
+  <style>
+    html, body { margin: 0; padding: 0; background: #0b0e12; color: #eef5fa; font-family: sans-serif; min-width: 1280px; }
+    .topbar { position: fixed; top: 0; left: 0; right: 0; height: 88px; z-index: 99999; background: #15191f; border-bottom: 1px solid #303842; box-sizing: border-box; padding: 0 34px; display: flex; align-items: center; gap: 28px; font-size: 20px; }
+    .topbar .logo { color: #ff4b56; font-weight: 800; font-size: 28px; margin-right: 12px; }
+    .topbar .nav { display: flex; gap: 24px; color: #e6edf4; }
+    .subbar { position: sticky; top: 88px; height: 58px; z-index: 99998; background: #1c232b; color: #b9cad8; box-sizing: border-box; padding: 0 34px; display: flex; align-items: center; gap: 30px; font-size: 18px; }
+    .spacer { height: 166px; }
+    .page { width: 1200px; margin: 0 auto; display: flex; gap: 22px; padding-top: 16px; }
+    .main { width: 852px; }
+    .player-shell { position: relative; z-index: 40; transform: translateZ(0); overflow: hidden; border-radius: 8px; background: #000; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+    .player-inner { filter: drop-shadow(0 0 0 transparent); isolation: isolate; contain: paint; }
+    video { display: block; width: 100%; height: 479px; background: #000; object-fit: fill; }
+    .info { padding: 18px 4px; }
+    .info h1 { font-size: 28px; margin: 0 0 10px; }
+    .info p { color: #9eb5c5; font-size: 17px; line-height: 1.7; margin: 0; }
+    .side { width: 326px; }
+    .panel { background: #15212c; border: 1px solid #2a4355; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .panel h3 { margin: 0 0 10px; color: #38e0c4; font-size: 20px; }
+    .panel p, .panel li { color: #b5cad9; line-height: 1.75; font-size: 16px; }
+    .panel li { margin-bottom: 6px; }
+    .footer { width: 1200px; margin: 22px auto 30px; padding: 20px; background: #142b3a; border-radius: 12px; text-align: center; color: #9eb5c5; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo">CCTV.</span>
+    <div class="nav"><span>首页</span><span>时政</span><span>新闻</span><span>评论</span><span>视频</span><span>财经</span><span>体育</span><span>教育</span><span>熊猫</span><span>直播中国</span><span>4K</span><span>CCTV.直播</span></div>
+  </header>
+  <div class="subbar"><span>地方</span><span>乡村振兴</span><span>生态</span><span>一带一路</span><span>央博</span><span>文化</span><span>旅游</span><span>科普</span><span>健康</span><span>乐龄</span><span>阅读</span><span>艺术</span><span>数智</span></div>
+  <div class="spacer"></div>
+  <div class="page">
+    <main class="main">
+      <div class="player-shell">
+        <div class="player-inner">
+          <video id="video" src="../media/sample2.mp4" controls muted playsinline autoplay preload="auto"></video>
+        </div>
+      </div>
+      <div class="info">
+        <h1>CCTV.节目官网 · 直播回看（电脑网页测试）</h1>
+        <p>这个页面刻意使用了固定定位页头、粘性栏目条、带 transform / contain 的播放器外层容器和高 z-index 导航，用来复现“自动全屏后网页菜单还在”的问题。开启自动全屏后，开始播放的视频应盖住全部网页内容。</p>
+      </div>
+      <div class="panel">
+        <h3>页面参数</h3>
+        <p id="params"></p>
+      </div>
+    </main>
+    <aside class="side">
+      <div class="panel"><h3>热门节目</h3><ul><li>新闻联播</li><li>焦点访谈</li><li>山水间的家</li><li>航拍中国</li></ul></div>
+      <div class="panel"><h3>频道列表</h3><ul><li>CCTV-1 综合</li><li>CCTV-2 财经</li><li>CCTV-5 体育</li><li>CCTV-13 新闻</li></ul></div>
+    </aside>
+  </div>
+  <div class="footer">页面底部 · 退出自动全屏后，顶部菜单、右侧栏和这里都会恢复</div>
+  <script>
+    var v = document.getElementById('video');
+    function playIt() { try { v.play().catch(function () {}); } catch (e) {} }
+    v.addEventListener('canplay', playIt);
+    setTimeout(playIt, 300);
+    setTimeout(playIt, 1100);
+    function params() {
+      document.getElementById('params').textContent = 'UA: ' + (navigator.userAgent.indexOf('Windows') >= 0 ? 'Windows 桌面' : '移动') + ' · 视口: ' + window.innerWidth + ' × ' + window.innerHeight;
+    }
+    params();
+    window.addEventListener('resize', params);
+    setInterval(params, 700);
+  </script>
+</body>
+</html>

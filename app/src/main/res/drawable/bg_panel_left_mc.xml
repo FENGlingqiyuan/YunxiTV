@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="0" android:startColor="?attr/yxPanelStart" android:endColor="?attr/yxPanelEnd" />
+            <corners android:radius="?attr/yxCornerPanel" />
+            <stroke android:width="2dp" android:color="?attr/yxOutline" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_mc_pixels" />
+    <item
+        android:width="240dp"
+        android:height="240dp"
+        android:gravity="bottom|start"
+        android:drawable="@drawable/ic_creeper_watermark" />
+</layer-list>

@@ -1,0 +1,5 @@
+Runtime translation dictionaries for Yunxi TV.
+
+Files in this directory map Simplified Chinese runtime strings to target languages:
+  {"exact": {"source": "translation"}, "patterns": [{"zh": "「{0}」还是空的", "tr": "..."}]}
+zh-CN needs no file and is the source language.

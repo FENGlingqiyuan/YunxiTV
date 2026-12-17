@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Runtime palette attributes. ThemeOverlay.Yunxi.Color* styles replace these. -->
+    <attr name="yxAccent" format="color" />
+    <attr name="yxOnAccent" format="color" />
+    <attr name="yxAccentContainer" format="color" />
+    <attr name="yxAccentGlow" format="color" />
+    <attr name="yxOutline" format="color" />
+    <attr name="yxDivider" format="color" />
+    <attr name="yxButtonBg" format="color" />
+    <attr name="yxButtonSoft" format="color" />
+    <attr name="yxPanelStart" format="color" />
+    <attr name="yxPanelEnd" format="color" />
+    <attr name="yxCard" format="color" />
+    <attr name="yxCardSoft" format="color" />
+    <attr name="yxInputBg" format="color" />
+    <attr name="yxHudBg" format="color" />
+    <attr name="yxEdgeBg" format="color" />
+    <attr name="yxSpeedMenuBg" format="color" />
+    <attr name="yxDialogBg" format="color" />
+    <attr name="yxChipBg" format="color" />
+    <attr name="yxOnboardingStart" format="color" />
+    <attr name="yxOnboardingCenter" format="color" />
+    <attr name="yxOnboardingEnd" format="color" />
+    <attr name="yxRootBg" format="color" />
+
+    <attr name="yxCornerButton" format="dimension" />
+    <attr name="yxCornerCard" format="dimension" />
+    <attr name="yxCornerPanel" format="dimension" />
+    <attr name="yxCornerSmall" format="dimension" />
+    <attr name="yxCornerPill" format="dimension" />
+    <attr name="yxCornerDialog" format="dimension" />
+    <attr name="yxCornerInput" format="dimension" />
+    <attr name="yxCornerBadge" format="dimension" />
+    <attr name="yxCornerHud" format="dimension" />
+
+    <attr name="yxOnboardingBackground" format="reference" />
+    <attr name="yxPanelLeftBackground" format="reference" />
+    <attr name="yxPanelRightBackground" format="reference" />
+</resources>

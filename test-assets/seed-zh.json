@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "lastSectionId": "sec-liaoning",
+  "settings": {
+    "resolutionHeight": 0,
+    "aspectRatio": "fit",
+    "allowWebTouch": false,
+    "autoReconnect": true
+  },
+  "sections": [
+    {
+      "id": "sec-liaoning",
+      "name": "辽宁频道",
+      "kind": "CHANNELS",
+      "folder": "",
+      "items": [
+        {"id": "ln-tv", "name": "辽宁卫视", "kind": "LIVE", "url": "http://127.0.0.1:8765/hls/master.m3u8", "web": {"desktopMode": false, "autoFullscreen": false}},
+        {"id": "ln-news-web", "name": "新闻网页", "kind": "WEB", "url": "http://127.0.0.1:8765/web/info.html", "web": {"desktopMode": false, "autoFullscreen": false}},
+        {"id": "ln-video-web", "name": "视频网页", "kind": "WEB", "url": "http://127.0.0.1:8765/web/video.html", "web": {"desktopMode": false, "autoFullscreen": true}},
+        {"id": "ln-iframe-web", "name": "嵌入视频", "kind": "WEB", "url": "http://127.0.0.1:8765/web/iframe.html", "web": {"desktopMode": false, "autoFullscreen": true}},
+        {"id": "ln-us-web", "name": "桌面网页", "kind": "WEB", "url": "http://127.0.0.1:8765/web/info.html", "web": {"desktopMode": true, "autoFullscreen": false}}
+      ]
+    },
+    {
+      "id": "sec-usa",
+      "name": "美国频道",
+      "kind": "CHANNELS",
+      "folder": "",
+      "items": [
+        {"id": "us-news", "name": "美国新闻", "kind": "LIVE", "url": "http://127.0.0.1:8765/media/sample1.mp4", "web": {"desktopMode": false, "autoFullscreen": false}},
+        {"id": "us-web", "name": "美国资讯网页", "kind": "WEB", "url": "http://127.0.0.1:8765/web/plain.html", "web": {"desktopMode": false, "autoFullscreen": false}}
+      ]
+    },
+    {
+      "id": "sec-video",
+      "name": "我的视频",
+      "kind": "VIDEO_FOLDER",
+      "folder": "/storage/emulated/0/Movies/YunxiTest",
+      "items": []
+    },
+    {
+      "id": "sec-empty-video",
+      "name": "空文件夹",
+      "kind": "VIDEO_FOLDER",
+      "folder": "/storage/emulated/0/Movies/YunxiEmpty",
+      "items": []
+    }
+  ]
+}

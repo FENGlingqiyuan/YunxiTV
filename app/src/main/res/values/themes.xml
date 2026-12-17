@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Yunxi" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">#06211F</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="yxAccent">@color/accent</item>
+        <item name="yxOnAccent">#FF06211F</item>
+        <item name="yxAccentContainer">#FF193F41</item>
+        <item name="yxAccentGlow">#3A38E0C4</item>
+        <item name="yxOutline">#FF2D4C5E</item>
+        <item name="yxDivider">#FF1D3748</item>
+        <item name="yxButtonBg">#FF102837</item>
+        <item name="yxButtonSoft">#FF193645</item>
+        <item name="yxPanelStart">#FF0E2432</item>
+        <item name="yxPanelEnd">#FF081721</item>
+        <item name="yxCard">#FF0E202D</item>
+        <item name="yxCardSoft">#FF112A39</item>
+        <item name="yxInputBg">#FF091822</item>
+        <item name="yxHudBg">#EB10232F</item>
+        <item name="yxEdgeBg">#C20B1B27</item>
+        <item name="yxSpeedMenuBg">#F20B1B27</item>
+        <item name="yxDialogBg">#FF0C1E2B</item>
+        <item name="yxChipBg">#FF0F2634</item>
+        <item name="yxOnboardingStart">#FF0A222D</item>
+        <item name="yxOnboardingCenter">#FF07131C</item>
+        <item name="yxOnboardingEnd">#FF03090E</item>
+        <item name="yxRootBg">#FF050C13</item>
+        <item name="yxCornerButton">13dp</item>
+        <item name="yxCornerCard">20dp</item>
+        <item name="yxCornerPanel">28dp</item>
+        <item name="yxCornerSmall">12dp</item>
+        <item name="yxCornerPill">20dp</item>
+        <item name="yxCornerDialog">24dp</item>
+        <item name="yxCornerInput">12dp</item>
+        <item name="yxCornerBadge">10dp</item>
+        <item name="yxCornerHud">16dp</item>
+        <item name="yxOnboardingBackground">@drawable/bg_onboarding</item>
+        <item name="yxPanelLeftBackground">@drawable/bg_panel_left</item>
+        <item name="yxPanelRightBackground">@drawable/bg_panel_right</item>
+    </style>
+
+    <style name="Theme.Yunxi.Dialog" parent="Theme.Material3.Dark.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="android:colorBackground">@color/surface</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorPrimary">@color/accent</item>
+    </style>
+</resources>

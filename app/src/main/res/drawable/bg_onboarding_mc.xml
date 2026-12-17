@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:centerColor="?attr/yxOnboardingCenter"
+                android:endColor="?attr/yxOnboardingEnd"
+                android:startColor="?attr/yxOnboardingStart" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_mc_pixels" />
+    <item
+        android:width="340dp"
+        android:height="340dp"
+        android:gravity="bottom|end"
+        android:drawable="@drawable/ic_creeper_watermark" />
+</layer-list>

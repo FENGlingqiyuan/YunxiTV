@@ -1,0 +1,670 @@
+{
+  "exact": {
+    "0 个频道": "0 Kanäle",
+    "YUNXI TV  /  换台": "YUNXI TV  /  Kanalwechsel",
+    "YUNXI TV  /  控制台": "YUNXI TV  /  Steuerung",
+    "‹ 频道": "‹ Kanäle",
+    "上下滑仍可切换频道": "Nach oben/unten wischen wechselt weiterhin den Kanal",
+    "下次打开自动播放分区首个频道；上下滑换台。": "Beim nächsten Öffnen wird automatisch der erste Kanal des Bereichs abgespielt; nach oben/unten wischen wechselt den Kanal.",
+    "下次打开该网页，视频一开始播放就自动铺满屏幕；暂停或播放结束后自动还原。": "Beim nächsten Öffnen dieser Webseite füllt ein Video, sobald die Wiedergabe beginnt, automatisch den gesamten Bildschirm; bei Pause oder nach dem Ende wird das automatisch rückgängig gemacht.",
+    "云汐电视": "Yunxi TV",
+    "从 M3U 文件导入": "Aus M3U-Datei importieren",
+    "你的私人电视墙": "Deine persönliche TV-Wand",
+    "使用手机浏览器标识与移动端视口，适合移动版网页。": "Verwendet eine mobile Browser-Kennung und ein mobiles Ansichtsfenster – passend für mobile Webseiten.",
+    "使用桌面浏览器标识和 1280 宽视口，适合电脑版站点。": "Verwendet eine Desktop-Browser-Kennung und ein 1280 Pixel breites Ansichtsfenster – passend für Desktop-Webseiten.",
+    "例如：辽宁频道": "z. B.: Liaoning-Kanal",
+    "例如：辽宁频道（已有同名分区会直接追加）": "z. B.: Liaoning-Kanal (wird bei einem gleichnamigen Bereich direkt ergänzt)",
+    "保存即开播": "Speichern und sofort abspielen",
+    "保存并扫描": "Speichern & scannen",
+    "保存并播放": "Speichern & abspielen",
+    "保存设置": "Einstellungen speichern",
+    "允许触摸网页": "Touchbedienung für Webseiten erlauben",
+    "先给分区起个名字，再往里面添加直播源或网页。": "Gib dem Bereich zuerst einen Namen und füge danach Live-Quellen oder Webseiten hinzu.",
+    "全部测速": "Alle testen",
+    "共 0 个可测源": "0 testbare Quellen",
+    "关闭": "Schließen",
+    "关闭后网页只可观看，整屏都用于点击两侧和上下滑换台；开启后整屏交给网页，只有两个悬浮按钮会打开侧边页。": "Aus: Webseiten sind nur zum Ansehen; Tippen auf die beiden Bildschirmränder und Wischen nach oben/unten wechselt den Kanal. An: Die Webseite erhält die gesamte Fläche; nur die beiden schwebenden Schaltflächen öffnen die Seitenleisten.",
+    "关闭测速": "Geschwindigkeitstest schließen",
+    "关闭设置": "Einstellungen schließen",
+    "关闭频道页": "Kanalseite schließen",
+    "分区 · 1/3": "Bereich · 1/3",
+    "分区名 文件夹路径": "Bereichsname Ordnerpfad",
+    "分区名称": "Bereichsname",
+    "分区管理": "Bereichsverwaltung",
+    "分区还是空的\n点击下方按钮添加直播源或网页": "Bereich ist noch leer\nTippe auf die Schaltfläche unten, um Live-Quellen oder Webseiten hinzuzufügen",
+    "分辨率": "Auflösung",
+    "创建分区": "Bereich erstellen",
+    "取消": "Abbrechen",
+    "只作用于直播与本地视频，网页由页面自身排版决定。": "Gilt nur für Live-Streams und lokale Videos; Webseiten gestalten ihr Layout selbst.",
+    "填写分区名，再按“频道名 链接”粘贴，每行一个频道。保存后内容会自动保存在本机。": "Bereichsnamen eingeben und dann nach dem Schema „Kanalname Link“ einfügen, ein Kanal pro Zeile. Nach dem Speichern werden die Inhalte automatisch lokal gespeichert.",
+    "多清晰度直播源的画质上限；单清晰度直播源与本地视频按原画质播放。": "Qualitätslimit für Live-Quellen mit mehreren Auflösungen; Live-Quellen mit einer Auflösung und lokale Videos werden in Originalqualität abgespielt.",
+    "存储与关于": "Speicher & Info",
+    "尚未测试": "Noch nicht getestet",
+    "建分区，再填频道": "Bereich erstellen, dann Kanäle hinzufügen",
+    "开启后，整个网页都可以点按、滚动和操作播放器；只有悬浮的「频道」和「设置」两个按钮会打开对应页面。此时上下滑交给网页自身，不再触发换台。": "Wenn aktiviert, kann man die gesamte Webseite antippen, scrollen und den Player bedienen; nur die beiden schwebenden Schaltflächen „Kanäle“ und „Einstellungen“ öffnen die jeweilige Seite. Das Wischen nach oben/unten geht dann an die Webseite selbst und wechselt keinen Kanal mehr.",
+    "开始添加内容": "Inhalte hinzufügen",
+    "当前分区": "Aktueller Bereich",
+    "当前分区只有本地视频，无需测速。\n添加直播源或网页后，可以在这里测试连接质量。": "Der aktuelle Bereich enthält nur lokale Videos – kein Test nötig.\nNachdem du Live-Quellen oder Webseiten hinzugefügt hast, kannst du hier die Verbindungsqualität testen.",
+    "我的分区": "Meine Bereiche",
+    "我的视频 /storage/emulated/0/Movies\n纪录片 /storage/emulated/0/Documents/纪录片": "Meine Videos /storage/emulated/0/Movies\nDokumentationen /storage/emulated/0/Documents/纪录片",
+    "所有配置仅保存在本机 · 无需注册账号": "Alle Einstellungen werden nur lokal gespeichert · Kein Konto erforderlich",
+    "手机方式": "Mobil-Modus",
+    "打开设置页": "Einstellungen öffnen",
+    "打开频道与分区页": "Kanäle & Bereiche öffnen",
+    "把世界，\n投到眼前。": "Die Welt,\nauf deinen Bildschirm.",
+    "授权读取设备文件": "Gerätedateizugriff erlauben",
+    "提示：用“选择文件夹”授权后无需额外权限，重启应用后也能读取；手动填写的设备路径可能需要“所有文件访问”权限。": "Hinweis: Nach der Freigabe über „Ordner auswählen“ sind keine zusätzlichen Berechtigungen nötig; der Zugriff bleibt auch nach einem Neustart der App erhalten. Manuell eingegebene Gerätepfade benötigen eventuell die Berechtigung „Zugriff auf alle Dateien“.",
+    "播放或暂停": "Abspielen oder pausieren",
+    "操作": "Aktion",
+    "数据只保存在本机": "Daten werden nur lokal gespeichert",
+    "新建分区": "Neuer Bereich",
+    "更多操作": "Weitere Aktionen",
+    "本地视频": "Lokales Video",
+    "正在连接…": "Verbindung wird hergestellt…",
+    "每行填一个视频分区：先写分区名，空一格后写文件夹路径。保存后会扫描该文件夹及其子文件夹里的视频，像频道一样播放。": "Pro Zeile ein Videobereich: Zuerst den Bereichsnamen schreiben, dann ein Leerzeichen und den Ordnerpfad. Nach dem Speichern werden die Videos in diesem Ordner und seinen Unterordnern gescannt und wie Kanäle abgespielt.",
+    "测延迟、下载速度，支持单个或全部源": "Latenz und Downloadrate messen – für eine oder alle Quellen",
+    "测试当前": "Aktuelles testen",
+    "测速": "Testen",
+    "测量到服务器的响应延迟与下载速度。HLS 直播源会先取播放列表，再测其中一个视频分片；测速会短暂消耗少量流量。": "Misst die Antwortzeit zum Server und die Downloadgeschwindigkeit. Bei HLS-Live-Quellen wird zuerst die Playlist geladen und dann ein Videosegment getestet; der Geschwindigkeitstest verbraucht kurzzeitig etwas Datenvolumen.",
+    "浏览方式": "Browser-Modus",
+    "添加内容  /  直播源": "Inhalte hinzufügen  /  Live-Quelle",
+    "添加内容  /  视频分区": "Inhalte hinzufügen  /  Videobereich",
+    "添加直播源": "Live-Quelle hinzufügen",
+    "添加直播源、网页，或挂载一个本地视频文件夹。": "Füge Live-Quellen oder Webseiten hinzu oder binde einen lokalen Videoordner ein.",
+    "添加网页": "Webseite hinzufügen",
+    "添加视频分区": "Videobereich hinzufügen",
+    "清空全部频道与分区": "Alle Kanäle und Bereiche löschen",
+    "电影 /storage/emulated/0/Movies\n纪录片 /storage/emulated/0/Documents/纪录片": "Filme /storage/emulated/0/Movies\nDokumentationen /storage/emulated/0/Documents/纪录片",
+    "电脑方式": "Desktop-Modus",
+    "画面与播放": "Bild & Wiedergabe",
+    "画面比例": "Seitenverhältnis",
+    "直播断开时自动重试": "Bei Abbruch der Live-Verbindung automatisch erneut versuchen",
+    "直播源": "Live-Quelle",
+    "直播源测速中心": "Geschwindigkeitstest für Live-Quellen",
+    "确定": "OK",
+    "确定要执行这个操作吗？": "Möchtest du diese Aktion ausführen?",
+    "确认操作": "Aktion bestätigen",
+    "示例  /  分区名 + 空格 + 文件夹路径": "Beispiel  /  Bereichsname + Leerzeichen + Ordnerpfad",
+    "管理": "Verwalten",
+    "管理当前分区": "Aktuellen Bereich verwalten",
+    "粘贴或导入": "Einfügen oder importieren",
+    "网络工具": "Netzwerktools",
+    "网络短暂抖动时自动重连一次，不跳过当前频道。": "Bei kurzen Netzwerkstörungen wird einmal automatisch neu verbunden – der aktuelle Kanal wird nicht übersprungen.",
+    "网络诊断": "Netzwerkdiagnose",
+    "网页、M3U 列表、视频文件夹也支持": "Webseiten, M3U-Listen und Videoordner werden ebenfalls unterstützt",
+    "网页名称": "Webseiten-Name",
+    "网页浏览": "Webseiten-Ansicht",
+    "网页设置": "Webseiten-Einstellungen",
+    "自动全屏放大网页视频": "Webseiten-Videos automatisch im Vollbild vergrößern",
+    "自动放大视频": "Videos automatisch vergrößern",
+    "视频分区": "Videobereich",
+    "视频标题": "Videotitel",
+    "设置": "Einstellungen",
+    "设置 ›": "Einstellungen ›",
+    "请检查网络或直播源地址": "Bitte prüfe das Netzwerk oder die Adresse der Live-Quelle",
+    "读取 M3U 文件": "M3U-Datei lesen",
+    "输入格式  /  每行一个": "Eingabeformat  /  Eine pro Zeile",
+    "辽宁卫视   https://example.com/live.m3u8\n美国新闻   https://example.com/news.m3u8": "Liaoning TV   https://example.com/live.m3u8\nUS-Nachrichten   https://example.com/news.m3u8",
+    "辽宁频道、美国频道…直播源与网页可混放同一分区。": "Liaoning-Kanal, US-Kanal … Live-Quellen und Webseiten können im selben Bereich gemischt werden.",
+    "这个分区还是空的": "Dieser Bereich ist noch leer",
+    "这个直播源暂时无法播放": "Diese Live-Quelle kann derzeit nicht abgespielt werden",
+    "这里还没有频道。粘贴直播源与网页，或挂载本地视频文件夹，三步搭好专属电视墙。": "Hier gibt es noch keine Kanäle. Füge Live-Quellen und Webseiten ein oder binde einen lokalen Videoordner ein – in drei Schritten zu deiner eigenen TV-Wand.",
+    "退出网页全屏": "Webseiten-Vollbild beenden",
+    "适用于使用标准 HTML5 视频的直播与点播网页。若网页使用 DRM 加密或纯 Canvas 自定义播放器，自动放大可能不可用。": "Geeignet für Live- und On-Demand-Webseiten mit Standard-HTML5-Videos. Bei DRM-verschlüsselten Seiten oder reinen Canvas-Playern ist die automatische Vergrößerung eventuell nicht verfügbar.",
+    "选择文件夹并填入": "Ordner auswählen und eintragen",
+    "选择要执行的操作": "Aktion auswählen",
+    "重新连接": "Erneut verbinden",
+    "频道、分区与设置保存在应用私有目录，不会上传到云端；卸载应用会一并移除。": "Kanäle, Bereiche und Einstellungen werden im privaten App-Verzeichnis gespeichert und nicht in die Cloud hochgeladen; beim Deinstallieren der App werden sie entfernt.",
+    "频道与分区": "Kanäle & Bereiche",
+    "频道列表  /  每行一个": "Kanalliste  /  Eine pro Zeile",
+    "频道名 + 链接，每行一条；也可读取 M3U 或视频文件夹。": "Kanalname + Link, einer pro Zeile; M3U-Dateien oder Videoordner werden ebenfalls unterstützt.",
+    "频道名 直播源链接，也支持 M3U 内容": "Kanalname Live-Quellen-Link; M3U-Inhalte werden ebenfalls unterstützt",
+    "频道名称": "Kanalname",
+    "首次使用 · 三步开播": "Erste Schritte · In drei Schritten startklar",
+    "＋ 新建分区": "＋ Neuer Bereich",
+    "＋ 添加直播源": "＋ Live-Quelle hinzufügen",
+    "＋ 添加网页": "＋ Webseite hinzufügen",
+    "＋ 直播源": "＋ Live-Quelle",
+    "＋ 网页": "＋ Webseite",
+    "从下方按钮开始添加内容": "Füge Inhalte über die Schaltflächen unten hinzu",
+    "从下方添加直播源、网页或视频分区": "Füge unten Live-Quellen, Webseiten oder Videobereiche hinzu",
+    "清空全部频道与分区？": "Alle Kanäle und Bereiche löschen?",
+    " · 自动全屏": " · Automatischer Vollbildmodus",
+    "HTTPS 证书校验失败": "HTTPS-Zertifikatsprüfung fehlgeschlagen",
+    "。请检查网页地址，或稍后重试。": "Bitte prüfe die Webseiten-Adresse oder versuche es später erneut.",
+    "（错误码 ": " (Fehlercode ",
+    "一般": "Mittel",
+    "上移频道": "Kanal nach oben",
+    "下移频道": "Kanal nach unten",
+    "不支持的网页协议": "Nicht unterstütztes Webseiten-Protokoll",
+    "优秀": "Sehr gut",
+    "保存修改": "Änderungen speichern",
+    "保存名称": "Namen speichern",
+    "修改已保存并重新加载": "Änderungen gespeichert und neu geladen",
+    "修改频道名称或链接。若修改了当前正在播放的条目，保存后会立即重新加载。": "Ändere den Kanalnamen oder den Link. Wenn der gerade laufende Eintrag geändert wird, lädt er nach dem Speichern sofort neu.",
+    "先给分区起个名字，再往里面添加直播源或网页。网页与直播源可以放在同一个分区。": "Gib dem Bereich zuerst einen Namen und füge danach Live-Quellen oder Webseiten hinzu. Webseiten und Live-Quellen können im selben Bereich liegen.",
+    "全部清空": "Alles löschen",
+    "分区上移": "Bereich nach oben",
+    "分区下移": "Bereich nach unten",
+    "分区内的频道记录会一并删除，直播源服务器不会受影响。此操作无法撤销。": "Die Kanaleinträge des Bereichs werden ebenfalls gelöscht; die Server der Live-Quellen bleiben unberührt. Dies kann nicht rückgängig gemacht werden.",
+    "分区名称不能超过 40 个字": "Der Bereichsname darf höchstens 40 Zeichen lang sein",
+    "分区名称不能超过 40 个字。": "Der Bereichsname darf höchstens 40 Zeichen lang sein.",
+    "分区管理  /  新建": "Bereichsverwaltung  /  Neu",
+    "分区管理  /  重命名": "Bereichsverwaltung  /  Umbenennen",
+    "分区里的所有直播源和网页记录会被移除，分区本身保留。源服务器和本地文件不会受影响。此操作无法撤销。": "Alle Live-Quellen- und Webseiten-Einträge im Bereich werden entfernt; der Bereich selbst bleibt erhalten. Quellserver und lokale Dateien bleiben unberührt. Dies kann nicht rückgängig gemacht werden.",
+    "删除": "Löschen",
+    "删除分区": "Bereich löschen",
+    "删除这个频道": "Diesen Kanal löschen",
+    "只会移除这个视频分区及其频道记录，设备里的视频文件不会被删除。此操作无法撤销。": "Nur dieser Videobereich und seine Kanaleinträge werden entfernt; die Videodateien auf dem Gerät werden nicht gelöscht. Dies kann nicht rückgängig gemacht werden.",
+    "可以点击“重新打开”再试一次，或切换到其他视频。": "Tippe auf „Erneut öffnen“, um es noch einmal zu versuchen, oder wechsle zu einem anderen Video.",
+    "可以点击“重新连接”再试一次，或切换到其他频道。": "Tippe auf „Erneut verbinden“, um es noch einmal zu versuchen, oder wechsle zu einem anderen Kanal.",
+    "可能需要登录或鉴权，也可能是链接已过期": "Möglicherweise ist eine Anmeldung oder Autorisierung nötig, oder der Link ist abgelaufen.",
+    "填写分区名，再按“频道名 直播源链接”粘贴，每行一个频道。保存后会自动保存在本机。": "Bereichsnamen eingeben und dann nach dem Schema „Kanalname Live-Quellen-Link“ einfügen, ein Kanal pro Zeile. Nach dem Speichern wird alles automatisch lokal gespeichert.",
+    "填写分区名，再按“频道名 网页地址”粘贴，每行一个。网页会与直播源一起出现在分区里。": "Bereichsnamen eingeben und dann nach dem Schema „Kanalname Webseiten-Adresse“ einfügen, eine Webseite pro Zeile. Webseiten erscheinen zusammen mit Live-Quellen im Bereich.",
+    "尚未测试 · 点击右侧“测速”开始": "Noch nicht getestet · Tippe rechts auf „Testen“, um zu starten",
+    "已取消测速，点击右侧按钮可以重试": "Test abgebrochen. Über die Schaltfläche rechts kannst du es erneut versuchen.",
+    "已经有同名分区了，请换一个名字": "Ein Bereich mit diesem Namen existiert bereits. Bitte wähle einen anderen Namen.",
+    "当前是本地视频或还没有选中频道，无需测速": "Aktuell läuft ein lokales Video oder es ist kein Kanal ausgewählt – kein Test nötig.",
+    "当前频道尚未保存到分区，请先保存后再测速": "Der aktuelle Kanal ist noch nicht im Bereich gespeichert. Bitte zuerst speichern und dann testen.",
+    "所有直播源、网页、视频分区与分区设置都会被移除；设备里的视频文件不会被删除。此操作无法撤销。": "Alle Live-Quellen, Webseiten, Videobereiche und Bereichseinstellungen werden entfernt; die Videodateien auf dem Gerät werden nicht gelöscht. Dies kann nicht rückgängig gemacht werden.",
+    "手机浏览": "Mobile Ansicht",
+    "找不到直播源": "Live-Quelle nicht gefunden",
+    "找不到网页服务器": "Webserver nicht gefunden",
+    "找不到这个视频文件": "Diese Videodatei wurde nicht gefunden",
+    "拉伸铺满": "Strecken",
+    "播放列表里没有找到视频分片": "Kein Videosegment in der Playlist gefunden",
+    "文件可能已损坏，或容器格式不受支持。": "Die Datei ist möglicherweise beschädigt oder das Containerformat wird nicht unterstützt.",
+    "文件可能已被移动、重命名或删除，请在频道页重新扫描文件夹。": "Die Datei wurde möglicherweise verschoben, umbenannt oder gelöscht. Bitte scanne den Ordner auf der Kanalseite erneut.",
+    "文件太大（上限 2 MB），请精简 M3U 文件后再导入": "Die Datei ist zu groß (max. 2 MB). Bitte kürze die M3U-Datei und importiere sie erneut.",
+    "文件夹": "Ordner",
+    "文件夹不可用": "Ordner nicht verfügbar",
+    "文件夹不可用\n点右上角管理重新选择或重新扫描": "Ordner nicht verfügbar\nTippe oben rechts auf „Verwalten“, um neu auszuwählen oder zu scannen",
+    "文件夹路径格式不正确": "Ungültiges Format des Ordnerpfads",
+    "文件夹里没有找到视频\n点右上角管理重新选择或重新扫描": "Keine Videos im Ordner gefunden\nTippe oben rechts auf „Verwalten“, um neu auszuwählen oder zu scannen",
+    "文件夹里还没有视频": "Im Ordner sind noch keine Videos",
+    "新建频道分区": "Neuen Kanalbereich erstellen",
+    "新的名字会立即显示在频道列表与频道页中，分区内容不会改变。": "Der neue Name wird sofort in der Kanalliste und auf der Kanalseite angezeigt; der Inhalt des Bereichs bleibt unverändert.",
+    "新闻网页 https://example.com/news": "Nachrichten-Webseite https://example.com/news",
+    "新闻网页 https://example.com/news\n少儿网页 https://example.com/kids": "Nachrichten-Webseite https://example.com/news\nKinder-Webseite https://example.com/kids",
+    "无法打开这个文件": "Diese Datei kann nicht geöffnet werden",
+    "无法解析域名": "Domainname kann nicht aufgelöst werden",
+    "无法解析这个链接，请检查是否完整": "Dieser Link kann nicht aufgelöst werden. Bitte prüfe, ob er vollständig ist.",
+    "无法读取视频文件夹": "Videoordner kann nicht gelesen werden",
+    "无法读取这个文件夹。请点击“授权读取设备文件”后重试，或改用“选择文件夹”。": "Dieser Ordner kann nicht gelesen werden. Bitte tippe auf „Gerätedateizugriff erlauben“ und versuche es erneut oder verwende „Ordner auswählen“.",
+    "无法读取这个视频": "Dieses Video kann nicht gelesen werden",
+    "无法连接到直播源": "Verbindung zur Live-Quelle fehlgeschlagen",
+    "无法连接到网页": "Verbindung zur Webseite fehlgeschlagen",
+    "暂无可测速的直播源或网页": "Derzeit keine testbaren Live-Quellen oder Webseiten vorhanden",
+    "服务器在限定时间内没有响应，请检查链接或当前网络": "Der Server hat nicht innerhalb der vorgegebenen Zeit geantwortet. Bitte prüfe den Link oder das aktuelle Netzwerk.",
+    "服务器或文件在限定时间内没有响应，请检查网络后重试。": "Server oder Datei haben nicht innerhalb der vorgegebenen Zeit geantwortet. Bitte prüfe das Netzwerk und versuche es erneut.",
+    "服务器拒绝了请求": "Der Server hat die Anfrage abgelehnt",
+    "服务器拒绝连接或网络不可达": "Der Server hat die Verbindung abgelehnt oder das Netzwerk ist nicht erreichbar",
+    "服务器暂时不可用，请稍后再试": "Der Server ist vorübergehend nicht verfügbar. Bitte versuche es später erneut.",
+    "服务器暂时限制了访问，请稍后再测": "Der Server hat den Zugriff vorübergehend eingeschränkt. Bitte teste später erneut.",
+    "服务器没有发送视频数据，直播源可能暂时不可用": "Der Server hat keine Videodaten gesendet; die Live-Quelle ist möglicherweise vorübergehend nicht verfügbar.",
+    "服务器返回 404，请检查链接地址是否仍然有效。": "Der Server antwortet mit 404. Bitte prüfe, ob die Linkadresse noch gültig ist.",
+    "未命名网页": "Unbenannte Webseite",
+    "未命名视频": "Unbenanntes Video",
+    "未命名频道": "Unbenannter Kanal",
+    "未知": "Unbekannt",
+    "未知错误": "Unbekannter Fehler",
+    "未设置文件夹": "Kein Ordner festgelegt",
+    "本地视频播放出错": "Fehler beim Abspielen des lokalen Videos",
+    "正在打开本地视频…": "Lokales Video wird geöffnet…",
+    "正在打开网页…": "Webseite wird geöffnet…",
+    "正在测速，请稍候…": "Test läuft, bitte warten…",
+    "正在缓冲直播源…": "Live-Quelle wird gepuffert…",
+    "正在缓冲视频…": "Video wird gepuffert…",
+    "正在连接直播源…": "Verbindung zur Live-Quelle wird hergestellt…",
+    "正在重新加载网页…": "Webseite wird neu geladen…",
+    "正在重新打开视频…": "Video wird erneut geöffnet…",
+    "正在重新连接直播源…": "Verbindung zur Live-Quelle wird erneut hergestellt…",
+    "每行：频道名 直播源链接（空格或 | 分隔；也支持粘贴 M3U 内容）": "Pro Zeile: Kanalname Live-Quellen-Link (durch Leerzeichen oder | getrennt; M3U-Inhalte können ebenfalls eingefügt werden)",
+    "每行：频道名 网页地址（空格或 | 分隔；仅支持 HTTP / HTTPS）": "Pro Zeile: Kanalname Webseiten-Adresse (durch Leerzeichen oder | getrennt; nur HTTP / HTTPS)",
+    "没有找到可添加的内容，请检查输入格式。": "Keine hinzufügbaren Inhalte gefunden. Bitte das Eingabeformat prüfen.",
+    "没有找到可添加的视频分区，请检查输入格式。": "Keine hinzufügbaren Videobereiche gefunden. Bitte das Eingabeformat prüfen.",
+    "没有获得文件读取权限": "Keine Leseberechtigung für Dateien erhalten",
+    "没有读取权限": "Kein Lesezugriff",
+    "没有这个文件夹的长期访问权限，请点击“重新选择文件夹”重新授权。": "Für diesen Ordner besteht kein dauerhafter Zugriff. Bitte tippe auf „Ordner erneut auswählen“, um den Zugriff neu zu erteilen.",
+    "测试中": "Wird getestet",
+    "测速失败": "Test fehlgeschlagen",
+    "测速已取消": "Test abgebrochen",
+    "测量到服务器的响应延迟与下载速度。HLS 直播源会先取播放列表，再测其中一个视频分片；测速会短暂消耗少量流量（每个源最多约 4 MB）。": "Misst die Antwortzeit zum Server und die Downloadgeschwindigkeit. Bei HLS-Live-Quellen wird zuerst die Playlist geladen und dann ein Videosegment getestet; der Geschwindigkeitstest verbraucht kurzzeitig etwas Datenvolumen (max. ca. 4 MB pro Quelle).",
+    "清空内容": "Inhalt löschen",
+    "清空分区内容": "Bereichsinhalt löschen",
+    "源返回了空内容": "Die Quelle hat keinen Inhalt geliefert",
+    "点左侧打开频道页，可以继续添加直播源、网页或视频": "Tippe links, um die Kanalseite zu öffnen und weitere Live-Quellen, Webseiten oder Videos hinzuzufügen",
+    "点左侧打开频道页，添加直播源或网页": "Tippe links, um die Kanalseite zu öffnen und Live-Quellen oder Webseiten hinzuzufügen",
+    "现在没有可清空的数据": "Derzeit sind keine Daten zum Löschen vorhanden.",
+    "电脑浏览": "Desktop-Ansicht",
+    "直播": "Live-Stream",
+    "直播分片返回了空内容": "Das Live-Segment hat keinen Inhalt geliefert",
+    "直播播放已结束": "Live-Stream beendet",
+    "直播源可能使用了设备不支持的编码（例如部分 HEVC / AV1 流）。": "Die Live-Quelle verwendet möglicherweise eine vom Gerät nicht unterstützte Codierung (z. B. einige HEVC- / AV1-Streams).",
+    "直播源播放出错": "Fehler beim Abspielen der Live-Quelle",
+    "直播源播放列表无法解析": "Die Playlist der Live-Quelle kann nicht analysiert werden",
+    "直播源服务器返回错误": "Der Server der Live-Quelle hat einen Fehler gemeldet",
+    "直播源格式无法播放": "Format der Live-Quelle kann nicht abgespielt werden",
+    "直播源没有正常响应": "Die Live-Quelle hat nicht ordnungsgemäß geantwortet",
+    "直播源测速仅支持 HTTP(S) 链接，RTSP 实时流无法用下载速度衡量": "Der Geschwindigkeitstest für Live-Quellen unterstützt nur HTTP(S)-Links; RTSP-Live-Streams lassen sich nicht über die Downloadrate messen.",
+    "直播连接中断，正在自动重连…": "Live-Verbindung unterbrochen – automatische Wiederverbindung läuft…",
+    "系统拒绝了文件夹访问权限，请改用“选择文件夹”重新授权。": "Das System hat den Ordnerzugriff verweigert. Bitte erteile die Berechtigung über „Ordner auswählen“ neu.",
+    "编辑名称和链接": "Name und Link bearbeiten",
+    "编辑时请保留且只保留一行“频道名 链接”。": "Beim Bearbeiten bitte genau eine Zeile „Kanalname Link“ beibehalten.",
+    "编辑直播源": "Live-Quelle bearbeiten",
+    "编辑网页": "Webseite bearbeiten",
+    "网页": "Webseite",
+    "网页 · ": "Webseite · ",
+    "网页仅支持 http:// 或 https:// 链接": "Für Webseiten werden nur Links mit http:// oder https:// unterstützt",
+    "网页加载超时": "Zeitüberschreitung beim Laden der Webseite",
+    "网页地址格式不正确": "Ungültiges Format der Webseiten-Adresse",
+    "网页安全连接失败": "Sichere Verbindung zur Webseite fehlgeschlagen",
+    "网页打开失败": "Webseite konnte nicht geöffnet werden",
+    "网页测速仅支持 HTTP(S) 链接": "Der Geschwindigkeitstest für Webseiten unterstützt nur HTTP(S)-Links",
+    "网页浏览与全屏设置": "Webseiten-Ansicht & Vollbildmodus",
+    "网页触摸已锁定 · 点右侧设置可开启「允许触摸网页」": "Webseiten-Touchbedienung gesperrt · Tippe rechts auf Einstellungen, um „Touchbedienung für Webseiten erlauben“ zu aktivieren",
+    "网页设置已保存": "Webseiten-Einstellungen gespeichert",
+    "网页设置已保存 · 自动全屏已开启": "Webseiten-Einstellungen gespeichert · Automatischer Vollbildmodus aktiviert",
+    "网页证书不受信任": "Das Webseiten-Zertifikat ist nicht vertrauenswürdig",
+    "网页重定向次数过多": "Zu viele Weiterleitungen der Webseite",
+    "自动": "Automatisch",
+    "良好": "Gut",
+    "裁切铺满": "Zuschneiden",
+    "视频可能使用了不支持的编码或过高的分辨率，请尝试其他文件。": "Das Video verwendet möglicherweise eine nicht unterstützte Codierung oder eine zu hohe Auflösung. Bitte versuche es mit einer anderen Datei.",
+    "视频文件夹": "Videoordner",
+    "视频文件夹 · 暂时不可用": "Videoordner · Derzeit nicht verfügbar",
+    "视频文件格式无法播放": "Das Videoformat kann nicht abgespielt werden",
+    "设备无法解码这个直播源": "Das Gerät kann diese Live-Quelle nicht decodieren",
+    "设备无法解码这个视频": "Das Gerät kann dieses Video nicht decodieren",
+    "请先填写分区名称，例如“辽宁频道”或“美国频道”。": "Bitte zuerst einen Bereichsnamen eingeben, z. B. „Liaoning-Kanal“ oder „US-Kanal“.",
+    "请填写分区名称": "Bitte einen Bereichsnamen eingeben",
+    "请按“分区名 文件夹路径”填写至少一行；也可以点击“选择文件夹并填入”。": "Bitte mindestens eine Zeile im Format „Bereichsname Ordnerpfad“ eingeben; alternativ auf „Ordner auswählen und eintragen“ tippen.",
+    "请检查直播源地址是否仍然有效": "Bitte prüfe, ob die Adresse der Live-Quelle noch gültig ist",
+    "请检查直播源域名是否正确，或确认设备已联网": "Bitte prüfe den Domainnamen der Live-Quelle oder ob das Gerät mit dem Internet verbunden ist",
+    "请检查网络是否可用，或确认直播源地址仍然有效。": "Bitte prüfe, ob das Netzwerk verfügbar ist, oder ob die Adresse der Live-Quelle noch gültig ist.",
+    "请检查网络连接或网页地址": "Bitte prüfe die Netzwerkverbindung oder die Webseiten-Adresse",
+    "请求过于频繁（HTTP 429）": "Zu viele Anfragen (HTTP 429)",
+    "请确认文件仍然存在，并且应用有读取该文件夹的权限。": "Bitte stelle sicher, dass die Datei noch vorhanden ist und die App Lesezugriff auf den Ordner hat.",
+    "请确认直播源地址安全可信": "Bitte stelle sicher, dass die Adresse der Live-Quelle sicher und vertrauenswürdig ist",
+    "请确认这是可播放的 .m3u8 直播源": "Bitte stelle sicher, dass dies eine abspielbare .m3u8-Live-Quelle ist",
+    "请确认这是可播放的 HLS / FLV / MP4 / RTSP 直播源。": "Bitte stelle sicher, dass dies eine abspielbare HLS / FLV / MP4 / RTSP-Live-Quelle ist.",
+    "请重新选择文件夹，或在视频分区里授权读取设备文件。": "Bitte wähle den Ordner erneut aus oder erlaube im Videobereich den Gerätedateizugriff.",
+    "读取视频超时": "Zeitüberschreitung beim Lesen des Videos",
+    "较慢": "Langsam",
+    "辽宁卫视 https://example.com/live.m3u8": "Liaoning TV https://example.com/live.m3u8",
+    "辽宁卫视 https://example.com/live.m3u8\n美国新闻 https://example.com/news.m3u8": "Liaoning TV https://example.com/live.m3u8\nUS-Nachrichten https://example.com/news.m3u8",
+    "返回内容不是有效的 HLS 播放列表": "Der zurückgegebene Inhalt ist keine gültige HLS-Playlist",
+    "还没有内容": "Noch keine Inhalte",
+    "还没有分区": "Noch keine Bereiche",
+    "还没有可播放的频道": "Noch keine abspielbaren Kanäle",
+    "还没有填写直播源内容。请按“频道名 直播源链接”每行一条粘贴。": "Noch kein Live-Quellen-Inhalt eingegeben. Bitte nach dem Schema „Kanalname Live-Quellen-Link“ eine Zeile pro Eintrag einfügen.",
+    "还没有填写网页内容。请按“频道名 网页地址”每行一条粘贴。": "Noch kein Webseiten-Inhalt eingegeben. Bitte nach dem Schema „Kanalname Webseiten-Adresse“ eine Zeile pro Eintrag einfügen.",
+    "还没有填写频道内容": "Noch kein Kanalinhalt eingegeben",
+    "还没有设置视频文件夹": "Noch kein Videoordner festgelegt",
+    "这个分区只有一个频道": "Dieser Bereich enthält nur einen Kanal",
+    "这个分区里还没有频道。添加直播源或网页后，就会像普通电视频道一样播放。\n网页与直播源可以放在同一个分区。": "In diesem Bereich gibt es noch keine Kanäle. Nachdem du Live-Quellen oder Webseiten hinzugefügt hast, werden sie wie normale TV-Kanäle abgespielt.\nWebseiten und Live-Quellen können im selben Bereich liegen.",
+    "这个文件是空的": "Diese Datei ist leer",
+    "这个直播源停止了播放，可以重新连接，或上下滑动切换其他频道。": "Diese Live-Quelle hat die Wiedergabe beendet. Du kannst erneut verbinden oder durch Wischen nach oben/unten zu einem anderen Kanal wechseln.",
+    "这个链接不支持网速测试": "Dieser Link unterstützt keinen Geschwindigkeitstest",
+    "连接失败": "Verbindung fehlgeschlagen",
+    "连接直播源超时": "Zeitüberschreitung bei der Verbindung zur Live-Quelle",
+    "连接超时": "Zeitüberschreitung der Verbindung",
+    "适应屏幕": "Einpassen",
+    "重命名分区": "Bereich umbenennen",
+    "重定向次数过多": "Zu viele Weiterleitungen",
+    "重新打开": "Erneut öffnen",
+    "重新扫描": "Erneut scannen",
+    "重新扫描文件夹": "Ordner erneut scannen",
+    "重新选择文件夹": "Ordner erneut auswählen",
+    "重测": "Erneut testen",
+    "链接不完整": "Der Link ist unvollständig",
+    "链接可能已失效、需要鉴权，或服务器暂时不可用。可以测速查看 HTTP 状态。": "Der Link ist möglicherweise ungültig, erfordert eine Autorisierung oder der Server ist vorübergehend nicht verfügbar. Mit einem Geschwindigkeitstest lässt sich der HTTP-Status prüfen.",
+    "链接格式不正确": "Ungültiges Linkformat",
+    "链接格式不正确，需要以 http(s):// 开头": "Ungültiges Linkformat; der Link muss mit http(s):// beginnen",
+    "链接返回的内容不是有效的直播流，或播放列表格式不受支持。": "Der Link liefert keinen gültigen Live-Stream oder das Playlist-Format wird nicht unterstützt.",
+    "频道内容  /  仅一行": "Kanalinhalt  /  Nur eine Zeile",
+    "频道名 直播源链接；只保留一条": "Kanalname Live-Quellen-Link; nur eine Zeile",
+    "频道名 网页地址；只保留一条": "Kanalname Webseiten-Adresse; nur eine Zeile",
+    "切换软件语言": "App-Sprache wechseln",
+    "选择软件语言": "App-Sprache auswählen",
+    "选中后软件界面会立即切换，并自动保存设置。": "Die Oberfläche wird sofort umgestellt und die Auswahl automatisch gespeichert.",
+    "语言与外观": "Sprache & Erscheinungsbild",
+    "软件语言": "App-Sprache",
+    "选择软件界面语言，选中后立即生效。": "Oberflächensprache wählen – Änderungen werden sofort übernommen.",
+    "软件颜色": "App-Farbe",
+    "选择软件主题颜色；桌面图标也会同步换成相应颜色和样式。": "Wähle eine Themenfarbe – auch das Startbildschirm-Symbol erhält die passende Farbe und Optik.",
+    "默认": "Standard",
+    "红": "Rot",
+    "橙": "Orange",
+    "黄": "Gelb",
+    "绿": "Grün",
+    "青": "Cyan",
+    "蓝": "Blau",
+    "紫": "Violett",
+    "黑": "Schwarz",
+    "白": "Weiß",
+    "灰": "Grau",
+    "棕": "Braun",
+    "粉": "Rosa",
+    "苦力怕": "Creeper",
+    "系统默认语言": "Systemstandardsprache",
+    "频道名称一   https://example.com/live.m3u8\n频道名称二   https://example.com/news.m3u8": "Kanalname 1   https://example.com/live.m3u8\nKanalname 2   https://example.com/news.m3u8",
+    "频道名称一、频道名称二…直播源与网页可混放同一分区。": "Kanalname 1, Kanalname 2… Live-Quellen und Webseiten können in einem Bereich gemischt werden.",
+    "关于作者": "Über den Autor",
+    "原作者：jini": "Originalautor: jini",
+    "每次打开软件自动从 B 站主页更新头像": "Der Avatar wird bei jedem Öffnen der App vom Bilibili-Profil aktualisiert",
+    "B站主页": "Bilibili-Profil",
+    "QQ群": "QQ-Gruppe",
+    "QQ群号已复制": "QQ-Gruppennummer kopiert",
+    "无法打开浏览器": "Browser konnte nicht geöffnet werden",
+    "无法复制到剪贴板": "Kopieren in die Zwischenablage nicht möglich",
+    "jini 的 B 站头像": "jinis Bilibili-Avatar",
+    "下次打开接着播放上一次的频道；上下滑换台。": "Beim nächsten Öffnen wird der zuletzt gesehene Kanal fortgesetzt. Zum Umschalten nach oben/unten wischen."
+  },
+  "patterns": [
+    {
+      "zh": "网页 · HTTP {0} · 已读取 {1} · 响应{2}",
+      "tr": "Webseite · HTTP {0} · {1} gelesen · Antwort: {2}"
+    },
+    {
+      "zh": "延迟 {0} ms · 网页可访问",
+      "tr": "Latenz {0} ms · Webseite erreichbar"
+    },
+    {
+      "zh": "延迟 {0} ms · {1}",
+      "tr": "Latenz {0} ms · {1}"
+    },
+    {
+      "zh": "{0} · 已采样 {1} · 质量{2}",
+      "tr": "{0} · {1} gemessen · Qualität: {2}"
+    },
+    {
+      "zh": "质量{0}",
+      "tr": "Qualität: {0}"
+    },
+    {
+      "zh": "分片 {0}",
+      "tr": "Segment {0}"
+    },
+    {
+      "zh": "HTTP {0}，服务器没有发送任何数据",
+      "tr": "HTTP {0}, der Server hat keine Daten gesendet"
+    },
+    {
+      "zh": "链接被拒绝（HTTP {0}）",
+      "tr": "Link abgelehnt (HTTP {0})"
+    },
+    {
+      "zh": "链接不存在（HTTP {0}）",
+      "tr": "Link nicht gefunden (HTTP {0})"
+    },
+    {
+      "zh": "源服务器出错（HTTP {0}）",
+      "tr": "Fehler auf dem Quellserver (HTTP {0})"
+    },
+    {
+      "zh": "服务器返回 HTTP {0}",
+      "tr": "Server antwortet mit HTTP {0}"
+    },
+    {
+      "zh": "链接连续跳转超过 {0} 次",
+      "tr": "Der Link wurde mehr als {0}-Mal weitergeleitet"
+    },
+    {
+      "zh": "网页返回错误（HTTP {0}）",
+      "tr": "Webseite meldet Fehler (HTTP {0})"
+    },
+    {
+      "zh": "测速失败：{0}",
+      "tr": "Test fehlgeschlagen: {0}"
+    },
+    {
+      "zh": "共 {0} 个源 · 测速中 {1} · 完成 {2}",
+      "tr": "{0} gesamt · {1} werden getestet · {2} fertig"
+    },
+    {
+      "zh": "共 {0} 个 · 完成 {1} · 可访问 {2}",
+      "tr": "{0} gesamt · {1} fertig · {2} erreichbar"
+    },
+    {
+      "zh": "共 {0} 个可测源",
+      "tr": "{0} testbare Quellen"
+    },
+    {
+      "zh": "「{0}」· {1}/{2} · 上滑下一个 / 下滑上一个",
+      "tr": "„{0}“ · {1}/{2} · Nach oben wischen: nächster Kanal / nach unten: vorheriger Kanal"
+    },
+    {
+      "zh": "「{0}」· 第 {1}/{2} 个 · 本地视频",
+      "tr": "„{0}“ · {1}/{2} · Lokales Video"
+    },
+    {
+      "zh": "「{0}」· 已保存 {1} 个{2}",
+      "tr": "„{0}“ · {1} {2} gespeichert"
+    },
+    {
+      "zh": "「{0}」· 已删除一个频道",
+      "tr": "„{0}“ · Ein Kanal gelöscht"
+    },
+    {
+      "zh": "「{0}」· 视频分区已添加",
+      "tr": "„{0}“ · Videobereich hinzugefügt"
+    },
+    {
+      "zh": "「{0}」还是空的",
+      "tr": "„{0}“ ist noch leer"
+    },
+    {
+      "zh": "已切换到「{0}」· 1/{1}",
+      "tr": "Zu „{0}“ gewechselt · 1/{1}"
+    },
+    {
+      "zh": "分区已重命名为「{0}」",
+      "tr": "Bereich in „{0}“ umbenannt"
+    },
+    {
+      "zh": "已重新扫描「{0}」",
+      "tr": "„{0}“ erneut gescannt"
+    },
+    {
+      "zh": "已更新文件夹：{0}",
+      "tr": "Ordner aktualisiert: {0}"
+    },
+    {
+      "zh": "分辨率上限已设为{0}",
+      "tr": "Auflösungslimit auf „{0}“ gesetzt"
+    },
+    {
+      "zh": "画面比例已设为{0}",
+      "tr": "Seitenverhältnis auf „{0}“ eingestellt"
+    },
+    {
+      "zh": "{0} · 设置已自动保存",
+      "tr": "{0} · Einstellungen automatisch gespeichert"
+    },
+    {
+      "zh": "云汐电视 {0}  ·  Android 8.0+",
+      "tr": "Yunxi TV {0}  ·  Android 8.0+"
+    },
+    {
+      "zh": "「{0}」· {1}/{2} · {3}",
+      "tr": "„{0}“ · {1}/{2} · {3}"
+    },
+    {
+      "zh": "直播源与网页分区 · {0} 个频道",
+      "tr": "Bereich für Live-Quellen und Webseiten · {0} Kanäle"
+    },
+    {
+      "zh": "视频分区 · {0}",
+      "tr": "Videobereich · {0}"
+    },
+    {
+      "zh": "视频分区{0}",
+      "tr": "Videobereich {0}"
+    },
+    {
+      "zh": "视频文件夹 · 已显示前 {0} 个",
+      "tr": "Videoordner · Erste {0} werden angezeigt"
+    },
+    {
+      "zh": "视频文件夹 · {0} 个视频",
+      "tr": "Videoordner · {0} Videos"
+    },
+    {
+      "zh": "{0}+ 个视频",
+      "tr": "{0}+ Videos"
+    },
+    {
+      "zh": "{0} 个视频",
+      "tr": "{0} Videos"
+    },
+    {
+      "zh": "{0} 个直播源 · {1} 个网页",
+      "tr": "{0} Live-Quellen · {1} Webseiten"
+    },
+    {
+      "zh": "{0} 个频道",
+      "tr": "{0} Kanäle"
+    },
+    {
+      "zh": "{0} · 本地视频",
+      "tr": "{0} · Lokales Video"
+    },
+    {
+      "zh": "本地视频 · {0}",
+      "tr": "Lokales Video · {0}"
+    },
+    {
+      "zh": "直播源 · {0}",
+      "tr": "Live-Quelle · {0}"
+    },
+    {
+      "zh": "删除「{0}」？",
+      "tr": "„{0}“ löschen?"
+    },
+    {
+      "zh": "这个{0}会从「{1}」分区移除，不会影响源站或本地文件。此操作无法撤销。",
+      "tr": "Diese {0} wird aus dem Bereich „{1}“ entfernt; Quellserver und lokale Dateien bleiben unberührt. Dies kann nicht rückgängig gemacht werden."
+    },
+    {
+      "zh": "清空「{0}」的内容？",
+      "tr": "Inhalt von „{0}“ löschen?"
+    },
+    {
+      "zh": "删除分区「{0}」？",
+      "tr": "Bereich „{0}“ löschen?"
+    },
+    {
+      "zh": "在「{0}」及其子文件夹里没有找到可播放的视频。\n\n可以换一个文件夹，或把视频放进该文件夹后重新扫描。",
+      "tr": "In „{0}“ und seinen Unterordnern wurden keine abspielbaren Videos gefunden.\n\nWähle einen anderen Ordner oder lege Videos in diesen Ordner und scanne erneut."
+    },
+    {
+      "zh": "找不到这个文件夹：{0}\n请检查路径，或改用“选择文件夹”。",
+      "tr": "Ordner nicht gefunden: {0}\nBitte prüfe den Pfad oder verwende „Ordner auswählen“."
+    },
+    {
+      "zh": "这个路径不是文件夹：{0}",
+      "tr": "Dieser Pfad ist kein Ordner: {0}"
+    },
+    {
+      "zh": "扫描文件夹时出错：{0}",
+      "tr": "Fehler beim Scannen des Ordners: {0}"
+    },
+    {
+      "zh": "读取文件失败：{0}",
+      "tr": "Datei konnte nicht gelesen werden: {0}"
+    },
+    {
+      "zh": "管理内容  /  {0}",
+      "tr": "Inhalte verwalten  /  {0}"
+    },
+    {
+      "zh": "添加内容  /  {0}",
+      "tr": "Inhalte hinzufügen  /  {0}"
+    },
+    {
+      "zh": "\n…共 {0} 行需要修改",
+      "tr": "\n… insgesamt {0} Zeilen müssen korrigiert werden"
+    },
+    {
+      "zh": "有 {0} 行无法识别，请修改后再保存（本次未添加任何内容）：\n",
+      "tr": "{0} Zeilen wurden nicht erkannt. Bitte korrigiere sie und speichere erneut (diesmal wurde nichts hinzugefügt):\n"
+    },
+    {
+      "zh": "有 {0} 行无法识别，请修改后再保存：\n",
+      "tr": "{0} Zeilen wurden nicht erkannt. Bitte korrigiere sie und speichere erneut:\n"
+    },
+    {
+      "zh": "“{0}”已经是视频分区了，请换一个名称；直播源、网页和视频不能放在同一个分区里。",
+      "tr": "„{0}“ ist bereits ein Videobereich. Bitte wähle einen anderen Namen; Live-Quellen, Webseiten und Videos können nicht im selben Bereich liegen."
+    },
+    {
+      "zh": "这些名字已经被频道分区使用，请换一个名称：{0}",
+      "tr": "Diese Namen werden bereits von Kanalbereichen verwendet. Bitte wähle andere Namen: {0}"
+    },
+    {
+      "zh": "第 {0} 行：请按“分区名 文件夹路径”填写，中间用空格分隔",
+      "tr": "Zeile {0}: Bitte im Format „Bereichsname Ordnerpfad“ eingeben, getrennt durch ein Leerzeichen"
+    },
+    {
+      "zh": "第 {0} 行：缺少文件夹路径",
+      "tr": "Zeile {0}: Ordnerpfad fehlt"
+    },
+    {
+      "zh": "第 {0} 行：文件夹路径应以 / 开头，或通过“选择文件夹”填入",
+      "tr": "Zeile {0}: Der Ordnerpfad muss mit / beginnen oder über „Ordner auswählen“ eingetragen werden"
+    },
+    {
+      "zh": "第 {0} 行：没有找到链接，请按“频道名 链接”填写",
+      "tr": "Zeile {0}: Kein Link gefunden. Bitte nach dem Schema „Kanalname Link“ eingeben"
+    },
+    {
+      "zh": "第 {0} 行：频道信息后缺少链接，已忽略",
+      "tr": "Zeile {0}: Nach den Kanalinformationen fehlt der Link – ignoriert"
+    },
+    {
+      "zh": "第 {0} 行：{1}",
+      "tr": "Zeile {0}: {1}"
+    },
+    {
+      "zh": "当前播放内核不支持 {0}://，请使用 HTTP(S) 或 RTSP 直播链接",
+      "tr": "Der aktuelle Wiedergabekern unterstützt {0}:// nicht. Bitte verwende HTTP(S)- oder RTSP-Links für Live-Streams."
+    },
+    {
+      "zh": "不支持的直播源协议 {0}://，请使用 HTTP(S) 或 RTSP 链接",
+      "tr": "Das Protokoll {0}:// wird für Live-Quellen nicht unterstützt. Bitte verwende HTTP(S)- oder RTSP-Links."
+    },
+    {
+      "zh": "为保护你的连接，已停止加载这个网页（SSL 错误 {0}）。",
+      "tr": "Zum Schutz deiner Verbindung wurde das Laden dieser Webseite angehalten (SSL-Fehler {0})."
+    },
+    {
+      "zh": "请检查网络连接或网页地址（错误码 {0}）",
+      "tr": "Bitte prüfe die Netzwerkverbindung oder die Webseiten-Adresse (Fehlercode {0})"
+    },
+    {
+      "zh": "{0}（错误码 {1}）",
+      "tr": "{0} (Fehlercode {1})"
+    },
+    {
+      "zh": "服务器拒绝了请求。请检查网页地址，或稍后重试。",
+      "tr": "Der Server hat die Anfrage abgelehnt. Bitte prüfe die Webseiten-Adresse oder versuche es später erneut."
+    },
+    {
+      "zh": "{0}。请检查网页地址，或稍后重试。",
+      "tr": "{0}. Bitte prüfe die Webseiten-Adresse oder versuche es später erneut."
+    },
+    {
+      "zh": "网页 · {0} · 自动全屏 · {1}",
+      "tr": "Webseite · {0} · Automatischer Vollbildmodus · {1}"
+    },
+    {
+      "zh": "网页 · {0} · {1}",
+      "tr": "Webseite · {0} · {1}"
+    },
+    {
+      "zh": "网页 · {0}",
+      "tr": "Webseite · {0}"
+    }
+  ]
+}

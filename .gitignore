@@ -1,0 +1,29 @@
+# Gradle / Android build output
+.gradle/
+build/
+app/build/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+keystore/
+release/
+*.apk
+.kotlin/
+
+# Generated test downloads and media assets
+test-assets/media/
+test-assets/hls/*.ts
+test-assets/server.log
+build-*.log
+compile-*.log
+wrapper.log
+*.log
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

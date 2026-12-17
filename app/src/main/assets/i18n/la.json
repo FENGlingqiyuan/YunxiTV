@@ -1,0 +1,670 @@
+{
+  "exact": {
+    "0 个频道": "Canales: 0",
+    "YUNXI TV  /  换台": "YUNXI TV  /  Muta canalem",
+    "YUNXI TV  /  控制台": "YUNXI TV  /  Consolatorium",
+    "‹ 频道": "‹ Canales",
+    "上下滑仍可切换频道": "Sursum deorsumve trahendo adhuc canales mutari possunt.",
+    "下次打开自动播放分区首个频道；上下滑换台。": "Cum iterum aperietur, primum canalem sectionis automatice ludet; sursum deorsumve trahendo canalem muta.",
+    "下次打开该网页，视频一开始播放就自动铺满屏幕；暂停或播放结束后自动还原。": "Cum haec pagina interretialis iterum aperietur, pellicula statim ac ludere incipiet, totam imaginem automatice implebit; cum intermittetur aut perficietur, automatice restituetur.",
+    "云汐电视": "Yunxi TV",
+    "从 M3U 文件导入": "Importa ex fasciculo M3U",
+    "你的私人电视墙": "Paries tuus privatus televisionis",
+    "使用手机浏览器标识与移动端视口，适合移动版网页。": "Signum navigatri telephonii et aream visibilem portabilem adhibet; aptum est paginis interretialibus pro telephonis.",
+    "使用桌面浏览器标识和 1280 宽视口，适合电脑版站点。": "Signum navigatri computatri et aream visibilem latam 1280 adhibet; aptum est sitibus pro computatro.",
+    "例如：辽宁频道": "Exemplum: Canalis Liaoning",
+    "例如：辽宁频道（已有同名分区会直接追加）": "Exemplum: Canalis Liaoning (si sectio eiusdem nominis iam exstat, canales ei statim addentur)",
+    "保存即开播": "Serva et statim lude",
+    "保存并扫描": "Serva et inspice",
+    "保存并播放": "Serva et reproduce",
+    "保存设置": "Serva optiones",
+    "允许触摸网页": "Tactum paginae permitte",
+    "先给分区起个名字，再往里面添加直播源或网页。": "Prius sectioni nomen da, deinde fontes vivos vel paginas interretiales ei adde.",
+    "全部测速": "Proba omnes",
+    "共 0 个可测源": "Fontes probandi: 0 in summa",
+    "关闭": "Claude",
+    "关闭后网页只可观看，整屏都用于点击两侧和上下滑换台；开启后整屏交给网页，只有两个悬浮按钮会打开侧边页。": "Cum hoc clausum est, pagina interretialis tantum spectari potest, et tota imago ad premendum utrumque latus et ad canalem sursum deorsumve trahendo mutandum adhibetur; cum apertum est, tota imago paginae traditur, et tantum duae claviculae fluitantes paginas laterales aperiunt.",
+    "关闭测速": "Claude probationem celeritatis",
+    "关闭设置": "Claude optiones",
+    "关闭频道页": "Claude paginam canalium",
+    "分区 · 1/3": "Sectio · 1/3",
+    "分区名 文件夹路径": "Nomen sectionis  Via capsae",
+    "分区名称": "Nomen sectionis",
+    "分区管理": "Administratio sectionum",
+    "分区还是空的\n点击下方按钮添加直播源或网页": "Sectio adhuc vacua est\nPreme claviculam infra et adde fontem vivum vel paginam interretialem",
+    "分辨率": "Resolutio",
+    "创建分区": "Crea sectionem",
+    "取消": "Omitte",
+    "只作用于直播与本地视频，网页由页面自身排版决定。": "Tantum ad fontes vivos et pelliculas locales pertinet; paginae interretiales a se ipsis disponuntur.",
+    "填写分区名，再按“频道名 链接”粘贴，每行一个频道。保存后内容会自动保存在本机。": "Sectioni nomen scribe, deinde “Nomen canalis nexus” agglutina, singulos canales singulis versibus. Postquam servaveris, contenta automatice in hac machina servantur.",
+    "多清晰度直播源的画质上限；单清晰度直播源与本地视频按原画质播放。": "Limen qualitatis fontium vivorum plurium resolutionum; fontes vivi unicae resolutionis et pelliculae locales in pristina qualitate ludunt.",
+    "存储与关于": "Memoria et Informatio",
+    "尚未测试": "Nondum probatum",
+    "建分区，再填频道": "Crea sectionem, dein adde canales",
+    "开启后，整个网页都可以点按、滚动和操作播放器；只有悬浮的「频道」和「设置」两个按钮会打开对应页面。此时上下滑交给网页自身，不再触发换台。": "Cum hoc apertum est, tota pagina interretialis premi, volvi et tractari potest; solum duae claviculae fluitantes “Canales” et “Optiones” paginas suas aperiunt. Tunc motus sursum deorsumve paginae ipsi traditur nec iam canalem mutat.",
+    "开始添加内容": "Incipe addere contenta",
+    "当前分区": "Sectio praesens",
+    "当前分区只有本地视频，无需测速。\n添加直播源或网页后，可以在这里测试连接质量。": "Sectio praesens tantum pelliculas locales habet, probatio celeritatis non necessaria est.\nPostquam fontem vivum vel paginam interretialem addideris, hic qualitatem coniunctionis probare potes.",
+    "我的分区": "Sectiones meae",
+    "我的视频 /storage/emulated/0/Movies\n纪录片 /storage/emulated/0/Documents/纪录片": "Pelliculae meae /storage/emulated/0/Movies\nDocumentaria /storage/emulated/0/Documents/Documentaria",
+    "所有配置仅保存在本机 · 无需注册账号": "Omnes optiones in hac machina sola servantur · ratio usoris non requiritur",
+    "手机方式": "Modus telephonii",
+    "打开设置页": "Aperi paginam optionum",
+    "打开频道与分区页": "Aperi paginam canalium et sectionum",
+    "把世界，\n投到眼前。": "Mundum,\nante oculos tuos proice.",
+    "授权读取设备文件": "Concede licentiam legendi fasciculos machinae",
+    "提示：用“选择文件夹”授权后无需额外权限，重启应用后也能读取；手动填写的设备路径可能需要“所有文件访问”权限。": "Monitum: postquam per “Elige capsam” licentiam dederis, nulla alia licentia opus est et etiam post applicationem iterum apertam legere potes; viae machinae manu scriptae forsitan licentia “Accessus ad omnia fascicula” indigeant.",
+    "播放或暂停": "Reproduce aut intermitte",
+    "操作": "Actiones",
+    "数据只保存在本机": "Data in hac machina sola servantur",
+    "新建分区": "Nova sectio",
+    "更多操作": "Plures actiones",
+    "本地视频": "Pellicula localis",
+    "正在连接…": "Coniungo…",
+    "每行填一个视频分区：先写分区名，空一格后写文件夹路径。保存后会扫描该文件夹及其子文件夹里的视频，像频道一样播放。": "Singulis versibus unam sectionem pellicularum scribe: prius nomen sectionis, deinde spatio intermisso viam capsae. Postquam servaveris, pelliculae in ea capsa eiusque subcapsis sitae inspicientur et sicut canales ludentur.",
+    "测延迟、下载速度，支持单个或全部源": "Latentiam et celeritatem transferendi probat, sive singulos sive omnes fontes.",
+    "测试当前": "Proba praesentem",
+    "测速": "Proba celeritatem",
+    "测量到服务器的响应延迟与下载速度。HLS 直播源会先取播放列表，再测其中一个视频分片；测速会短暂消耗少量流量。": "Latentiam responsionis servitoris et celeritatem transferendi metitur. Fons vivus HLS primum indicem ludorum sumit, deinde unum frustum pelliculae probat; probatio breviter parvam copiam datorum consumit.",
+    "浏览方式": "Modus navigandi",
+    "添加内容  /  直播源": "Additio contentorum  /  Fons vivus",
+    "添加内容  /  视频分区": "Additio contentorum  /  Sectio pellicularum",
+    "添加直播源": "Adde fontem vivum",
+    "添加直播源、网页，或挂载一个本地视频文件夹。": "Adde fontes vivos vel paginas interretiales, aut capsam pellicularum localium adnecte.",
+    "添加网页": "Adde paginam interretialem",
+    "添加视频分区": "Adde sectionem pellicularum",
+    "清空全部频道与分区": "Exinani omnes canales et sectiones",
+    "电影 /storage/emulated/0/Movies\n纪录片 /storage/emulated/0/Documents/纪录片": "Pelliculae /storage/emulated/0/Movies\nDocumentaria /storage/emulated/0/Documents/Documentaria",
+    "电脑方式": "Modus computatri",
+    "画面与播放": "Imago et reproductio",
+    "画面比例": "Proportio imaginis",
+    "直播断开时自动重试": "Cum transmissio viva rumpitur, automatice iterum coniungit",
+    "直播源": "Fons vivus",
+    "直播源测速中心": "Centrum probationis celeritatis fontium vivorum",
+    "确定": "Confirma",
+    "确定要执行这个操作吗？": "Visne hanc actionem re vera conficere?",
+    "确认操作": "Confirma actionem",
+    "示例  /  分区名 + 空格 + 文件夹路径": "Exemplum  /  Nomen sectionis + spatium + via capsae",
+    "管理": "Administra",
+    "管理当前分区": "Administra sectionem praesentem",
+    "粘贴或导入": "Agglutina vel importa",
+    "网络工具": "Instrumenta retis",
+    "网络短暂抖动时自动重连一次，不跳过当前频道。": "Cum rete breviter titubat, semel automatice iterum coniungit nec praesentem canalem praeterit.",
+    "网络诊断": "Diagnosis retis",
+    "网页、M3U 列表、视频文件夹也支持": "Etiam paginae interretiales, indices M3U et capsae pellicularum admittuntur.",
+    "网页名称": "Nomen paginae",
+    "网页浏览": "Navigatio interretialis",
+    "网页设置": "Optiones paginae",
+    "自动全屏放大网页视频": "Automatica amplificatio pellicularum paginae ad plenam imaginem",
+    "自动放大视频": "Automatica amplificatio pelliculae",
+    "视频分区": "Sectio pellicularum",
+    "视频标题": "Titulus pelliculae",
+    "设置": "Optiones",
+    "设置 ›": "Optiones ›",
+    "请检查网络或直播源地址": "Quaeso inspice rete vel nexum fontis vivi",
+    "读取 M3U 文件": "Lege fasciculum M3U",
+    "输入格式  /  每行一个": "Forma scribendi  /  Unus quisque versus",
+    "辽宁卫视   https://example.com/live.m3u8\n美国新闻   https://example.com/news.m3u8": "Televisio Liaoning   https://example.com/live.m3u8\nNuntii Americani   https://example.com/news.m3u8",
+    "辽宁频道、美国频道…直播源与网页可混放同一分区。": "Canalis Liaoning, Canalis Americanus… fontes vivi et paginae interretiales in eadem sectione simul collocari possunt.",
+    "这个分区还是空的": "Haec sectio adhuc vacua est",
+    "这个直播源暂时无法播放": "Hic fons vivus ad tempus ludere non potest",
+    "这里还没有频道。粘贴直播源与网页，或挂载本地视频文件夹，三步搭好专属电视墙。": "Hic adhuc nulli canales sunt. Fontes vivos et paginas interretiales agglutina, vel capsam pellicularum localium adnecte: tribus gradibus paries televisionis tuus privatus exstruitur.",
+    "退出网页全屏": "Exi ex plena imagine paginae",
+    "适用于使用标准 HTML5 视频的直播与点播网页。若网页使用 DRM 加密或纯 Canvas 自定义播放器，自动放大可能不可用。": "Valet paginis interretialibus vivis et ad petitionem, quae pelliculis HTML5 normativis utuntur. Si pagina encryptione DRM vel moderatore Canvas proprio utitur, automatica amplificatio fortasse non praesto erit.",
+    "选择文件夹并填入": "Elige capsam et imple",
+    "选择要执行的操作": "Elige actionem perficiendam",
+    "重新连接": "Iterum coniunge",
+    "频道、分区与设置保存在应用私有目录，不会上传到云端；卸载应用会一并移除。": "Canales, sectiones et optiones in directorio privato applicationis servantur nec in nubem mittuntur; applicatio deleta eas secum aufert.",
+    "频道与分区": "Canales et sectiones",
+    "频道列表  /  每行一个": "Index canalium  /  Unus quisque versus",
+    "频道名 + 链接，每行一条；也可读取 M3U 或视频文件夹。": "Nomen canalis + nexus, singulis versibus unus; etiam M3U vel capsas pellicularum legere potes.",
+    "频道名 直播源链接，也支持 M3U 内容": "Nomen canalis nexus fontis vivi; contenta M3U quoque sustinentur",
+    "频道名称": "Nomen canalis",
+    "首次使用 · 三步开播": "Primo usu · Tribus gradibus ad ludendum",
+    "＋ 新建分区": "＋ Nova sectio",
+    "＋ 添加直播源": "＋ Adde fontem vivum",
+    "＋ 添加网页": "＋ Adde paginam",
+    "＋ 直播源": "＋ Fons vivus",
+    "＋ 网页": "＋ Pagina",
+    " · 自动全屏": " · plena imago automataria",
+    "HTTPS 证书校验失败": "Certificati HTTPS probatio defecit",
+    "。请检查网页地址，或稍后重试。": "。Quaeso inspice nexum paginae aut serius iterum conare.",
+    "一般": "Mediocris",
+    "上移频道": "Canalem sursum move",
+    "下移频道": "Canalem deorsum move",
+    "不支持的网页协议": "Protocollum paginae non sustinetur",
+    "从下方按钮开始添加内容": "Per claviculam infra contenta addere incipe",
+    "从下方添加直播源、网页或视频分区": "Infra adde fontes vivos, paginas interretiales vel sectionem pellicularum",
+    "优秀": "Eximia",
+    "保存修改": "Serva mutationes",
+    "保存名称": "Serva nomen",
+    "修改已保存并重新加载": "Mutationes servatae sunt; iterum oneratur.",
+    "修改频道名称或链接。若修改了当前正在播放的条目，保存后会立即重新加载。": "Nomen canalis vel nexum muta. Si eum mutaveris qui nunc luditur, postquam servaveris statim iterum onerabitur.",
+    "先给分区起个名字，再往里面添加直播源或网页。网页与直播源可以放在同一个分区。": "Prius sectioni nomen da, deinde ei fontes vivos vel paginas interretiales adde. Paginae interretiales et fontes vivi in eadem sectione collocari possunt.",
+    "全部清空": "Exinani omnia",
+    "分区上移": "Sectionem sursum move",
+    "分区下移": "Sectionem deorsum move",
+    "分区内的频道记录会一并删除，直播源服务器不会受影响。此操作无法撤销。": "Notae canalium in sectione simul delentur; servitores fontium vivorum non afficiuntur. Haec operatio revocari non potest.",
+    "分区名称不能超过 40 个字": "Nomen sectionis plus quam 40 litteras habere non potest",
+    "分区名称不能超过 40 个字。": "Nomen sectionis plus quam 40 litteras habere non potest.",
+    "分区管理  /  新建": "Administratio sectionum  /  Nova",
+    "分区管理  /  重命名": "Administratio sectionum  /  Renomina",
+    "分区里的所有直播源和网页记录会被移除，分区本身保留。源服务器和本地文件不会受影响。此操作无法撤销。": "Omnia fontium vivorum et paginarum interretialium indicia e sectione removebuntur, ipsa sectio manebit. Servitores fontium et fasciculi locales non afficientur. Haec operatio revocari non potest.",
+    "删除": "Dele",
+    "删除分区": "Dele sectionem",
+    "删除这个频道": "Dele hunc canalem",
+    "只会移除这个视频分区及其频道记录，设备里的视频文件不会被删除。此操作无法撤销。": "Tantum haec sectio pellicularum et notae canalium eius removebuntur; fasciculi pellicularum in machina non delentur. Haec operatio revocari non potest.",
+    "可以点击“重新打开”再试一次，或切换到其他视频。": "Potes premere “Iterum aperi” et iterum conari, vel ad aliam pelliculam transire.",
+    "可以点击“重新连接”再试一次，或切换到其他频道。": "Potes premere “Iterum coniunge” et iterum conari, vel ad alium canalem transire.",
+    "可能需要登录或鉴权，也可能是链接已过期": "Fortasse tibi necesse est rationem inire vel auctoritatem obtinere, aut nexus iam expiravit.",
+    "填写分区名，再按“频道名 直播源链接”粘贴，每行一个频道。保存后会自动保存在本机。": "Sectioni nomen scribe, deinde “Nomen canalis nexus fontis vivi” agglutina, singulos canales singulis versibus. Post servatum automatice in hac machina servantur.",
+    "填写分区名，再按“频道名 网页地址”粘贴，每行一个。网页会与直播源一起出现在分区里。": "Sectioni nomen scribe, deinde “Nomen canalis nexus paginae” agglutina, singulis versibus singula. Paginae interretiales cum fontibus vivis in sectione apparebunt.",
+    "尚未测试 · 点击右侧“测速”开始": "Nondum probatum · Preme “Proba celeritatem” a dextra ut incipias",
+    "已取消测速，点击右侧按钮可以重试": "Probatio celeritatis omissa est; preme claviculam a dextra ut iterum coneris.",
+    "已经有同名分区了，请换一个名字": "Iam est sectio eiusdem nominis; quaeso aliud nomen elige.",
+    "当前是本地视频或还没有选中频道，无需测速": "Nunc pellicula localis est aut nullus canalis electus est; probatio celeritatis non necessaria est.",
+    "当前频道尚未保存到分区，请先保存后再测速": "Canalis praesens nondum in sectione servatus est; prius serva, deinde celeritatem proba.",
+    "所有直播源、网页、视频分区与分区设置都会被移除；设备里的视频文件不会被删除。此操作无法撤销。": "Omnes fontes vivi, paginae interretiales, sectiones pellicularum et optiones sectionum removebuntur; fasciculi pellicularum in machina non delentur. Haec operatio revocari non potest.",
+    "手机浏览": "Navigatio telephonii",
+    "找不到直播源": "Fons vivus non invenitur",
+    "找不到网页服务器": "Servitor paginae non invenitur",
+    "找不到这个视频文件": "Hic fasciculus pelliculae non invenitur",
+    "拉伸铺满": "Dilata et imple",
+    "播放列表里没有找到视频分片": "In indice ludorum nullum frustum pelliculae inventum est",
+    "文件可能已损坏，或容器格式不受支持。": "Fasciculus fortasse vitiatus est aut forma eius non sustinetur.",
+    "文件可能已被移动、重命名或删除，请在频道页重新扫描文件夹。": "Fasciculus fortasse motus, renominatus vel deletus est; quaeso in pagina canalium capsam iterum inspice.",
+    "文件太大（上限 2 MB），请精简 M3U 文件后再导入": "Fasciculus nimis magnus est (finis 2 MB); quaeso fasciculum M3U minue, deinde iterum importa.",
+    "文件夹": "Capsa",
+    "文件夹不可用": "Capsa non praesto est",
+    "文件夹不可用\n点右上角管理重新选择或重新扫描": "Capsa non praesto est\nPreme “Administra” in angulo dextro superiore ut iterum eligas vel inspicias",
+    "文件夹路径格式不正确": "Forma viae capsae falsa est",
+    "文件夹里没有找到视频\n点右上角管理重新选择或重新扫描": "In capsa nulla pellicula inventa est\nPreme “Administra” in angulo dextro superiore ut iterum eligas vel inspicias",
+    "文件夹里还没有视频": "In capsa adhuc nullae pelliculae sunt",
+    "新建频道分区": "Crea novam sectionem canalium",
+    "新的名字会立即显示在频道列表与频道页中，分区内容不会改变。": "Nomen novum statim in indice canalium et in pagina canalium apparebit; contenta sectionis non mutantur.",
+    "新闻网页 https://example.com/news": "Pagina nuntiorum https://example.com/news",
+    "新闻网页 https://example.com/news\n少儿网页 https://example.com/kids": "Pagina nuntiorum https://example.com/news\nPagina puerilis https://example.com/kids",
+    "无法打开这个文件": "Hic fasciculus aperiri non potest",
+    "无法解析域名": "Nomen dominii solvi non potest",
+    "无法解析这个链接，请检查是否完整": "Hic nexus resolvi non potest; quaeso inspice num integer sit.",
+    "无法读取视频文件夹": "Capsa pellicularum legi non potest",
+    "无法读取这个文件夹。请点击“授权读取设备文件”后重试，或改用“选择文件夹”。": "Haec capsa legi non potest. Preme “Concede licentiam legendi fasciculos machinae”, deinde iterum conare, vel ad “Elige capsam” confuge.",
+    "无法读取这个视频": "Haec pellicula legi non potest",
+    "无法连接到直播源": "Ad fontem vivum coniungi non potest",
+    "无法连接到网页": "Ad paginam interretialem coniungi non potest",
+    "暂无可测速的直播源或网页": "Nunc nulli fontes vivi aut paginae interretiales ad celeritatem probandam praesto sunt",
+    "服务器在限定时间内没有响应，请检查链接或当前网络": "Servitor intra tempus praestitutum non respondit; quaeso inspice nexum vel rete praesens.",
+    "服务器或文件在限定时间内没有响应，请检查网络后重试。": "Servitor vel fasciculus intra tempus praestitutum non respondit; inspecto rete iterum conare.",
+    "服务器拒绝了请求": "Servitor petitionem reiecit",
+    "服务器拒绝连接或网络不可达": "Servitor coniunctionem reicit aut rete adiri non potest",
+    "服务器暂时不可用，请稍后再试": "Servitor ad tempus praesto non est; quaeso postea iterum conare.",
+    "服务器暂时限制了访问，请稍后再测": "Servitor accessum ad tempus limitavit; quaeso serius iterum proba.",
+    "服务器没有发送视频数据，直播源可能暂时不可用": "Servitor nulla data pelliculae misit; fons vivus ad tempus praesto esse non potest.",
+    "服务器返回 404，请检查链接地址是否仍然有效。": "Servitor 404 rettulit; quaeso inspice num nexus adhuc validus sit.",
+    "未命名网页": "Pagina interretialis innominata",
+    "未命名视频": "Pellicula innominata",
+    "未命名频道": "Canalis innominatus",
+    "未知": "Incognita",
+    "未知错误": "Error incognitus",
+    "未设置文件夹": "Capsa nondum posita",
+    "本地视频播放出错": "Error in reproductione pelliculae localis",
+    "正在打开本地视频…": "Pellicula localis aperitur…",
+    "正在打开网页…": "Pagina interretialis aperitur…",
+    "正在测速，请稍候…": "Celeritas probatur, quaeso exspecta…",
+    "正在缓冲直播源…": "Fons vivus praeoneratur…",
+    "正在缓冲视频…": "Pellicula praeoneratur…",
+    "正在连接直播源…": "Fons vivus coniungitur…",
+    "正在重新加载网页…": "Pagina interretialis iterum oneratur…",
+    "正在重新打开视频…": "Pellicula iterum aperitur…",
+    "正在重新连接直播源…": "Fons vivus iterum coniungitur…",
+    "每行：频道名 直播源链接（空格或 | 分隔；也支持粘贴 M3U 内容）": "Singulis versibus: nomen canalis nexus fontis vivi (spatio vel | separata; etiam contenta M3U agglutinare licet)",
+    "每行：频道名 网页地址（空格或 | 分隔；仅支持 HTTP / HTTPS）": "Singulis versibus: nomen canalis nexus paginae (spatio vel | separata; tantum HTTP / HTTPS sustinetur)",
+    "没有找到可添加的内容，请检查输入格式。": "Nihil addendum inventum est; quaeso inspice formam datorum.",
+    "没有找到可添加的视频分区，请检查输入格式。": "Nulla sectio pellicularum addenda inventa est; quaeso inspice formam datorum.",
+    "没有获得文件读取权限": "Licentia legendi fasciculos non obtenta est",
+    "没有读取权限": "Licentia legendi deest",
+    "没有这个文件夹的长期访问权限，请点击“重新选择文件夹”重新授权。": "Non est licentia diuturna ad hanc capsam adeundam; quaeso preme “Iterum elige capsam” ut iterum licentiam des.",
+    "测试中": "Probatur",
+    "测速失败": "Probatio celeritatis defecit",
+    "测速已取消": "Probatio celeritatis omissa est",
+    "测量到服务器的响应延迟与下载速度。HLS 直播源会先取播放列表，再测其中一个视频分片；测速会短暂消耗少量流量（每个源最多约 4 MB）。": "Latentiam responsionis servitoris et celeritatem transferendi metitur. Fons vivus HLS primum indicem ludorum sumit, deinde unum frustum pelliculae probat; probatio breviter parvam copiam datorum consumit (pro singulis fontibus ad summum fere 4 MB).",
+    "清空全部频道与分区？": "Exinanere omnes canales et sectiones?",
+    "清空内容": "Exinani contenta",
+    "清空分区内容": "Exinani contenta sectionis",
+    "源返回了空内容": "Fons contenta vacua reddidit",
+    "点左侧打开频道页，可以继续添加直播源、网页或视频": "Preme a sinistra ut paginam canalium aperias; ibi fontes vivos, paginas interretiales vel pelliculas addere potes.",
+    "点左侧打开频道页，添加直播源或网页": "Preme a sinistra ut paginam canalium aperias et fontes vivos vel paginas interretiales addas.",
+    "现在没有可清空的数据": "Nunc nulla data exinaniri possunt",
+    "电脑浏览": "Navigatio computatri",
+    "直播": "Transmissio viva",
+    "直播分片返回了空内容": "Frustum transmissionis vivae contenta vacua reddidit",
+    "直播播放已结束": "Reproductio transmissionis vivae finita est",
+    "直播源可能使用了设备不支持的编码（例如部分 HEVC / AV1 流）。": "Fons vivus fortasse encodatione utitur quam machina non sustinet (velut nonnulli fluxus HEVC / AV1).",
+    "直播源播放出错": "Error in reproductione fontis vivi",
+    "直播源播放列表无法解析": "Index ludorum fontis vivi resolvi non potest",
+    "直播源服务器返回错误": "Servitor fontis vivi errorem rettulit",
+    "直播源格式无法播放": "Forma fontis vivi ad ludendum inepta est",
+    "直播源没有正常响应": "Fons vivus recte non respondit",
+    "直播源测速仅支持 HTTP(S) 链接，RTSP 实时流无法用下载速度衡量": "Probatio celeritatis fontium vivorum tantum nexus HTTP(S) sustinet; fluxus RTSP vivi celeritate transferendi metiri non possunt.",
+    "直播连接中断，正在自动重连…": "Coniunctio viva interrupta est; automatice iterum coniungo…",
+    "系统拒绝了文件夹访问权限，请改用“选择文件夹”重新授权。": "Systema accessum ad capsam denegavit; quaeso ad “Elige capsam” confuge ut iterum licentiam des.",
+    "编辑名称和链接": "Muta nomen et nexum",
+    "编辑时请保留且只保留一行“频道名 链接”。": "Cum mutaveris, unum tantum versum “Nomen canalis nexus” retine.",
+    "编辑直播源": "Muta fontem vivum",
+    "编辑网页": "Muta paginam interretialem",
+    "网页": "Pagina interretialis",
+    "网页 · ": "Pagina interretialis · ",
+    "网页仅支持 http:// 或 https:// 链接": "Paginae interretiales tantum nexus http:// vel https:// sustinent",
+    "网页加载超时": "Tempus onerandae paginae interretialis praeteriit",
+    "网页地址格式不正确": "Forma nexus paginae falsa est",
+    "网页安全连接失败": "Coniunctio tuta paginae defecit",
+    "网页打开失败": "Pagina interretialis aperiri non potuit",
+    "网页测速仅支持 HTTP(S) 链接": "Probatio celeritatis paginarum interretialium tantum nexus HTTP(S) sustinet",
+    "网页浏览与全屏设置": "Navigatio paginae et optiones plenae imaginis",
+    "网页触摸已锁定 · 点右侧设置可开启「允许触摸网页」": "Tactus paginae clausus est · Preme optiones a dextra ut “Tactum paginae permitte” accendas",
+    "网页设置已保存": "Optiones paginae servatae sunt",
+    "网页设置已保存 · 自动全屏已开启": "Optiones paginae servatae sunt · Plena imago automataria accensa est",
+    "网页证书不受信任": "Certificatum paginae non fide dignum est",
+    "网页重定向次数过多": "Nimis multae redirectiones paginae interretialis",
+    "自动": "Automaticum",
+    "良好": "Bona",
+    "裁切铺满": "Tonde et imple",
+    "视频可能使用了不支持的编码或过高的分辨率，请尝试其他文件。": "Pellicula fortasse encodatione non sustentata aut resolutione nimis alta utitur; quaeso alium fasciculum conare.",
+    "视频文件夹": "Capsa pellicularum",
+    "视频文件夹 · 暂时不可用": "Capsa pellicularum · ad tempus non praesto est",
+    "视频文件格式无法播放": "Forma fasciculi pelliculae ad ludendum inepta est",
+    "设备无法解码这个直播源": "Machina hunc fontem vivum decodere non potest",
+    "设备无法解码这个视频": "Machina hanc pelliculam decodere non potest",
+    "请先填写分区名称，例如“辽宁频道”或“美国频道”。": "Prius nomen sectionis scribe, velut “Canalis Liaoning” vel “Canalis Americanus”.",
+    "请填写分区名称": "Quaeso scribe nomen sectionis",
+    "请按“分区名 文件夹路径”填写至少一行；也可以点击“选择文件夹并填入”。": "Quaeso saltem unum versum ex “Nomen sectionis via capsae” scribe; potes etiam premere “Elige capsam et imple”.",
+    "请检查直播源地址是否仍然有效": "Quaeso inspice num nexus fontis vivi adhuc validus sit",
+    "请检查直播源域名是否正确，或确认设备已联网": "Quaeso inspice num nomen dominii fontis vivi rectum sit, aut confirma machinam reti iunctam esse.",
+    "请检查网络是否可用，或确认直播源地址仍然有效。": "Quaeso inspice num rete praesto sit, aut confirma nexum fontis vivi adhuc validum esse.",
+    "请检查网络连接或网页地址": "Quaeso inspice coniunctionem retis vel nexum paginae",
+    "请求过于频繁（HTTP 429）": "Nimis saepe petitum est (HTTP 429)",
+    "请确认文件仍然存在，并且应用有读取该文件夹的权限。": "Quaeso confirma fasciculum adhuc exstare et applicationi licentiam legendi eam capsam esse.",
+    "请确认直播源地址安全可信": "Quaeso confirma nexum fontis vivi tutum esse et fide dignum",
+    "请确认这是可播放的 .m3u8 直播源": "Quaeso confirma hunc esse fontem vivum .m3u8 qui ludere potest",
+    "请确认这是可播放的 HLS / FLV / MP4 / RTSP 直播源。": "Quaeso confirma hunc esse fontem vivum HLS / FLV / MP4 / RTSP qui ludere potest.",
+    "请重新选择文件夹，或在视频分区里授权读取设备文件。": "Quaeso capsam iterum elige, aut in sectione pellicularum licentiam legendi fasciculos machinae da.",
+    "读取视频超时": "Tempus legendi pelliculae praeteriit",
+    "较慢": "Tardior",
+    "辽宁卫视 https://example.com/live.m3u8": "Televisio Liaoning https://example.com/live.m3u8",
+    "辽宁卫视 https://example.com/live.m3u8\n美国新闻 https://example.com/news.m3u8": "Televisio Liaoning https://example.com/live.m3u8\nNuntii Americani https://example.com/news.m3u8",
+    "返回内容不是有效的 HLS 播放列表": "Contenta reddita non constituunt indicem ludorum HLS validum.",
+    "还没有内容": "Nondum contenta adsunt",
+    "还没有分区": "Nondum sectiones adsunt",
+    "还没有可播放的频道": "Nondum ulli canales praesto sunt qui ludere possunt.",
+    "还没有填写直播源内容。请按“频道名 直播源链接”每行一条粘贴。": "Nondum contenta fontium vivorum scripsisti. Quaeso “Nomen canalis nexus fontis vivi” singulis versibus singula agglutina.",
+    "还没有填写网页内容。请按“频道名 网页地址”每行一条粘贴。": "Nondum contenta paginarum interretialium scripsisti. Quaeso “Nomen canalis nexus paginae” singulis versibus singula agglutina.",
+    "还没有填写频道内容": "Nondum contenta canalis scripsisti",
+    "还没有设置视频文件夹": "Nondum capsa pellicularum posita est",
+    "这个分区只有一个频道": "Haec sectio unum tantum canalem habet",
+    "这个分区里还没有频道。添加直播源或网页后，就会像普通电视频道一样播放。\n网页与直播源可以放在同一个分区。": "In hac sectione nondum ulli canales sunt. Postquam fontes vivos vel paginas interretiales addideris, sicut canales televisionis ordinarii ludent.\nPaginae interretiales et fontes vivi in eadem sectione collocari possunt.",
+    "这个文件是空的": "Hic fasciculus vacuus est",
+    "这个直播源停止了播放，可以重新连接，或上下滑动切换其他频道。": "Hic fons vivus ludere desiit; potes iterum coniungere, vel sursum deorsumve trahendo ad alium canalem transire.",
+    "这个链接不支持网速测试": "Hic nexus probationem celeritatis non sustinet",
+    "连接失败": "Coniunctio defecit",
+    "连接直播源超时": "Tempus coniungendi fontem vivum praeteriit",
+    "连接超时": "Tempus coniungendi praeteriit",
+    "适应屏幕": "Adapta imagini",
+    "重命名分区": "Renomina sectionem",
+    "重定向次数过多": "Nimis multae redirectiones",
+    "重新打开": "Iterum aperi",
+    "重新扫描": "Iterum inspice",
+    "重新扫描文件夹": "Capsam iterum inspice",
+    "重新选择文件夹": "Iterum elige capsam",
+    "重测": "Iterum proba",
+    "链接不完整": "Nexus incompletus est",
+    "链接可能已失效、需要鉴权，或服务器暂时不可用。可以测速查看 HTTP 状态。": "Nexus fortasse expiravit, auctoritatem requirit, aut servitor ad tempus praesto non est. Celeritatem proba ut statum HTTP videas.",
+    "链接格式不正确": "Forma nexus falsa est",
+    "链接格式不正确，需要以 http(s):// 开头": "Forma nexus falsa est; incipere debet cum http(s)://",
+    "链接返回的内容不是有效的直播流，或播放列表格式不受支持。": "Contenta a nexu reddita non constituunt fluxum vivum validum, aut forma indicis ludorum non sustinetur.",
+    "频道内容  /  仅一行": "Contenta canalis  /  Tantum unus versus",
+    "频道名 直播源链接；只保留一条": "Nomen canalis nexus fontis vivi; tantum unum retine",
+    "频道名 网页地址；只保留一条": "Nomen canalis nexus paginae; tantum unum retine",
+    "（错误码 ": "（Codex erroris ",
+    "切换软件语言": "Linguam applicationis mutare",
+    "选择软件语言": "Linguam applicationis elige",
+    "选中后软件界面会立即切换，并自动保存设置。": "Selecta lingua, species applicationis statim mutatur et optio sua sponte servatur.",
+    "语言与外观": "Lingua et species",
+    "软件语言": "Lingua applicationis",
+    "选择软件界面语言，选中后立即生效。": "Elige linguam speciei; statim inducetur.",
+    "软件颜色": "Color applicationis",
+    "选择软件主题颜色；桌面图标也会同步换成相应颜色和样式。": "Elige colorem thematis; signum in pagina prima eodem colore atque forma mutabitur.",
+    "默认": "Implicitum",
+    "红": "Ruber",
+    "橙": "Aurantiacus",
+    "黄": "Flavus",
+    "绿": "Viridis",
+    "青": "Cyanus",
+    "蓝": "Caeruleus",
+    "紫": "Purpureus",
+    "黑": "Niger",
+    "白": "Albus",
+    "灰": "Canus",
+    "棕": "Fuscus",
+    "粉": "Roseus",
+    "苦力怕": "Creeper",
+    "系统默认语言": "Lingua systematis implicita",
+    "频道名称一   https://example.com/live.m3u8\n频道名称二   https://example.com/news.m3u8": "Nomen canalis I   https://example.com/live.m3u8\nNomen canalis II   https://example.com/news.m3u8",
+    "频道名称一、频道名称二…直播源与网页可混放同一分区。": "Nomen canalis I, Nomen canalis II… fontes vivi et paginae interretiales in una sectione misceri possunt.",
+    "关于作者": "De auctore",
+    "原作者：jini": "Auctor originalis: jini",
+    "每次打开软件自动从 B 站主页更新头像": "Imago auctoris ex pagina Bilibili quotiens applicatio aperitur sponte renovatur",
+    "B站主页": "Pagina Bilibili",
+    "QQ群": "Grex QQ",
+    "QQ群号已复制": "Numerus gregis QQ descriptus est",
+    "无法打开浏览器": "Navigatrum aperire non potest",
+    "无法复制到剪贴板": "In scrinium temporarium transferre non potest",
+    "jini 的 B 站头像": "Imago Bilibili jini",
+    "下次打开接着播放上一次的频道；上下滑换台。": "Proxima applicatione aperta, canalis quem ultimo vidisti reiterabitur; sursum deorsumve gestu muta."
+  },
+  "patterns": [
+    {
+      "zh": "在「{0}」及其子文件夹里没有找到可播放的视频。\n\n可以换一个文件夹，或把视频放进该文件夹后重新扫描。",
+      "tr": "In “{0}” et subcapsis eius nullae pelliculae inventae sunt quae ludere possunt.\n\nPotes aliam capsam eligere, aut pelliculas in eam capsam immittere et deinde iterum inspicere."
+    },
+    {
+      "zh": "“{0}”已经是视频分区了，请换一个名称；直播源、网页和视频不能放在同一个分区里。",
+      "tr": "“{0}” iam est sectio pellicularum; quaeso aliud nomen elige. Fontes vivi, paginae interretiales et pelliculae in eadem sectione esse non possunt."
+    },
+    {
+      "zh": "当前播放内核不支持 {0}://，请使用 HTTP(S) 或 RTSP 直播链接",
+      "tr": "Nucleus reproductionis praesens {0}:// non sustinet; quaeso adhibe nexum vivum HTTP(S) vel RTSP."
+    },
+    {
+      "zh": "不支持的直播源协议 {0}://，请使用 HTTP(S) 或 RTSP 链接",
+      "tr": "Protocollum fontis vivi {0}:// non sustinetur; quaeso adhibe nexum HTTP(S) vel RTSP."
+    },
+    {
+      "zh": "这个{0}会从「{1}」分区移除，不会影响源站或本地文件。此操作无法撤销。",
+      "tr": "{0} e sectione “{1}” removebitur; nec situs fontis nec fasciculi locales afficientur. Haec operatio revocari non potest."
+    },
+    {
+      "zh": "第 {0} 行：文件夹路径应以 / 开头，或通过“选择文件夹”填入",
+      "tr": "Versus {0}: via capsae incipere debet cum /, aut per “Elige capsam” expleatur"
+    },
+    {
+      "zh": "有 {0} 行无法识别，请修改后再保存（本次未添加任何内容）：\n",
+      "tr": "Sunt {0} versus qui intellegi non possunt; quaeso emenda et deinde serva (hac vice nihil additum est):\n"
+    },
+    {
+      "zh": "第 {0} 行：请按“分区名 文件夹路径”填写，中间用空格分隔",
+      "tr": "Versus {0}: scribe secundum “Nomen sectionis via capsae”, spatio interposito separata"
+    },
+    {
+      "zh": "为保护你的连接，已停止加载这个网页（SSL 错误 {0}）。",
+      "tr": "Ut coniunctionem tuam protegam, hanc paginam interretialem onerare desii (error SSL {0})."
+    },
+    {
+      "zh": "找不到这个文件夹：{0}\n请检查路径，或改用“选择文件夹”。",
+      "tr": "Haec capsa non invenitur: {0}\nQuaeso inspice viam, aut adhibe “Elige capsam”."
+    },
+    {
+      "zh": "第 {0} 行：没有找到链接，请按“频道名 链接”填写",
+      "tr": "Versus {0}: nexus non inventus est; quaeso scribe secundum “Nomen canalis nexus”."
+    },
+    {
+      "zh": "服务器拒绝了请求。请检查网页地址，或稍后重试。",
+      "tr": "Servitor petitionem reiecit. Quaeso inspice nexum paginae aut serius iterum conare."
+    },
+    {
+      "zh": "云汐电视 {0}  ·  Android 8.0+",
+      "tr": "Yunxi TV {0}  ·  Android 8.0+"
+    },
+    {
+      "zh": "网页 · HTTP {0} · 已读取 {1} · 响应{2}",
+      "tr": "Pagina interretialis · HTTP {0} · {1} lecta · responsio {2}"
+    },
+    {
+      "zh": "「{0}」· {1}/{2} · 上滑下一个 / 下滑上一个",
+      "tr": "“{0}” · {1}/{2} · sursum trahe ad sequentem / deorsum ad priorem"
+    },
+    {
+      "zh": "这些名字已经被频道分区使用，请换一个名称：{0}",
+      "tr": "Haec nomina iam a sectionibus canalium adhibentur; quaeso aliud nomen elige: {0}"
+    },
+    {
+      "zh": "共 {0} 个源 · 测速中 {1} · 完成 {2}",
+      "tr": "Fontes: {0} in summa · probantur: {1} · perfecti: {2}"
+    },
+    {
+      "zh": "有 {0} 行无法识别，请修改后再保存：\n",
+      "tr": "Sunt {0} versus qui intellegi non possunt; quaeso emenda et deinde serva:\n"
+    },
+    {
+      "zh": "第 {0} 行：频道信息后缺少链接，已忽略",
+      "tr": "Versus {0}: post notitias canalis nexus deest; versus omissus est"
+    },
+    {
+      "zh": "请检查网络连接或网页地址（错误码 {0}）",
+      "tr": "Quaeso inspice coniunctionem retis vel nexum paginae (codex erroris {0})"
+    },
+    {
+      "zh": "HTTP {0}，服务器没有发送任何数据",
+      "tr": "HTTP {0}, servitor nulla data misit"
+    },
+    {
+      "zh": "共 {0} 个 · 完成 {1} · 可访问 {2}",
+      "tr": "In summa: {0} · perfecti: {1} · accessibiles: {2}"
+    },
+    {
+      "zh": "「{0}」· 第 {1}/{2} 个 · 本地视频",
+      "tr": "“{0}” · {1} ex {2} · pellicula localis"
+    },
+    {
+      "zh": "直播源与网页分区 · {0} 个频道",
+      "tr": "Sectio fontium vivorum et paginarum · canales: {0}"
+    },
+    {
+      "zh": "视频文件夹 · 已显示前 {0} 个",
+      "tr": "Capsa pellicularum · ostensae sunt primae {0}"
+    },
+    {
+      "zh": "网页 · {0} · 自动全屏 · {1}",
+      "tr": "Pagina interretialis · {0} · plena imago automataria · {1}"
+    },
+    {
+      "zh": "{0}。请检查网页地址，或稍后重试。",
+      "tr": "{0}. Quaeso inspice nexum paginae aut serius iterum conare."
+    },
+    {
+      "zh": "延迟 {0} ms · 网页可访问",
+      "tr": "Latentia {0} ms · pagina interretialis accessibilis est"
+    },
+    {
+      "zh": "源服务器出错（HTTP {0}）",
+      "tr": "Servitor fontis errorem rettulit (HTTP {0})"
+    },
+    {
+      "zh": "网页返回错误（HTTP {0}）",
+      "tr": "Pagina interretialis errorem rettulit (HTTP {0})"
+    },
+    {
+      "zh": "{0} 个直播源 · {1} 个网页",
+      "tr": "Fontes vivi: {0} · Paginae interretiales: {1}"
+    },
+    {
+      "zh": "{0} · 已采样 {1} · 质量{2}",
+      "tr": "{0} · specimen captum: {1} · qualitas: {2}"
+    },
+    {
+      "zh": "第 {0} 行：缺少文件夹路径",
+      "tr": "Versus {0}: via capsae deest"
+    },
+    {
+      "zh": "视频文件夹 · {0} 个视频",
+      "tr": "Capsa pellicularum · pelliculae: {0}"
+    },
+    {
+      "zh": "链接不存在（HTTP {0}）",
+      "tr": "Nexus non exstat (HTTP {0})"
+    },
+    {
+      "zh": "链接被拒绝（HTTP {0}）",
+      "tr": "Nexus recusatus est (HTTP {0})"
+    },
+    {
+      "zh": "「{0}」· 视频分区已添加",
+      "tr": "“{0}” · sectio pellicularum addita est"
+    },
+    {
+      "zh": "「{0}」· 已删除一个频道",
+      "tr": "“{0}” · unus canalis deletus est"
+    },
+    {
+      "zh": "服务器返回 HTTP {0}",
+      "tr": "Servitor HTTP {0} rettulit"
+    },
+    {
+      "zh": "链接连续跳转超过 {0} 次",
+      "tr": "Nexus plus quam {0} vices continenter redirectus est"
+    },
+    {
+      "zh": "{0} · 设置已自动保存",
+      "tr": "{0} · optiones automatice servatae sunt"
+    },
+    {
+      "zh": "\n…共 {0} 行需要修改",
+      "tr": "\n…omnino {0} versus emendandi sunt"
+    },
+    {
+      "zh": "「{0}」· 已保存 {1} 个{2}",
+      "tr": "“{0}” · servata sunt {1} · {2}"
+    },
+    {
+      "zh": "已切换到「{0}」· 1/{1}",
+      "tr": "Transitum est ad “{0}” · 1/{1}"
+    },
+    {
+      "zh": "这个路径不是文件夹：{0}",
+      "tr": "Haec via non est capsa: {0}"
+    },
+    {
+      "zh": "分区已重命名为「{0}」",
+      "tr": "Sectio nomen mutavit in “{0}”"
+    },
+    {
+      "zh": "延迟 {0} ms · {1}",
+      "tr": "Latentia {0} ms · {1}"
+    },
+    {
+      "zh": "扫描文件夹时出错：{0}",
+      "tr": "Error in capsa inspicienda: {0}"
+    },
+    {
+      "zh": "添加内容  /  {0}",
+      "tr": "Additio contentorum  /  {0}"
+    },
+    {
+      "zh": "管理内容  /  {0}",
+      "tr": "Administratio contentorum  /  {0}"
+    },
+    {
+      "zh": "分辨率上限已设为{0}",
+      "tr": "Limen resolutionis positum est: {0}"
+    },
+    {
+      "zh": "清空「{0}」的内容？",
+      "tr": "Exinanere contenta “{0}”?"
+    },
+    {
+      "zh": "网页 · {0} · {1}",
+      "tr": "Pagina interretialis · {0} · {1}"
+    },
+    {
+      "zh": "「{0}」· {1}/{2} · {3}",
+      "tr": "“{0}” · {1}/{2} · {3}"
+    },
+    {
+      "zh": "{0} · 本地视频",
+      "tr": "{0} · pellicula localis"
+    },
+    {
+      "zh": "共 {0} 个可测源",
+      "tr": "Fontes probandi: {0} in summa"
+    },
+    {
+      "zh": "删除分区「{0}」？",
+      "tr": "Delere sectionem “{0}”?"
+    },
+    {
+      "zh": "已更新文件夹：{0}",
+      "tr": "Capsa renovata est: {0}"
+    },
+    {
+      "zh": "已重新扫描「{0}」",
+      "tr": "“{0}” iterum inspecta est"
+    },
+    {
+      "zh": "本地视频 · {0}",
+      "tr": "Pellicula localis · {0}"
+    },
+    {
+      "zh": "画面比例已设为{0}",
+      "tr": "Proportio imaginis posita est: {0}"
+    },
+    {
+      "zh": "视频分区 · {0}",
+      "tr": "Sectio pellicularum · {0}"
+    },
+    {
+      "zh": "读取文件失败：{0}",
+      "tr": "Lectio fasciculi defecit: {0}"
+    },
+    {
+      "zh": "「{0}」还是空的",
+      "tr": "“{0}” adhuc vacua est"
+    },
+    {
+      "zh": "直播源 · {0}",
+      "tr": "Fons vivus · {0}"
+    },
+    {
+      "zh": "{0}（错误码 {1}）",
+      "tr": "{0} (codex erroris {1})"
+    },
+    {
+      "zh": "{0}+ 个视频",
+      "tr": "Pelliculae: {0}+"
+    },
+    {
+      "zh": "删除「{0}」？",
+      "tr": "Delere “{0}”?"
+    },
+    {
+      "zh": "测速失败：{0}",
+      "tr": "Probatio celeritatis defecit: {0}"
+    },
+    {
+      "zh": "第 {0} 行：{1}",
+      "tr": "Versus {0}: {1}"
+    },
+    {
+      "zh": "网页 · {0}",
+      "tr": "Pagina interretialis · {0}"
+    },
+    {
+      "zh": "{0} 个频道",
+      "tr": "Canales: {0}"
+    },
+    {
+      "zh": "{0} 个视频",
+      "tr": "Pelliculae: {0}"
+    },
+    {
+      "zh": "视频分区{0}",
+      "tr": "Sectio pellicularum {0}"
+    },
+    {
+      "zh": "分片 {0}",
+      "tr": "Frustum {0}"
+    },
+    {
+      "zh": "质量{0}",
+      "tr": "qualitas {0}"
+    }
+  ]
+}
