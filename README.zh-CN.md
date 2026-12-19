@@ -4,6 +4,8 @@
 
 云汐电视是一款原生 Android 播放器，用来播放直播源、网页和本地视频。电视和手机横屏都能使用。无广告、无账号、不向云端上传你的频道配置。
 
+> **电视兼容性说明：** 云汐电视主要面向电视使用，目前只在 **TCL 65V69E（Android 9）** 上实测过。**其他品牌的电视还没有测试**，遥控器按键、焦点移动和界面表现可能不同；欢迎反馈你的电视品牌和 Android 版本。
+
 **当前版本：** 1.16.0 · **系统要求：** Android 8.0+（API 26）· **屏幕方向：** 横屏
 
 **[下载最新 APK](https://github.com/FENGlingqiyuan/YunxiTV/releases/latest)** · [全部版本](https://github.com/FENGlingqiyuan/YunxiTV/releases) · [发布说明](docs/RELEASE_NOTES.md)

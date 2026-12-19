@@ -4,6 +4,8 @@
 
 Yunxi TV est levis lusor Androidis pro canalibus vivis, paginis interretialibus et pelliculis localibus. In televisione et telephono in forma transversa uti potes. Sine praeconio, sine ratione, sine onere in nubem.
 
+> **Nota de televisione:** Yunxi TV maxime ad usum in televisione destinatur. Solum in **TCL 65V69E (Android 9)** probata est. **Aliae notae televisionum nondum probatae sunt**; claves remotae, cursus et dispositio imaginis differre possunt. Nomen televisionis et versionem Android nuntia.
+
 **Versio novissima:** 1.16.0 · **Systema:** Android 8.0 vel superius (API 26) · **Orientatio:** transversa
 
 **[Librum APK novissimum descende](https://github.com/FENGlingqiyuan/YunxiTV/releases/latest)** · [Omnes versiones](https://github.com/FENGlingqiyuan/YunxiTV/releases) · [Notae versionis](docs/RELEASE_NOTES.md)

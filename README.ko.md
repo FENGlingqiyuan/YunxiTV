@@ -4,6 +4,8 @@
 
 Yunxi TV는 라이브 스트림, 웹 페이지, 로컬 동영상을 재생하는 가벼운 Android 플레이어입니다. TV와 스마트폰 모두 가로 화면에서 사용할 수 있습니다. 광고 없음, 계정 없음, 채널 설정을 클라우드로 업로드하지 않습니다.
 
+> **TV 호환성 참고:** Yunxi TV는 주로 TV 사용을 목표로 합니다. 현재 **TCL 65V69E(Android 9)** 에서만 실기 테스트를 마쳤습니다. **다른 TV 브랜드는 아직 테스트하지 않았으며** 리모컨 키, 포커스 이동, 화면 배치가 다를 수 있습니다. TV 브랜드와 Android 버전을 알려 주세요.
+
 **최신 버전:** 1.16.0 · **지원 시스템:** Android 8.0 이상(API 26) · **화면 방향:** 가로
 
 **[최신 APK 다운로드](https://github.com/FENGlingqiyuan/YunxiTV/releases/latest)** · [모든 릴리스](https://github.com/FENGlingqiyuan/YunxiTV/releases) · [릴리스 노트](docs/RELEASE_NOTES.md)

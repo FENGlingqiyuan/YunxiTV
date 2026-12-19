@@ -4,7 +4,13 @@
 
 ## English
 
-Yunxi TV 1.16.0 is a phone-layout fix release.
+Yunxi TV 1.16.0 focuses on TV use, with phone-layout fixes included.
+
+### TV compatibility
+
+- Main target: TV use.
+- Tested on: **TCL 65V69E (Android 9)**.
+- **Other TV brands have not been tested yet.** Remote keys, focus behavior and layouts may differ by brand. Please report your TV brand and Android version if you find an issue.
 
 ### Fixed
 
@@ -27,7 +33,13 @@ Yunxi TV 1.16.0 is a phone-layout fix release.
 
 ## 中文
 
-云汐电视 1.16.0 是一个修复手机端界面布局的版本。
+云汐电视 1.16.0 以电视使用为主要目标，同时包含手机端布局修复。
+
+### 电视兼容性
+
+- 主要目标：电视使用。
+- 已实测：**TCL 65V69E（Android 9）**。
+- **其他品牌的电视尚未测试。** 不同品牌的遥控器按键、焦点移动和界面表现可能不同；遇到问题请反馈电视品牌和 Android 版本。
 
 ### 修复
 
