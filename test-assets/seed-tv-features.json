@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "lastSectionId": "sec-tvtest",
+  "lastPlayedKey": "item:web-01",
+  "settings": {
+    "resolutionHeight": 0,
+    "aspectRatio": "fit",
+    "allowWebTouch": false,
+    "autoReconnect": true,
+    "cursorEnabled": false,
+    "cursorSpeed": 2,
+    "scrollUpKey": 15,
+    "scrollDownKey": 7,
+    "scrollSpeed": 2,
+    "language": "zh-CN",
+    "themeId": "default"
+  },
+  "sections": [
+    {
+      "id": "sec-tvtest",
+      "name": "滚轮与焦点测试",
+      "kind": "CHANNELS",
+      "folder": "",
+      "items": [
+        {
+          "id": "web-01",
+          "name": "滚动测试网页 01",
+          "kind": "WEB",
+          "url": "http://127.0.0.1:8765/web/scroll-test.html",
+          "web": {
+            "desktopMode": true,
+            "autoFullscreen": false
+          }
+        },
+        {
+          "id": "web-02",
+          "name": "滚动测试网页 02",
+          "kind": "WEB",
+          "url": "http://127.0.0.1:8765/web/scroll-test.html",
+          "web": {
+            "desktopMode": true,
+            "autoFullscreen": false
+          }
+        },
+        {
+          "id": "web-03",
+          "name": "滚动测试网页 03",
+          "kind": "WEB",
+          "url": "http://127.0.0.1:8765/web/scroll-test.html",
+          "web": {
+            "desktopMode": true,
+            "autoFullscreen": false
+          }
+        },
+        {
+          "id": "web-04",
+          "name": "滚动测试网页 04",
+          "kind": "WEB",
+          "url": "http://127.0.0.1:8765/web/scroll-test.html",
+          "web": {
+            "desktopMode": true,
+            "autoFullscreen": false
+          }
+        },
+        {
+          "id": "web-05",
+          "name": "滚动测试网页 05",
+          "kind": "WEB",
+          "url": "http://127.0.0.1:8765/web/scroll-test.html",
+          "web": {
+            "desktopMode": true,
+            "autoFullscreen": false
+          }
+        },
+        {
+          "id": "web-06",
+          "name": "滚动测试网页 06",
+          "kind": "WEB",
+          "url": "http://127.0.0.1:8765/web/scroll-test.html",
+          "web": {
+            "desktopMode": true,
+            "autoFullscreen": false
+          }
+        },
+        {
+          "id": "web-07",
+          "name": "滚动测试网页 07",
+          "kind": "WEB",
+          "url": "http://127.0.0.1:8765/web/scroll-test.html",
+          "web": {
+            "desktopMode": true,
+            "autoFullscreen": false
+          }
+        },
+        {
+          "id": "web-08",
+          "name": "滚动测试网页 08",
+          "kind": "WEB",
+          "url": "http://127.0.0.1:8765/web/scroll-test.html",
+          "web": {
+            "desktopMode": true,
+            "autoFullscreen": false
+          }
+        },
+        {
+          "id": "web-09",
+          "name": "滚动测试网页 09",
+          "kind": "WEB",
+          "url": "http://127.0.0.1:8765/web/scroll-test.html",
+          "web": {
+            "desktopMode": true,
+            "autoFullscreen": false
+          }
+        },
+        {
+          "id": "web-10",
+          "name": "滚动测试网页 10",
+          "kind": "WEB",
+          "url": "http://127.0.0.1:8765/web/scroll-test.html",
+          "web": {
+            "desktopMode": true,
+            "autoFullscreen": false
+          }
+        },
+        {
+          "id": "web-11",
+          "name": "滚动测试网页 11",
+          "kind": "WEB",
+          "url": "http://127.0.0.1:8765/web/scroll-test.html",
+          "web": {
+            "desktopMode": true,
+            "autoFullscreen": false
+          }
+        },
+        {
+          "id": "web-12",
+          "name": "滚动测试网页 12",
+          "kind": "WEB",
+          "url": "http://127.0.0.1:8765/web/scroll-test.html",
+          "web": {
+            "desktopMode": true,
+            "autoFullscreen": false
+          }
+        },
+        {
+          "id": "web-13",
+          "name": "滚动测试网页 13",
+          "kind": "WEB",
+          "url": "http://127.0.0.1:8765/web/scroll-test.html",
+          "web": {
+            "desktopMode": true,
+            "autoFullscreen": false
+          }
+        },
+        {
+          "id": "web-14",
+          "name": "滚动测试网页 14",
+          "kind": "WEB",
+          "url": "http://127.0.0.1:8765/web/scroll-test.html",
+          "web": {
+            "desktopMode": true,
+            "autoFullscreen": false
+          }
+        }
+      ]
+    }
+  ]
+}

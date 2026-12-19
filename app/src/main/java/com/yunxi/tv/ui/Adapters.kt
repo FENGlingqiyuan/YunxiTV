@@ -115,6 +115,7 @@ class ChannelAdapter(
                 append("网页 · ")
                 append(webBrowsingLabel(item.webPrefs.desktopMode))
                 if (item.webPrefs.autoFullscreen) append(" · 自动全屏")
+                if (item.webPrefs.nativePlayer) append(" · 原生优先")
                 append(" · ")
                 append(hostOf(item.url))
             }

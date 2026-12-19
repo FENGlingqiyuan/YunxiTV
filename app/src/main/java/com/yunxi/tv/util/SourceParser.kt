@@ -1,5 +1,6 @@
 package com.yunxi.tv.util
 
+import com.yunxi.tv.model.ChannelKind
 import java.net.URLDecoder
 import java.util.Locale
 
@@ -11,6 +12,18 @@ data class ParsedSource(
 
 data class SourceParseResult(
     val items: List<ParsedSource>,
+    val errors: List<String>
+)
+
+data class MixedParsedSource(
+    val name: String,
+    val url: String,
+    val kind: ChannelKind,
+    val group: String? = null
+)
+
+data class MixedParseResult(
+    val items: List<MixedParsedSource>,
     val errors: List<String>
 )
 
@@ -41,6 +54,70 @@ object SourceParser {
     fun parseLive(input: String): SourceParseResult = parse(input, web = false)
 
     fun parseWeb(input: String): SourceParseResult = parse(input, web = true)
+
+    private val MEDIA_EXTENSIONS = setOf(
+        "m3u8", "m3u", "flv", "ts", "mpd", "mp4", "webm", "mkv",
+        "m4v", "mov", "aac", "mp3", "ogg", "wav", "m4s"
+    )
+
+    /**
+     * Decide whether a link in the unified editor is a live source or a webpage.
+     * Media extensions and non-HTTP stream schemes are live; ordinary http(s)
+     * URLs default to webpage. A missing scheme is left to validateUrl() to
+     * report; it is classified as web so that message is friendly.
+     */
+    fun classifyKind(url: String): ChannelKind {
+        val scheme = schemeOf(url)?.lowercase(Locale.US) ?: return ChannelKind.WEB
+        if (scheme != "http" && scheme != "https") return ChannelKind.LIVE
+        val clean = url.trim()
+            .substringBefore('#')
+            .substringBefore('?')
+            .lowercase(Locale.US)
+        val filename = clean.substringAfterLast('/', "")
+        val ext = if (filename.contains('.')) filename.substringAfterLast('.') else ""
+        if (ext in MEDIA_EXTENSIONS || clean.contains("tsfile")) return ChannelKind.LIVE
+        return ChannelKind.WEB
+    }
+
+    /**
+     * Unified import: each plain line is "频道名 链接" and its kind is detected
+     * per line. M3U input is treated as a live playlist.
+     */
+    fun parseMixed(input: String): MixedParseResult {
+        val normalized = input.replace("\r\n", "\n").replace('\r', '\n')
+        val trimmedStart = normalized.trimStart('\uFEFF', ' ', '\t', '\n')
+        val isM3u = trimmedStart.startsWith("#EXTM3U", ignoreCase = true) ||
+            normalized.contains("#EXTINF", ignoreCase = true)
+        if (isM3u) {
+            val playlist = parseM3u(normalized, web = false)
+            return MixedParseResult(
+                playlist.items.map { MixedParsedSource(it.name, it.url, ChannelKind.LIVE, it.group) },
+                playlist.errors
+            )
+        }
+        val items = mutableListOf<MixedParsedSource>()
+        val errors = mutableListOf<String>()
+        normalized.split('\n').forEachIndexed { index, raw ->
+            val line = raw.trim().trimStart('\uFEFF').trim()
+            if (line.isEmpty() || line.startsWith("#")) return@forEachIndexed
+            val match = ANY_URL.find(line)
+            if (match == null) {
+                errors.add("第 ${index + 1} 行：没有找到链接，请按“频道名 链接”填写")
+                return@forEachIndexed
+            }
+            val url = cleanUrl(match.value)
+            val kind = classifyKind(url)
+            val before = line.substring(0, match.range.first).trim().trim('|', '｜', ',', '，').trim()
+            val name = before.ifBlank { deriveName(url, kind == ChannelKind.WEB) }
+            val problem = validateUrl(url, kind == ChannelKind.WEB)
+            if (problem != null) {
+                errors.add("第 ${index + 1} 行：$problem")
+            } else {
+                items.add(MixedParsedSource(name.take(80), url, kind))
+            }
+        }
+        return MixedParseResult(items, errors)
+    }
 
     private fun parse(input: String, web: Boolean): SourceParseResult {
         val normalized = input.replace("\r\n", "\n").replace('\r', '\n')

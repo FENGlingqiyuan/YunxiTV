@@ -293,7 +293,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
                                     android:lineSpacingExtra="1dp"
-                                    android:text="频道名 + 链接，每行一条；也可读取 M3U 或视频文件夹。"
+                    android:text="频道名 + 链接，每行一条；也可导入 TXT、读取 M3U 或视频文件夹。"
                                     android:textColor="@color/text_secondary"
                                     android:textSize="11sp" />
                             </LinearLayout>
@@ -358,7 +358,7 @@
                             android:focusable="true"
                             android:fontFamily="sans-serif-medium"
                             android:gravity="center"
-                            android:text="＋ 添加直播源"
+                            android:text="＋ 添加直播源/网页"
                             android:textColor="?attr/yxOnAccent"
                             android:textSize="13sp" />
 
@@ -373,7 +373,7 @@
                             android:focusable="true"
                             android:fontFamily="sans-serif-medium"
                             android:gravity="center"
-                            android:text="＋ 添加网页"
+                            android:text="导入 TXT 文件"
                             android:textColor="@color/text_primary"
                             android:textSize="13sp" />
                     </LinearLayout>

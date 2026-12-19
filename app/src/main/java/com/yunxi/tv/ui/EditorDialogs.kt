@@ -99,7 +99,8 @@ fun showNameDialog(
 class SourceEditorDialog(
     private val activity: Activity,
     private val store: TvStore,
-    private val kind: ChannelKind,
+    /** WEB/LIVE for the legacy single-kind editor; null for the unified add editor. */
+    private val kind: ChannelKind?,
     initialSection: String?,
     initialContent: String = "",
     private val editing: ChannelItem? = null,
@@ -112,6 +113,7 @@ class SourceEditorDialog(
     private val isEditing = editing != null
     private val chips = mutableListOf<Pair<TextView, String>>()
     private val isWeb = kind == ChannelKind.WEB
+    private val isMixed = kind == null
 
     init {
         if (isEditing) {
@@ -151,6 +153,15 @@ class SourceEditorDialog(
             b.btnEditorFile.visibility = if (isWeb) View.GONE else View.VISIBLE
             b.btnEditorSave.text = "保存并播放"
             setupSectionChips()
+        }
+        if (isMixed) {
+            b.tvEditorEyeline.text = "添加内容  /  自动识别"
+            b.tvEditorTitle.text = "添加直播源 / 网页"
+            b.tvEditorIntro.text = "填写分区名，粘贴或读取 TXT：每行“频道名 链接”。会按链接自动识别为直播源或网页，保存后存放在本机。"
+            b.tvEditorFormat.text = "自动识别：.m3u8/.m3u/.flv/.ts/.mpd 等媒体后缀或 RTSP/RTMP 作直播源；其他 HTTP/HTTPS 作网页；也支持 M3U 内容"
+            b.etContent.hint = "CCTV1综合 https://example.com/live.m3u8\n新闻网页 https://example.com/news"
+            b.btnEditorFile.text = "读取 TXT / M3U 文件"
+            b.etContent.contentDescription = "直播源和网页列表，每行一个频道名和链接"
         }
         b.btnEditorClose.setOnClickListener { dialog.dismiss() }
         b.btnEditorCancel.setOnClickListener { dialog.dismiss() }
@@ -267,22 +278,29 @@ class SourceEditorDialog(
         }
         if (content.isBlank()) {
             showError(
-                if (isWeb) "还没有填写网页内容。请按“频道名 网页地址”每行一条粘贴。" else "还没有填写直播源内容。请按“频道名 直播源链接”每行一条粘贴。",
+                when {
+                    isMixed -> "还没有填写直播源或网页。请按“频道名 链接”每行一条粘贴，或点上方“读取 TXT / M3U 文件”。"
+                    isWeb -> "还没有填写网页内容。请按“频道名 网页地址”每行一条粘贴。"
+                    else -> "还没有填写直播源内容。请按“频道名 直播源链接”每行一条粘贴。"
+                },
                 focusContent = true
             )
             return
         }
-        val parsed = parse(content)
-        if (parsed.errors.isNotEmpty()) {
-            val more = if (parsed.errors.size > 3) "\n…共 ${parsed.errors.size} 行需要修改" else ""
+        val parsedSingle = if (isMixed) null else parse(content)
+        val parsedMixed = if (isMixed) SourceParser.parseMixed(content) else null
+        val errors = parsedMixed?.errors ?: parsedSingle?.errors ?: emptyList()
+        if (errors.isNotEmpty()) {
+            val more = if (errors.size > 3) "\n…共 ${errors.size} 行需要修改" else ""
             showError(
-                "有 ${parsed.errors.size} 行无法识别，请修改后再保存（本次未添加任何内容）：\n" +
-                    parsed.errors.take(3).joinToString("\n") + more,
+                "有 ${errors.size} 行无法识别，请修改后再保存（本次未添加任何内容）：\n" +
+                    errors.take(3).joinToString("\n") + more,
                 focusContent = true
             )
             return
         }
-        if (parsed.items.isEmpty()) {
+        val parsedCount = parsedMixed?.items?.size ?: parsedSingle?.items?.size ?: 0
+        if (parsedCount == 0) {
             showError("没有找到可添加的内容，请检查输入格式。", focusContent = true)
             return
         }
@@ -294,8 +312,15 @@ class SourceEditorDialog(
         }
         val created = existingChannel == null
         val section = existingChannel ?: store.addNamedSection(sectionName, SectionKind.CHANNELS)
-        val added = parsed.items.map { source ->
-            ChannelItem(name = source.name, kind = kind, url = source.url)
+        val added = if (parsedMixed != null) {
+            parsedMixed.items.map { source ->
+                ChannelItem(name = source.name, kind = source.kind, url = source.url)
+            }
+        } else {
+            val singleKind = kind ?: ChannelKind.LIVE
+            parsedSingle!!.items.map { source ->
+                ChannelItem(name = source.name, kind = singleKind, url = source.url)
+            }
         }
         section.items.addAll(added)
         store.lastSectionId = section.id
@@ -405,11 +430,13 @@ class WebSettingsDialog(
     private val dialog: Dialog = Dialogs.createWrapped(activity, b.root, 650)
     private var desktopMode = item.web.desktopMode
     private var autoFullscreen = item.web.autoFullscreen
+    private var nativePlayer = item.web.nativePlayer
 
     init {
         b.tvWebSettingsTitle.text = item.name
         b.tvWebSettingsSub.text = item.url
         b.switchWebAutoFullscreen.isChecked = autoFullscreen
+        b.switchWebNativePlayer.isChecked = nativePlayer
         updateOptions()
         b.layoutWebMobile.setOnClickListener {
             desktopMode = false
@@ -440,13 +467,15 @@ class WebSettingsDialog(
 
     private fun save() {
         autoFullscreen = b.switchWebAutoFullscreen.isChecked
+        nativePlayer = b.switchWebNativePlayer.isChecked
         val previous = item.web
         val modeChanged = previous.desktopMode != desktopMode
-        if (previous.desktopMode == desktopMode && previous.autoFullscreen == autoFullscreen) {
+        if (previous.desktopMode == desktopMode && previous.autoFullscreen == autoFullscreen &&
+            previous.nativePlayer == nativePlayer) {
             dialog.dismiss()
             return
         }
-        item.web = previous.copy(desktopMode = desktopMode, autoFullscreen = autoFullscreen)
+        item.web = previous.copy(desktopMode = desktopMode, autoFullscreen = autoFullscreen, nativePlayer = nativePlayer)
         store.save()
         dialog.dismiss()
         onSaved(item, modeChanged)

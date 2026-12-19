@@ -198,7 +198,7 @@ const val YUNXI_WEB_SCRIPT = """
         for (var i = 0; i < kids.length; i++) {
           var sibling = kids[i];
           if (sibling !== cur) {
-            nodes.push(sibling);
+            if (nodes.indexOf(sibling) < 0) nodes.push(sibling);
             saveAndForce(sibling, map, 'display', 'none');
           }
         }
@@ -212,6 +212,30 @@ const val YUNXI_WEB_SCRIPT = """
         saveAndForce(ancestors[i], map, ANCESTOR_PROPS[j], ANCESTOR_VALUES[j]);
       }
     }
+  }
+  function fitElementToViewport(el, map) {
+    // Explicit CSS-pixel sizes also work on Chromium 66 WebView (TCL TV);
+    // resize/reinforcement below keeps them matched to the current viewport.
+    var w = window.innerWidth || document.documentElement.clientWidth || 1280;
+    var h = window.innerHeight || document.documentElement.clientHeight || 720;
+    saveAndForce(el, map, 'width', w + 'px');
+    saveAndForce(el, map, 'height', h + 'px');
+  }
+  function reinforceVideo() {
+    if (!activeVideo) return;
+    hideSiblingBranches(activeVideo, savedVideoStyles, videoNodes);
+    forceAncestorOverrides(ancestorList(activeVideo), savedVideoStyles);
+    for (var p in VIDEO_PROPS) saveAndForce(activeVideo, savedVideoStyles, p, VIDEO_PROPS[p]);
+    fitElementToViewport(activeVideo, savedVideoStyles);
+    updateDocumentStyle();
+  }
+  function reinforceFrame() {
+    if (!activeFrame) return;
+    hideSiblingBranches(activeFrame, savedFrameStyles, frameNodes);
+    forceAncestorOverrides(ancestorList(activeFrame), savedFrameStyles);
+    for (var p in FRAME_PROPS) saveAndForce(activeFrame, savedFrameStyles, p, FRAME_PROPS[p]);
+    fitElementToViewport(activeFrame, savedFrameStyles);
+    updateDocumentStyle();
   }
 
   function applyVideo(v) {
@@ -227,6 +251,7 @@ const val YUNXI_WEB_SCRIPT = """
     hideSiblingBranches(v, savedVideoStyles, nodes);
     forceAncestorOverrides(ancestors, savedVideoStyles);
     for (var p in VIDEO_PROPS) saveAndForce(v, savedVideoStyles, p, VIDEO_PROPS[p]);
+    fitElementToViewport(v, savedVideoStyles);
     updateDocumentStyle();
     if (!isTop()) safePost('play');
     report(false);
@@ -253,6 +278,7 @@ const val YUNXI_WEB_SCRIPT = """
     hideSiblingBranches(frame, savedFrameStyles, frameNodes);
     forceAncestorOverrides(ancestors, savedFrameStyles);
     for (var p in FRAME_PROPS) saveAndForce(frame, savedFrameStyles, p, FRAME_PROPS[p]);
+    fitElementToViewport(frame, savedFrameStyles);
     updateDocumentStyle();
     report(false);
   }
@@ -342,11 +368,19 @@ const val YUNXI_WEB_SCRIPT = """
       // before that makes it live outside head and Chromium ignores it.
       var head = document.head;
       if (!head) return;
+      var width = '1280';
+      try {
+        if (window.YunxiNative && window.YunxiNative.getDesktopViewportWidth) {
+          var w = window.YunxiNative.getDesktopViewportWidth();
+          if (w > 0) width = String(w);
+        }
+      } catch (e) {}
+      var desired = 'width=' + width;
       var metas = document.querySelectorAll('meta[name="viewport"]');
       var keep = null;
       for (var i = 0; i < metas.length; i++) {
         var m = metas[i];
-        if (m.parentNode === head && keep === null && m.getAttribute('content') === 'width=1280') {
+        if (m.parentNode === head && keep === null && m.getAttribute('content') === desired) {
           keep = m;
         } else if (m.parentNode) {
           m.parentNode.removeChild(m);
@@ -357,7 +391,7 @@ const val YUNXI_WEB_SCRIPT = """
         // WebView recompute the layout viewport for our desktop layout width.
         var meta = document.createElement('meta');
         meta.setAttribute('name', 'viewport');
-        meta.setAttribute('content', 'width=1280');
+        meta.setAttribute('content', desired);
         head.appendChild(meta);
       }
     } catch (e) {}
@@ -388,6 +422,11 @@ const val YUNXI_WEB_SCRIPT = """
       try { stillThere = document.documentElement.contains(activeFrame); } catch (e) {}
       if (!stillThere) exitFrame(true);
     }
+    // Page scripts can rewrite the video style or append a fresh overlay
+    // after the first enlarge (especially on old WebView). Re-assert the
+    // fullscreen layer and hide fresh siblings on every tick.
+    if (activeVideo) reinforceVideo();
+    if (activeFrame) reinforceFrame();
     var candidate = pickPlayingVideo();
     if (candidate && candidate !== activeVideo) applyVideo(candidate);
     report(false);
@@ -410,6 +449,12 @@ const val YUNXI_WEB_SCRIPT = """
   window.__yunxiExitFullscreen = userExitFullscreen;
   window.__yunxiAutoFsActive = function () { return isTop() && !!(activeVideo || activeFrame); };
   window.addEventListener('message', onMessage, false);
+  window.addEventListener('resize', function () {
+    try { ensureDesktopViewport(); tick(); } catch (e) {}
+  }, true);
+  window.addEventListener('orientationchange', function () {
+    setTimeout(function () { try { ensureDesktopViewport(); tick(); } catch (e) {} }, 120);
+  }, true);
   document.addEventListener('DOMContentLoaded', function () {
     try { ensureDesktopViewport(); tick(); } catch (e) {}
   });
@@ -421,6 +466,6 @@ const val YUNXI_WEB_SCRIPT = """
     }, true);
   }
   try { tick(); } catch (e) {}
-  setInterval(function () { try { tick(); } catch (e) {} }, 850);
+  setInterval(function () { try { tick(); } catch (e) {} }, 650);
 })();
 """

@@ -1,21 +1,7 @@
-import java.util.Properties
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
-
-// Release signing material is intentionally NOT committed. Copy
-// keystore.properties.example to keystore.properties and point it at your own
-// keystore. Without that file the release build falls back to the debug key.
-val signingPropertiesFile = rootProject.file("keystore.properties")
-val signingProperties = Properties().apply {
-    if (signingPropertiesFile.exists()) {
-        signingPropertiesFile.inputStream().use { load(it) }
-    }
-}
-val hasReleaseKey = signingPropertiesFile.exists() &&
-    !signingProperties.getProperty("storeFile").isNullOrBlank()
 
 android {
     namespace = "com.yunxi.tv"
@@ -25,20 +11,24 @@ android {
     defaultConfig {
         applicationId = "com.yunxi.tv"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 6
-        versionName = "1.4.0"
+        // Mimic the TV-compatible reference app (骆驼Live, targetSdk 23) for
+        // TCL TV+OS 3.0 installers. compileSdk stays on 35 for modern APIs.
+        targetSdk = 23
+    versionCode = 18
+    versionName = "1.16.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
         create("release") {
-            if (hasReleaseKey) {
-                storeFile = rootProject.file(signingProperties.getProperty("storeFile"))
-                storePassword = signingProperties.getProperty("storePassword", "")
-                keyAlias = signingProperties.getProperty("keyAlias", "")
-                keyPassword = signingProperties.getProperty("keyPassword", "")
-            }
+            storeFile = rootProject.file("keystore/yunxi-release.jks")
+            storePassword = "YunxiTV2026Release"
+            keyAlias = "yunxi"
+            keyPassword = "YunxiTV2026Release"
+            // The reference app that installs on TCL 65V69E is JAR v1-only.
+            // Keep this TV compatibility build on the same scheme (no v2 block).
+            enableV1Signing = true
+            enableV2Signing = false
         }
     }
 
@@ -48,9 +38,11 @@ android {
             versionNameSuffix = "-debug"
         }
         release {
-            isMinifyEnabled = false
-            isShrinkResources = false
-            signingConfig = signingConfigs.getByName(if (hasReleaseKey) "release" else "debug")
+            // Smaller install package: important for older TVs with limited
+            // storage and for reliable sideloading over chat/USB transfers.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.getByName("release")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
@@ -65,6 +57,11 @@ android {
     buildFeatures {
         viewBinding = true
         buildConfig = true
+    }
+    lint {
+        // Sideloaded TV build: keep targetSdk 30 for old TCL installers rather
+        // than the newer Google Play upload requirement.
+        disable += "ExpiredTargetSdkVersion"
     }
     packaging {
         resources {

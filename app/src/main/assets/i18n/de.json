@@ -359,7 +359,21 @@
     "无法打开浏览器": "Browser konnte nicht geöffnet werden",
     "无法复制到剪贴板": "Kopieren in die Zwischenablage nicht möglich",
     "jini 的 B 站头像": "jinis Bilibili-Avatar",
-    "下次打开接着播放上一次的频道；上下滑换台。": "Beim nächsten Öffnen wird der zuletzt gesehene Kanal fortgesetzt. Zum Umschalten nach oben/unten wischen."
+    "下次打开接着播放上一次的频道；上下滑换台。": "Beim nächsten Öffnen wird der zuletzt gesehene Kanal fortgesetzt. Zum Umschalten nach oben/unten wischen.",
+    "遥控器与光标": "Fernbedienung & Cursor",
+    "打开光标": "Cursor aktivieren",
+    "开启后，用遥控器方向键移动光标，按 OK 点击光标所在位置；屏幕两侧会出现「频道」「设置」按钮供光标点击。": "Wenn aktiv, bewegen die Pfeiltasten der Fernbedienung den Cursor und OK klickt an seiner Position. An beiden Bildschirmrändern erscheinen die Schaltflächen „Kanäle“ und „Einstellungen“, die der Cursor anklicken kann.",
+    "光标移动速度": "Cursorgeschwindigkeit",
+    "慢": "Langsam",
+    "标准": "Normal",
+    "快": "Schnell",
+    "很快": "Sehr schnell",
+    "复制全部直播源链接": "Alle Live-Quellen-Links kopieren",
+    "复制全部网页链接": "Alle Webseiten-Links kopieren",
+    "复制全部链接": "Alle Links kopieren",
+    "已复制全部直播源链接": "Alle Live-Quellen-Links kopiert",
+    "已复制全部网页链接": "Alle Webseiten-Links kopiert",
+    "已复制全部链接": "Alle Links kopiert"
   },
   "patterns": [
     {

@@ -271,6 +271,9 @@ object I18n {
         }
     }
 
+    /** True while one of the app's dialogs (or an IME dialog) is on screen. */
+    fun hasVisibleDialog(): Boolean = watchedDialogs.any { it.ref.get()?.isShowing == true }
+
     private val dialogTicker = object : Runnable {
         override fun run() {
             dialogTickerScheduled = false

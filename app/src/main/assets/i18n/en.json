@@ -361,7 +361,21 @@
     "无法打开浏览器": "Unable to open a browser",
     "无法复制到剪贴板": "Unable to copy to clipboard",
     "jini 的 B 站头像": "jini's Bilibili avatar",
-    "下次打开接着播放上一次的频道；上下滑换台。": "Next time, playback resumes with your last channel. Swipe up or down to switch."
+    "下次打开接着播放上一次的频道；上下滑换台。": "Next time, playback resumes with your last channel. Swipe up or down to switch.",
+    "遥控器与光标": "Remote control & cursor",
+    "打开光标": "Enable cursor",
+    "开启后，用遥控器方向键移动光标，按 OK 点击光标所在位置；屏幕两侧会出现「频道」「设置」按钮供光标点击。": "When on, use the remote's arrow keys to move the pointer and press OK to click at the pointer. Channels and Settings pills appear at both screen edges for the pointer to click.",
+    "光标移动速度": "Cursor movement speed",
+    "慢": "Slow",
+    "标准": "Normal",
+    "快": "Fast",
+    "很快": "Very fast",
+    "复制全部直播源链接": "Copy all live source links",
+    "复制全部网页链接": "Copy all webpage links",
+    "复制全部链接": "Copy all links",
+    "已复制全部直播源链接": "Copied all live source links",
+    "已复制全部网页链接": "Copied all webpage links",
+    "已复制全部链接": "Copied all links"
   },
   "patterns": [
     {

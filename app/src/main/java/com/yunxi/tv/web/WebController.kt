@@ -25,7 +25,7 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import com.yunxi.tv.BuildConfig
 import com.yunxi.tv.model.WebPrefs
-import com.yunxi.tv.util.desktopInitialScalePercent
+import com.yunxi.tv.util.desktopViewportWidthDp
 import java.util.Locale
 
 /**
@@ -38,6 +38,10 @@ class YunxiWebBridge internal constructor(private val controller: WebController)
 
     @JavascriptInterface
     fun isDesktopMode(): Boolean = controller.isDesktopMode()
+
+    /** Actual CSS width for desktop-mode layout on this device (phone/tablet/TV vary). */
+    @JavascriptInterface
+    fun getDesktopViewportWidth(): Int = controller.desktopViewportWidth()
 
     @JavascriptInterface
     fun onFullscreenState(active: Boolean) = controller.onJsFullscreenState(active)
@@ -54,6 +58,8 @@ class WebController(
         fun onWebFinished(url: String, title: String?)
         fun onWebFailed(title: String, detail: String)
         fun onFullscreenChanged(active: Boolean)
+        /** An HLS playlist request seen inside the current web page. */
+        fun onWebStreamFound(url: String, headers: Map<String, String>)
     }
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -66,6 +72,8 @@ class WebController(
     private var pageFailed = false
     private var lastRequestedUrl: String? = null
     private var pageLoading = false
+    private var usableNotified = false
+    private val sniffedStreams = LinkedHashSet<String>()
     private var loadingToken = 0
     private var loadingTimeout: Runnable? = null
 
@@ -110,6 +118,13 @@ class WebController(
             setAcceptThirdPartyCookies(webView, true)
         }
         webView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+                if (active) {
+                    runCatching { maybeSniffStream(request.url?.toString().orEmpty(), request.requestHeaders) }
+                }
+                return null
+            }
+
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val scheme = request.url.scheme?.lowercase(Locale.US) ?: return true
                 return scheme != "http" && scheme != "https"
@@ -117,7 +132,9 @@ class WebController(
 
             override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
                 if (!active || url.isNullOrBlank() || url == "about:blank") return
+                android.util.Log.i("YunxiWeb", "started $url")
                 pageFailed = false
+                usableNotified = false
                 pageLoading = true
                 val token = ++loadingToken
                 loadingTimeout?.let { mainHandler.removeCallbacks(it) }
@@ -137,19 +154,28 @@ class WebController(
                 listener.onWebLoading(url)
             }
 
+            /**
+             * Chromium 66 (TCL TV) can wait a long time before onPageFinished
+             * because ads/trackers keep loading. The first committed frame is
+             * already usable: dismiss our loading card and inject the fallback
+             * fullscreen script here instead of waiting for every resource.
+             */
+            override fun onPageCommitVisible(view: WebView, url: String?) {
+                if (!active || url.isNullOrBlank() || url == "about:blank" || pageFailed) return
+                android.util.Log.i("YunxiWeb", "commitVisible $url")
+                if (!documentStartSupported) view.evaluateJavascript(YUNXI_WEB_SCRIPT, null)
+                notifyPageUsable(view, url)
+            }
+
             override fun onPageFinished(view: WebView, url: String?) {
                 if (!active || url.isNullOrBlank() || url == "about:blank") return
+                android.util.Log.i("YunxiWeb", "finished $url")
                 if (!documentStartSupported) {
                     // Fallback for older WebView versions: inject into the top
                     // document after load. Cross-origin frames may not auto-enlarge.
                     view.evaluateJavascript(YUNXI_WEB_SCRIPT, null)
                 }
-                if (!pageFailed) {
-                    cancelLoadingTimeout()
-                    pageLoading = false
-                    listener.onWebFinished(url, view.title)
-                    view.evaluateJavascript("window.__yunxiAutoSync && window.__yunxiAutoSync();", null)
-                }
+                if (!pageFailed) notifyPageUsable(view, url)
             }
 
             override fun onReceivedError(
@@ -256,6 +282,7 @@ class WebController(
     fun load(url: String, webPrefs: WebPrefs) {
         active = true
         pageFailed = false
+        synchronized(sniffedStreams) { sniffedStreams.clear() }
         lastRequestedUrl = url
         prefs = webPrefs
         applyPreferences(webPrefs)
@@ -266,6 +293,7 @@ class WebController(
         val url = lastRequestedUrl ?: return
         active = true
         pageFailed = false
+        synchronized(sniffedStreams) { sniffedStreams.clear() }
         prefs?.let { applyPreferences(it) }
         webView.loadUrl(url)
     }
@@ -278,21 +306,47 @@ class WebController(
         s.builtInZoomControls = true
         s.displayZoomControls = false
         s.setSupportZoom(true)
-        // Desktop mode opens pre-zoomed so a 1280px desktop layout fits the
-        // device width immediately. Without this, some pages render only their
-        // top-left corner at 100% and need a manual pinch-to-zoom-out.
-        if (p.desktopMode) {
-            val metrics = host.resources.displayMetrics
-            val widthPx = viewportWidthPx().takeIf { it > 0 } ?: metrics.widthPixels
-            webView.setInitialScale(desktopInitialScalePercent(widthPx, metrics.density))
-        } else {
-            webView.setInitialScale(0)
-        }
+        // Desktop pages get a viewport width equal to the real device width in
+        // dp (injected by the JS meta viewport), so 100% zoom fits the screen.
+        // Do not force a fixed 1280px layout and shrink phones by 28-60%.
+        webView.setInitialScale(if (p.desktopMode) 100 else 0)
     }
 
     private fun cancelLoadingTimeout() {
         loadingTimeout?.let { mainHandler.removeCallbacks(it) }
         loadingTimeout = null
+    }
+
+    private fun maybeSniffStream(url: String, requestHeaders: Map<String, String>?) {
+        if (!active || url.isBlank()) return
+        val path = url.substringBefore('#').substringBefore('?').lowercase(Locale.US)
+        if (!path.endsWith(".m3u8") && !path.endsWith(".m3u")) return
+        val added = synchronized(sniffedStreams) { sniffedStreams.add(url) }
+        if (!added) return
+        val headers = HashMap<String, String>()
+        requestHeaders?.let { for ((k, v) in it) if (k.isNotBlank() && v.isNotBlank()) headers[k] = v }
+        mainHandler.post {
+            if (active) listener.onWebStreamFound(url, headers)
+        }
+    }
+
+    private fun notifyPageUsable(view: WebView, url: String) {
+        if (!active || pageFailed || usableNotified) return
+        usableNotified = true
+        android.util.Log.i("YunxiWeb", "usable $url")
+        cancelLoadingTimeout()
+        pageLoading = false
+        listener.onWebFinished(url, view.title)
+        view.evaluateJavascript("window.__yunxiAutoSync && window.__yunxiAutoSync();", null)
+    }
+
+    /** Used by the configurable remote scroll-wheel keys (8/0 by default). */
+    fun scrollBy(pixels: Int) {
+        if (!active || pixels == 0) return
+        webView.evaluateJavascript(
+            "(function(){try{window.scrollBy(0,$pixels);}catch(e){}})();",
+            null
+        )
     }
 
     fun stop() {
@@ -304,6 +358,7 @@ class WebController(
         cancelLoadingTimeout()
         lastRequestedUrl = null
         prefs = null
+        synchronized(sniffedStreams) { sniffedStreams.clear() }
         webView.stopLoading()
         runCatching { webView.loadUrl("about:blank") }
         mainHandler.post { listener.onFullscreenChanged(false) }
@@ -353,6 +408,12 @@ class WebController(
     internal fun isAutoFullscreenEnabled(): Boolean = active && prefs?.autoFullscreen == true
 
     internal fun isDesktopMode(): Boolean = active && prefs?.desktopMode == true
+
+    internal fun desktopViewportWidth(): Int {
+        val metrics = host.resources.displayMetrics
+        val widthPx = viewportWidthPx().takeIf { it > 0 } ?: metrics.widthPixels
+        return desktopViewportWidthDp(widthPx, metrics.density)
+    }
 
     internal fun onJsFullscreenState(isActive: Boolean) {
         mainHandler.post {

@@ -1,15 +1,19 @@
 # Gradle / Android build output
 .gradle/
+.kotlin/
 build/
 app/build/
 local.properties
+
+# Private signing material and local release packages (never commit)
 keystore.properties
+keystore/
 *.jks
 *.keystore
-keystore/
 release/
 *.apk
-.kotlin/
+*.zip
+*.log
 
 # Generated test downloads and media assets
 test-assets/media/
@@ -18,7 +22,6 @@ test-assets/server.log
 build-*.log
 compile-*.log
 wrapper.log
-*.log
 
 # IDE
 .idea/

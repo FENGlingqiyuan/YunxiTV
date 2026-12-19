@@ -8,7 +8,9 @@ enum class SectionKind { CHANNELS, VIDEO_FOLDER }
 
 data class WebPrefs(
     val desktopMode: Boolean = false,
-    val autoFullscreen: Boolean = false
+    val autoFullscreen: Boolean = false,
+    /** Per-web-channel experiment: sniff HLS requests and try native ExoPlayer first. */
+    val nativePlayer: Boolean = false
 )
 
 class ChannelItem(

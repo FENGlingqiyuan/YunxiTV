@@ -1,11 +1,13 @@
 package com.yunxi.tv.data
 
 import android.content.Context
+import android.view.KeyEvent
 import com.yunxi.tv.model.ChannelItem
 import com.yunxi.tv.model.ChannelKind
 import com.yunxi.tv.model.SectionKind
 import com.yunxi.tv.model.TvSection
 import com.yunxi.tv.model.WebPrefs
+import com.yunxi.tv.util.RemoteScroll
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -26,6 +28,15 @@ class TvStore(private val context: Context) {
     var aspectRatio: String = "fit"
     var allowWebTouch: Boolean = false
     var autoReconnect: Boolean = true
+    /** Remote D-pad virtual pointer mode: on = move pointer, OK clicks at the pointer. */
+    var cursorEnabled: Boolean = false
+    /** 1 = slow, 2 = normal, 3 = fast, 4 = very fast. */
+    var cursorSpeed: Int = 2
+    /** Remote keys used as a scroll wheel while the cursor (or a panel) is active. */
+    var scrollUpKey: Int = KeyEvent.KEYCODE_8
+    var scrollDownKey: Int = KeyEvent.KEYCODE_0
+    /** 1 = slow, 2 = standard, 3 = fast, 4 = very fast. */
+    var scrollSpeed: Int = 2
     var language: String = "zh-CN"
     var themeId: String = "default"
 
@@ -39,6 +50,11 @@ class TvStore(private val context: Context) {
         aspectRatio = "fit"
         allowWebTouch = false
         autoReconnect = true
+        cursorEnabled = false
+        cursorSpeed = 2
+        scrollUpKey = KeyEvent.KEYCODE_8
+        scrollDownKey = KeyEvent.KEYCODE_0
+        scrollSpeed = 2
         language = "zh-CN"
         themeId = "default"
         if (!storeFile.exists()) return
@@ -52,6 +68,15 @@ class TvStore(private val context: Context) {
                 aspectRatio = settings.optString("aspectRatio", "fit")
                 allowWebTouch = settings.optBoolean("allowWebTouch", false)
                 autoReconnect = settings.optBoolean("autoReconnect", true)
+                cursorEnabled = settings.optBoolean("cursorEnabled", false)
+                cursorSpeed = settings.optInt("cursorSpeed", 2).coerceIn(1, 4)
+                val cleanKeys = RemoteScroll.sanitize(
+                    settings.optInt("scrollUpKey", KeyEvent.KEYCODE_8),
+                    settings.optInt("scrollDownKey", KeyEvent.KEYCODE_0)
+                )
+                scrollUpKey = cleanKeys.first
+                scrollDownKey = cleanKeys.second
+                scrollSpeed = settings.optInt("scrollSpeed", 2).coerceIn(1, 4)
                 language = settings.optString("language", "zh-CN").ifBlank { "zh-CN" }
                 themeId = settings.optString("themeId", "default").ifBlank { "default" }
             }
@@ -87,7 +112,8 @@ class TvStore(private val context: Context) {
                             url = url,
                             web = WebPrefs(
                                 desktopMode = web?.optBoolean("desktopMode", false) ?: false,
-                                autoFullscreen = web?.optBoolean("autoFullscreen", false) ?: false
+                                autoFullscreen = web?.optBoolean("autoFullscreen", false) ?: false,
+                                nativePlayer = web?.optBoolean("nativePlayer", false) ?: false
                             )
                         )
                     )
@@ -121,6 +147,11 @@ class TvStore(private val context: Context) {
                 put("aspectRatio", aspectRatio)
                 put("allowWebTouch", allowWebTouch)
                 put("autoReconnect", autoReconnect)
+                put("cursorEnabled", cursorEnabled)
+                put("cursorSpeed", cursorSpeed)
+                put("scrollUpKey", scrollUpKey)
+                put("scrollDownKey", scrollDownKey)
+                put("scrollSpeed", scrollSpeed)
                 put("language", language)
                 put("themeId", themeId)
             })
@@ -141,6 +172,7 @@ class TvStore(private val context: Context) {
                     io.put("web", JSONObject().apply {
                         put("desktopMode", item.web.desktopMode)
                         put("autoFullscreen", item.web.autoFullscreen)
+                        put("nativePlayer", item.web.nativePlayer)
                     })
                     items.put(io)
                 }

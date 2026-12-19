@@ -2,6 +2,8 @@ package com.yunxi.tv
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Dialog
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
@@ -11,6 +13,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -23,6 +26,7 @@ import android.view.View
 import android.view.WindowManager
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.DecelerateInterpolator
+import android.webkit.CookieManager
 import android.widget.LinearLayout
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -41,15 +45,22 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.hls.HlsMediaSource
 import androidx.media3.exoplayer.rtsp.RtspMediaSource
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.yunxi.tv.data.TvStore
 import com.yunxi.tv.databinding.ActivityMainBinding
 import com.yunxi.tv.databinding.DialogLanguageBinding
+import com.yunxi.tv.databinding.DialogTxtBrowserBinding
+import com.yunxi.tv.databinding.DialogTxtTransferBinding
+import com.yunxi.tv.databinding.RowActionBinding
 import com.yunxi.tv.i18n.AppLanguage
 import com.yunxi.tv.i18n.I18n
 import com.yunxi.tv.model.ChannelItem
@@ -63,6 +74,8 @@ import com.yunxi.tv.theme.AppThemeManager
 import com.yunxi.tv.ui.ActionSpec
 import com.yunxi.tv.ui.ChannelAdapter
 import com.yunxi.tv.ui.Dialogs
+import com.yunxi.tv.ui.FocusRingView
+import com.yunxi.tv.ui.RemoteCursorView
 import com.yunxi.tv.ui.SectionRailAdapter
 import com.yunxi.tv.ui.SourceEditorDialog
 import com.yunxi.tv.ui.SpeedTestCache
@@ -75,10 +88,16 @@ import com.yunxi.tv.ui.storageAccessNeeded
 import com.yunxi.tv.util.AuthorAvatarLoader
 import com.yunxi.tv.util.AuthorInfo
 import com.yunxi.tv.util.MediaScanner
+import com.yunxi.tv.util.RemoteScroll
 import com.yunxi.tv.util.ScanResult
 import com.yunxi.tv.util.SourceParser
+import com.yunxi.tv.util.TxtUploadServer
+import com.yunxi.tv.util.sectionCopyLines
 import com.yunxi.tv.web.WebController
 import java.io.ByteArrayOutputStream
+import java.io.File
+import java.net.Inet4Address
+import java.net.NetworkInterface
 import java.util.Locale
 import kotlin.math.abs
 
@@ -91,6 +110,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var player: ExoPlayer
     private var webController: WebController? = null
     private var authorAvatarRefreshThread: Thread? = null
+    private var remoteCursorView: RemoteCursorView? = null
+    private var cursorX = 0f
+    private var cursorY = 0f
+    private var cursorPlaced = false
+    private var cursorClickPending = false
 
     private lateinit var sectionAdapter: SectionRailAdapter
     private lateinit var channelAdapter: ChannelAdapter
@@ -127,6 +151,23 @@ class MainActivity : AppCompatActivity() {
     private val speedChips = mutableListOf<Pair<Float, TextView>>()
     private val languageChips = mutableListOf<Pair<String, TextView>>()
     private val themeItems = mutableListOf<Pair<AppTheme, LinearLayout>>()
+    private val cursorSpeedChips = mutableListOf<Pair<Int, TextView>>()
+    private val scrollSpeedChips = mutableListOf<Pair<Int, TextView>>()
+    private var scrollUpKeyChip: TextView? = null
+    private var scrollDownKeyChip: TextView? = null
+    /** -1 = waiting for an up-scroll key, +1 = waiting for a down-scroll key. */
+    private var pendingScrollKeyDir = 0
+    private var txtUploadServer: TxtUploadServer? = null
+    private var txtTransferDialog: Dialog? = null
+    private var pendingOpenTxtBrowser = false
+
+    private var sniffPrompted = false
+    private var sniffSuppressNextWebPlay = false
+    private var nativeSniffFallback: PlayItem? = null
+    private var currentPlayHeaders: Map<String, String> = emptyMap()
+    private var sniffStallTask: Runnable? = null
+    private var sniffNudgeTask: Runnable? = null
+    private var sniffNudgeCount = 0
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private var hideHudRunnable: Runnable? = null
@@ -160,7 +201,12 @@ class MainActivity : AppCompatActivity() {
         if (uri != null && sectionId != null) handleReplaceFolderResult(sectionId, uri)
     }
     private val storagePermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) onStorageAccessGained() else UiKit.toast(this, "没有获得文件读取权限")
+        if (granted) {
+            onStorageAccessGained()
+        } else {
+            pendingOpenTxtBrowser = false
+            UiKit.toast(this, "没有获得文件读取权限")
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -198,6 +244,8 @@ class MainActivity : AppCompatActivity() {
         setupOnboarding()
         setupActionButtons()
         setupProgressTicker()
+        setupRemoteCursor()
+        setupFocusRing()
 
         rebuildChannelPanel()
         if (store.sections.isEmpty()) {
@@ -270,6 +318,10 @@ class MainActivity : AppCompatActivity() {
         hideSystemBars()
         pendingVideoDialog?.takeIf { it.isShowing() }?.refreshStorageButton()
         val needed = storageAccessNeeded(this)
+        if (pendingOpenTxtBrowser && !needed) {
+            pendingOpenTxtBrowser = false
+            showTxtFileBrowser()
+        }
         if (lastStorageAccess && !needed) {
             onStorageAccessGained()
         }
@@ -292,6 +344,7 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         mainHandler.removeCallbacksAndMessages(null)
         cancelAutoRetry()
+        stopTxtTransferServer()
         webController?.destroy()
         webController = null
         if (::player.isInitialized) {
@@ -303,6 +356,10 @@ class MainActivity : AppCompatActivity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
+        if (pendingScrollKeyDir != 0) {
+            cancelScrollKeyCapture()
+            return
+        }
         if (channelPanelOpen) {
             closeChannels()
             return
@@ -335,8 +392,16 @@ class MainActivity : AppCompatActivity() {
     private val playerListener = object : Player.Listener {
         override fun onPlaybackStateChanged(playbackState: Int) {
             if (currentMode != PlayKind.LIVE && currentMode != PlayKind.LOCAL) return
+            if (nativeSniffFallback != null) {
+                Log.i(
+                    "YunxiPlay",
+                    "state=$playbackState isPlaying=${player.isPlaying} pos=${player.currentPosition} " +
+                        "buffered=${player.bufferedPosition} totalBuffered=${player.totalBufferedDuration}"
+                )
+            }
             when (playbackState) {
                 Player.STATE_BUFFERING -> {
+                    if (nativeSniffFallback != null) armSniffNativeStallWatch()
                     if (currentMode == PlayKind.LOCAL && b.videoOverlay.visibility == View.VISIBLE) {
                         hideLoading()
                     } else {
@@ -351,7 +416,10 @@ class MainActivity : AppCompatActivity() {
 
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             if (currentMode != PlayKind.LIVE && currentMode != PlayKind.LOCAL) return
-            if (isPlaying) hideLoading()
+            if (isPlaying) {
+                hideLoading()
+                if (nativeSniffFallback != null) cancelSniffNativeStallWatch()
+            }
             if (currentMode == PlayKind.LOCAL) {
                 updatePlayPauseIcon()
                 if (isPlaying) {
@@ -468,7 +536,7 @@ class MainActivity : AppCompatActivity() {
         b.playerView.layoutParams = lp
     }
 
-    private fun prepareAndPlay(item: PlayItem) {
+    private fun prepareAndPlay(item: PlayItem, headers: Map<String, String> = emptyMap()) {
         val uri = Uri.parse(item.url)
         val path = item.url.substringBefore('?').substringBefore('#').lowercase(Locale.US)
         val mediaBuilder = MediaItem.Builder().setUri(uri).setMediaId(item.key)
@@ -480,6 +548,16 @@ class MainActivity : AppCompatActivity() {
         val scheme = uri.scheme?.lowercase(Locale.US)
         if (scheme == "rtsp" || scheme == "rtsps") {
             player.setMediaSource(RtspMediaSource.Factory().createMediaSource(mediaItem))
+        } else if (headers.isNotEmpty() && (path.endsWith(".m3u8") || path.endsWith(".m3u"))) {
+            // Chromium sniffed HLS stream: reuse its Referer/Cookie/UA so the
+            // CDN accepts ExoPlayer's playlist and segment requests.
+            val httpFactory = DefaultHttpDataSource.Factory()
+                .setDefaultRequestProperties(headers)
+                .setConnectTimeoutMs(15000)
+                .setReadTimeoutMs(20000)
+                .setAllowCrossProtocolRedirects(true)
+            val dataSourceFactory = DefaultDataSource.Factory(this, httpFactory)
+            player.setMediaSource(HlsMediaSource.Factory(dataSourceFactory).createMediaSource(mediaItem))
         } else {
             player.setMediaItem(mediaItem)
         }
@@ -489,7 +567,14 @@ class MainActivity : AppCompatActivity() {
 
     private fun onPlayerReady() {
         hideLoading()
+        cancelSniffNativeStallWatch()
         playbackErrors = 0
+        if (currentMode == PlayKind.LIVE && currentPlayHeaders.isNotEmpty()) {
+            showHud(
+                currentItem?.title ?: "原生播放",
+                "已改用原生 ExoPlayer 播放 · 更省电视资源"
+            )
+        }
         if (currentMode == PlayKind.LOCAL) {
             updateVideoProgressUi()
             updatePlayPauseIcon()
@@ -502,6 +587,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun onPlayerEnded() {
         hideLoading()
+        cancelSniffNativeStallWatch()
         if (currentMode == PlayKind.LOCAL) {
             cancelHideControls()
             showVideoControls(false)
@@ -522,6 +608,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun handlePlayerError(error: PlaybackException) {
         hideLoading()
+        val sniffFallback = nativeSniffFallback
+        if (sniffFallback != null) {
+            Log.i("YunxiSniff", "native playback failed (${error.errorCodeName}); fallback to webpage")
+            fallbackFromSniffedNative("原生播放失败，已切回网页播放")
+            return
+        }
         val item = currentItem ?: return
         if (item.kind == PlayKind.LIVE && store.autoReconnect && playbackErrors == 0) {
             playbackErrors++
@@ -625,6 +717,11 @@ class MainActivity : AppCompatActivity() {
                     webFullscreenActive = active
                     refreshEdgeHints()
                 }
+
+                override fun onWebStreamFound(url: String, headers: Map<String, String>) {
+                    if (currentMode != PlayKind.WEB) return
+                    onSniffCandidate(url, headers)
+                }
             }
         )
     }
@@ -637,6 +734,114 @@ class MainActivity : AppCompatActivity() {
         )
         webFullscreenActive = false
         refreshEdgeHints()
+    }
+
+    /**
+     * Called for HLS playlist requests seen by the WebView. Only web items with
+     * the per-item nativePlayer switch enabled take this path. The switch is
+     * in that channel's 网页设置; there is no interruption dialog any more.
+     */
+    private fun onSniffCandidate(url: String, headers: Map<String, String>) {
+        val item = currentItem ?: return
+        if (currentMode != PlayKind.WEB) return
+        if (!item.webPrefs.nativePlayer) return
+        val lower = url.lowercase(Locale.US)
+        val path = lower.substringBefore('?')
+        if (!path.endsWith(".m3u8") && !path.endsWith(".m3u")) return
+        if (path.contains("/ad/") || path.contains("advert") || path.contains("preroll") || path.contains("splash")) {
+            Log.i("YunxiSniff", "skip ad-like candidate $url")
+            return
+        }
+        Log.i("YunxiSniff", "found $url headers=${headers.keys.sorted()}")
+        if (sniffPrompted) return
+        sniffPrompted = true
+        val nativeHeaders = buildSniffHeaders(url, headers)
+        Log.i("YunxiSniff", "switch native url=$url headerKeys=${nativeHeaders.keys.sorted()}")
+        val native = item.copy(kind = PlayKind.LIVE, url = url)
+        playItem(native, sniffFallback = item, playHeaders = nativeHeaders)
+        armSniffNativeStallWatch()
+    }
+
+    private fun buildSniffHeaders(url: String, rawHeaders: Map<String, String>): Map<String, String> {
+        val out = linkedMapOf<String, String>()
+        val allowed = setOf("user-agent", "referer", "origin", "cookie", "accept", "accept-language")
+        for ((k, v) in rawHeaders) {
+            if (k.lowercase(Locale.US) in allowed && v.isNotBlank()) out[k] = v
+        }
+        fun has(name: String) = out.keys.any { it.equals(name, ignoreCase = true) }
+        if (!has("User-Agent")) {
+            val ua = runCatching { b.webView.settings.userAgentString }.getOrNull()
+            if (!ua.isNullOrBlank()) out["User-Agent"] = ua
+        }
+        if (!has("Cookie")) {
+            val cookie = runCatching { CookieManager.getInstance().getCookie(url) }.getOrNull()
+            if (!cookie.isNullOrBlank()) out["Cookie"] = cookie
+        }
+        if (!has("Referer")) currentItem?.url?.let { out["Referer"] = it }
+        return out
+    }
+
+    /**
+     * Some live HLS servers (notably CCTV's CDN) hand ExoPlayer a playlist that
+     * initializes MediaCodec but never reaches READY. ExoPlayer doesn't emit an
+     * error in that case, so the old fallback never ran. Watch the first ten
+     * seconds and return to the original webpage if no picture starts.
+     */
+    private fun armSniffNativeStallWatch() {
+        cancelSniffNativeStallWatch()
+        if (nativeSniffFallback == null) return
+        val key = currentItem?.key
+        if (sniffNudgeCount == 0) {
+            val nudge = Runnable {
+                sniffNudgeTask = null
+                if (currentMode != PlayKind.LIVE || nativeSniffFallback == null || currentItem?.key != key) return@Runnable
+                if (sniffNudgeCount != 0 || player.playbackState != Player.STATE_BUFFERING) return@Runnable
+                if (player.bufferedPosition > 2000) {
+                    sniffNudgeCount = 1
+                    val target = (player.bufferedPosition - 300).coerceAtLeast(0)
+                    Log.i(
+                        "YunxiSniff",
+                        "live nudge seekTo=$target from=${player.currentPosition} buffered=${player.bufferedPosition} " +
+                            "totalBuffered=${player.totalBufferedDuration}"
+                    )
+                    player.seekTo(target)
+                }
+            }
+            sniffNudgeTask = nudge
+            mainHandler.postDelayed(nudge, 3_000L)
+        }
+        val task = Runnable {
+            sniffStallTask = null
+            if (currentMode != PlayKind.LIVE || nativeSniffFallback == null || currentItem?.key != key) return@Runnable
+            val ready = player.playbackState == Player.STATE_READY && player.isPlaying
+            Log.i(
+                "YunxiSniff",
+                "native watchdog state=${player.playbackState} isPlaying=${player.isPlaying} " +
+                    "pos=${player.currentPosition} buffered=${player.bufferedPosition} " +
+                    "totalBuffered=${player.totalBufferedDuration}"
+            )
+            if (!ready) fallbackFromSniffedNative("原生播放 10 秒内仍未出画面，已切回原网页")
+        }
+        sniffStallTask = task
+        mainHandler.postDelayed(task, 10_000L)
+    }
+
+    private fun cancelSniffNativeStallWatch() {
+        sniffStallTask?.let { mainHandler.removeCallbacks(it) }
+        sniffStallTask = null
+        sniffNudgeTask?.let { mainHandler.removeCallbacks(it) }
+        sniffNudgeTask = null
+    }
+
+    private fun fallbackFromSniffedNative(message: String) {
+        val fallback = nativeSniffFallback ?: return
+        nativeSniffFallback = null
+        cancelAutoRetry()
+        cancelSniffNativeStallWatch()
+        sniffSuppressNextWebPlay = true
+        Log.i("YunxiSniff", "fallback to webpage: $message")
+        UiKit.toast(this, message)
+        playItem(fallback)
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -684,14 +889,18 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupActionButtons() {
         b.btnExitFullscreen.setOnClickListener { exitWebFullscreenByUser() }
-        // In touch-enabled webpage mode these two floating pills are the ONLY
-        // controls that open the side panels; every other touch belongs to the
-        // webpage. They are hidden while touch is disabled.
-        b.webEdgeLeft.setOnClickListener { if (currentMode == PlayKind.WEB) openChannels() }
-        b.webEdgeRight.setOnClickListener { if (currentMode == PlayKind.WEB) openSettings() }
+        // Two jobs: in touch-enabled webpage mode they are the only chrome
+        // above the WebView, and in remote-cursor mode the pointer can click
+        // them from live, webpage or local playback.
+        b.webEdgeLeft.setOnClickListener {
+            if (currentMode == PlayKind.WEB || store.cursorEnabled) openChannels()
+        }
+        b.webEdgeRight.setOnClickListener {
+            if (currentMode == PlayKind.WEB || store.cursorEnabled) openSettings()
+        }
         b.channelPanel.btnCloseChannels.setOnClickListener { closeChannels() }
-        b.channelPanel.btnAddLive.setOnClickListener { openSourceEditor(ChannelKind.LIVE) }
-        b.channelPanel.btnAddWeb.setOnClickListener { openSourceEditor(ChannelKind.WEB) }
+        b.channelPanel.btnAddLive.setOnClickListener { openUnifiedSourceEditor() }
+        b.channelPanel.btnAddTxt.setOnClickListener { showAddTxtOptions() }
         b.channelPanel.btnAddSection.setOnClickListener { showCreateSectionDialog() }
         b.channelPanel.btnAddVideo.setOnClickListener { openVideoSectionDialog() }
         b.channelPanel.btnSectionManage.setOnClickListener {
@@ -706,6 +915,7 @@ class MainActivity : AppCompatActivity() {
     private fun openChannels() {
         if (b.onboarding.root.visibility == View.VISIBLE) return
         if (channelPanelOpen) return
+        if (pendingScrollKeyDir != 0) cancelScrollKeyCapture()
         hideHud()
         cancelHideControls()
         b.speedMenu.visibility = View.GONE
@@ -732,6 +942,7 @@ class MainActivity : AppCompatActivity() {
             .setInterpolator(DecelerateInterpolator())
             .start()
         refreshEdgeHints()
+        if (!store.cursorEnabled) focusChannelPanelInitial()
     }
 
     private fun openSettings() {
@@ -763,6 +974,7 @@ class MainActivity : AppCompatActivity() {
             .setInterpolator(DecelerateInterpolator())
             .start()
         refreshEdgeHints()
+        if (!store.cursorEnabled) focusSettingsInitial()
     }
 
     private fun closeChannels() {
@@ -782,6 +994,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun closeSettings() {
         if (!settingsPanelOpen) return
+        if (pendingScrollKeyDir != 0) cancelScrollKeyCapture()
         settingsPanelOpen = false
         val panel = b.settingsPanel.root
         panel.animate().cancel()
@@ -801,6 +1014,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun closePanelsNow() {
+        if (pendingScrollKeyDir != 0) cancelScrollKeyCapture()
         channelPanelOpen = false
         settingsPanelOpen = false
         b.channelPanel.root.animate().cancel()
@@ -843,14 +1057,320 @@ class MainActivity : AppCompatActivity() {
     private fun refreshEdgeHints() {
         val sidebar = isPanelOpen()
         val errorShown = b.errorOverlay.visibility == View.VISIBLE
-        val showEdges = currentMode == PlayKind.WEB && currentItem != null &&
-            store.allowWebTouch && !sidebar && !errorShown && b.webView.visibility == View.VISIBLE
+        val touchWebEdges = currentMode == PlayKind.WEB && currentItem != null &&
+            store.allowWebTouch && b.webView.visibility == View.VISIBLE
+        // Cursor mode needs the same two pills on every playback kind so the
+        // pointer can leave the page and open Channels/Settings.
+        val showEdges = currentItem != null && !sidebar && !errorShown &&
+            (touchWebEdges || store.cursorEnabled)
         b.webEdgeLeft.visibility = if (showEdges) View.VISIBLE else View.GONE
         b.webEdgeRight.visibility = if (showEdges) View.VISIBLE else View.GONE
         val showExit = currentMode == PlayKind.WEB && currentItem != null &&
             webFullscreenActive && !sidebar && !errorShown
         b.btnExitFullscreen.visibility = if (showExit) View.VISIBLE else View.GONE
     }
+
+    /** D-pad focus lands on the current channel (or another useful control). */
+    private fun focusChannelPanelInitial() {
+        b.channelPanel.root.postDelayed({
+            if (!channelPanelOpen || store.cursorEnabled) return@postDelayed
+            // The WebView/PlayerView behind a side panel can otherwise keep
+            // D-pad focus and swallow direction keys as page scrolling.
+            b.webView.clearFocus()
+            b.playerView.clearFocus()
+            val list = b.channelPanel.channelList
+            val target = if (list.childCount > 0) {
+                list.getChildAt(currentIndex.coerceIn(0, list.childCount - 1)) ?: list.getChildAt(0)
+            } else null
+            if (target != null && (target.requestFocus() || target.requestFocusFromTouch())) return@postDelayed
+            val rail = b.channelPanel.sectionRail
+            if (rail.childCount > 0) {
+                val idx = store.sections.indexOfFirst { it.id == currentSectionId }
+                val railTarget = rail.getChildAt(idx.coerceIn(0, rail.childCount - 1)) ?: rail.getChildAt(0)
+                if (railTarget != null && (railTarget.requestFocus() || railTarget.requestFocusFromTouch())) return@postDelayed
+            }
+            if (!b.channelPanel.btnAddLive.requestFocus()) b.channelPanel.btnAddLive.requestFocusFromTouch()
+        }, 280)
+    }
+
+    /** D-pad focus starts at the first setting instead of nowhere. */
+    private fun focusSettingsInitial() {
+        b.settingsPanel.root.postDelayed({
+            if (!settingsPanelOpen || store.cursorEnabled) return@postDelayed
+            b.webView.clearFocus()
+            b.playerView.clearFocus()
+            val target = b.settingsPanel.languageRowSystem.getChildAt(0)
+                ?: b.settingsPanel.languageRow1.getChildAt(0)
+                ?: b.settingsPanel.btnCloseSettings
+            if (!target.requestFocus()) target.requestFocusFromTouch()
+        }, 280)
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // Remote-control virtual cursor (TV D-pad moves pointer, OK clicks at it)
+    // ---------------------------------------------------------------------------------------------
+    private fun setupRemoteCursor() {
+        val overlay = RemoteCursorView(this)
+        overlay.visibility = View.GONE
+        // Side panels use elevation for their shadows; a high Z keeps the
+        // pointer above Settings/Channels panels and every control inside.
+        overlay.elevation = 1000f
+        b.root.addView(
+            overlay,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        )
+        remoteCursorView = overlay
+        b.root.post {
+            ensureCursorPosition()
+            overlay.setPointer(cursorX, cursorY)
+            overlay.visibility = if (store.cursorEnabled) View.VISIBLE else View.GONE
+        }
+    }
+
+    private fun setupFocusRing() {
+        val ring = FocusRingView(this)
+        ring.elevation = 900f
+        b.root.addView(
+            ring,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        )
+    }
+
+    private fun ensureCursorPosition() {
+        val w = b.root.width
+        val h = b.root.height
+        if (w <= 0 || h <= 0) return
+        val left = b.root.paddingLeft.toFloat()
+        val right = (w - b.root.paddingRight - 1).toFloat()
+        val top = b.root.paddingTop.toFloat()
+        val bottom = (h - b.root.paddingBottom - 1).toFloat()
+        if (!cursorPlaced) {
+            cursorX = (left + right) / 2f
+            cursorY = (top + bottom) / 2f
+            cursorPlaced = true
+        }
+        cursorX = cursorX.coerceIn(left, maxOf(left, right))
+        cursorY = cursorY.coerceIn(top, maxOf(top, bottom))
+    }
+
+    private fun applyCursorMode() {
+        cursorClickPending = false
+        val overlay = remoteCursorView ?: return
+        val enabled = store.cursorEnabled
+        if (enabled) {
+            ensureCursorPosition()
+            overlay.setPointer(cursorX, cursorY)
+            overlay.visibility = View.VISIBLE
+            currentFocus?.clearFocus()
+        } else {
+            overlay.visibility = View.GONE
+            if (settingsPanelOpen) b.settingsPanel.switchRemoteCursor.requestFocus()
+            else if (channelPanelOpen) focusChannelPanelInitial()
+            else if (b.onboarding.root.visibility == View.VISIBLE) {
+                if (!b.onboarding.btnOnboardLive.requestFocus()) {
+                    b.onboarding.btnOnboardLive.requestFocusFromTouch()
+                }
+            }
+        }
+        refreshEdgeHints()
+    }
+
+    private fun moveCursorBy(dxDir: Int, dyDir: Int, repeatCount: Int) {
+        ensureCursorPosition()
+        val w = b.root.width
+        if (w <= 0) return
+        val left = b.root.paddingLeft.toFloat()
+        val right = (w - b.root.paddingRight - 1).toFloat()
+        val top = b.root.paddingTop.toFloat()
+        val bottom = (b.root.height - b.root.paddingBottom - 1).toFloat()
+        // Scale with screen width so one press covers a similar proportion on
+        // a 1600px emulator and on a 3840px TV; holding OK repeats the event.
+        val factors = floatArrayOf(0.65f, 1f, 1.6f, 2.4f)
+        var step = w * 0.024f * factors[store.cursorSpeed.coerceIn(1, 4) - 1]
+        if (repeatCount > 0) step *= 1.15f
+        val nextX = (cursorX + dxDir * step).coerceIn(left, maxOf(left, right))
+        var nextY = (cursorY + dyDir * step).coerceIn(top, maxOf(top, bottom))
+
+        // Wheel-like edge scrolling. While there is more content in the list
+        // under the pointer, keep it in the top/bottom hot zone and scroll the
+        // list. Once the end is reached the pointer can leave the list (so the
+        // fixed buttons below a channel list stay reachable as well).
+        if (dyDir != 0 && isPanelOpen()) {
+            val target = scrollableAtCursor()
+            if (target != null) {
+                val rect = viewBoundsInRoot(target)
+                val hot = maxOf(UiKit.dp(this, 44).toFloat(), target.height * 0.12f)
+                val edge = if (dyDir > 0) rect[3] - hot else rect[1] + hot
+                val reachesEdge = if (dyDir > 0) nextY >= edge else nextY <= edge
+                if (reachesEdge && target.canScrollVertically(dyDir)) {
+                    scrollPanelBy(target, dyDir, repeatCount)
+                    nextY = if (dyDir > 0) {
+                        if (cursorY > edge) cursorY else minOf(nextY, edge)
+                    } else {
+                        if (cursorY < edge) cursorY else maxOf(nextY, edge)
+                    }
+                    nextY = nextY.coerceIn(rect[1], maxOf(rect[1], rect[3] - 1f))
+                }
+            }
+        }
+
+        cursorX = nextX
+        cursorY = nextY
+        remoteCursorView?.setPointer(cursorX, cursorY)
+    }
+
+    private fun viewBoundsInRoot(view: View): FloatArray {
+        val loc = IntArray(2)
+        val rootLoc = IntArray(2)
+        view.getLocationInWindow(loc)
+        b.root.getLocationInWindow(rootLoc)
+        val x = (loc[0] - rootLoc[0]).toFloat()
+        val y = (loc[1] - rootLoc[1]).toFloat()
+        return floatArrayOf(x, y, x + view.width, y + view.height)
+    }
+
+    private fun cursorIsInView(view: View): Boolean {
+        if (view.width <= 0 || view.height <= 0) return false
+        val r = viewBoundsInRoot(view)
+        return cursorX >= r[0] && cursorX < r[2] && cursorY >= r[1] && cursorY < r[3]
+    }
+
+    /** The scrollable list currently under the virtual cursor, if any. */
+    private fun scrollableAtCursor(): View? {
+        if (!store.cursorEnabled) return null
+        if (settingsPanelOpen && cursorIsInView(b.settingsPanel.settingsScroll)) {
+            return b.settingsPanel.settingsScroll
+        }
+        if (channelPanelOpen) {
+            if (cursorIsInView(b.channelPanel.channelList)) return b.channelPanel.channelList
+            if (cursorIsInView(b.channelPanel.sectionRail)) return b.channelPanel.sectionRail
+        }
+        return null
+    }
+
+    /** Fallback for wheel keys when the pointer is over a panel header/button. */
+    private fun defaultPanelScrollable(): View? {
+        if (settingsPanelOpen) return b.settingsPanel.settingsScroll
+        if (!channelPanelOpen) return null
+        val focused = currentFocus
+        if (focused != null) {
+            try {
+                if (b.channelPanel.sectionRail.findContainingItemView(focused) != null) {
+                    return b.channelPanel.sectionRail
+                }
+            } catch (_: Throwable) {}
+        }
+        return b.channelPanel.channelList
+    }
+
+    private fun scrollStepPx(target: View, repeatCount: Int = 0): Int {
+        val factors = floatArrayOf(0.65f, 1f, 1.5f, 2.2f)
+        val factor = factors[store.scrollSpeed.coerceIn(1, 4) - 1]
+        val height = maxOf(target.height, UiKit.dp(this, 140))
+        val base = height * 0.085f * factor
+        val accel = 1f + minOf(repeatCount, 12) * 0.055f
+        return maxOf(UiKit.dp(this, 22), (base * accel).toInt())
+    }
+
+    private fun scrollPanelBy(target: View, direction: Int, repeatCount: Int = 0) {
+        if (!target.canScrollVertically(direction)) return
+        val amount = scrollStepPx(target, repeatCount)
+        Log.i("YunxiScroll", "panel scroll dir=$direction step=$amount target=${target.id}")
+        target.scrollBy(0, direction * amount)
+    }
+
+    /**
+     * Remote scroll-wheel keys (8/0 by default). Scrolls the panel/list under
+     * the cursor when one is open, otherwise scrolls the current web page.
+     */
+    private fun scrollContentBy(direction: Int, repeatCount: Int) {
+        if (channelPanelOpen || settingsPanelOpen) {
+            val target = (if (store.cursorEnabled) scrollableAtCursor() else null)
+                ?: defaultPanelScrollable()
+                ?: return
+            scrollPanelBy(target, direction, repeatCount)
+            return
+        }
+        if (currentMode == PlayKind.WEB && b.webView.visibility == View.VISIBLE) {
+            val factors = floatArrayOf(0.65f, 1f, 1.5f, 2.2f)
+            val factor = factors[store.scrollSpeed.coerceIn(1, 4) - 1]
+            val accel = 1f + minOf(repeatCount, 12) * 0.055f
+            val height = maxOf(b.root.height, UiKit.dp(this, 300))
+            val step = maxOf(UiKit.dp(this, 24), (height * 0.10f * factor * accel).toInt())
+            Log.i("YunxiScroll", "web scroll dir=$direction step=$step")
+            webController?.scrollBy(direction * step)
+        }
+    }
+
+    /**
+     * In the channel list a D-pad Right moves from the selected row to the
+     * "设置" button, then to the three-dot menu. Left walks the same chain
+     * backwards. Ordinary rows without a web-settings button skip straight
+     * to the three-dot menu.
+     */
+    private fun handleChannelRowHorizontalFocus(keyCode: Int): Boolean {
+        if (!channelPanelOpen || store.cursorEnabled) return false
+        val focused = currentFocus ?: return false
+        val row = try {
+            b.channelPanel.channelList.findContainingItemView(focused)
+        } catch (_: Throwable) {
+            null
+        } ?: return false
+        val web = row.findViewById<View>(R.id.btnWebSettings)
+        val more = row.findViewById<View>(R.id.btnMore)
+        when (keyCode) {
+            KeyEvent.KEYCODE_DPAD_RIGHT -> {
+                if (focused === web) {
+                    if (more.visibility == View.VISIBLE && more.requestFocus()) return true
+                } else if (focused !== more) {
+                    if (web.visibility == View.VISIBLE && web.requestFocus()) return true
+                    if (more.visibility == View.VISIBLE && more.requestFocus()) return true
+                }
+            }
+            KeyEvent.KEYCODE_DPAD_LEFT -> {
+                if (focused === more) {
+                    if (web.visibility == View.VISIBLE && web.requestFocus()) return true
+                    if (row.requestFocus()) return true
+                } else if (focused === web) {
+                    if (row.requestFocus()) return true
+                }
+            }
+        }
+        return false
+    }
+
+    private fun clickAtRemoteCursor() {
+        if (cursorClickPending) return
+        ensureCursorPosition()
+        val x = cursorX
+        val y = cursorY
+        Log.d("YunxiCursor", "Click at ${x.toInt()},${y.toInt()}")
+        val downTime = SystemClock.uptimeMillis()
+        val down = MotionEvent.obtain(downTime, downTime, MotionEvent.ACTION_DOWN, x, y, 0)
+        // Bypass the swipe/tap gesture router on purpose: OK at the pointer is
+        // a real click on the view under it (WebView, pill, panel button...).
+        dispatchCursorTouch(down)
+        down.recycle()
+        cursorClickPending = true
+        mainHandler.postDelayed({
+            if (isFinishing || isDestroyed) return@postDelayed
+            val up = MotionEvent.obtain(downTime, SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, x, y, 0)
+            try {
+                dispatchCursorTouch(up)
+            } finally {
+                up.recycle()
+                cursorClickPending = false
+            }
+        }, 65)
+    }
+
+    private fun dispatchCursorTouch(event: MotionEvent): Boolean = super.dispatchTouchEvent(event)
 
     private fun rebuildChannelPanel() {
         val section = store.sectionById(currentSectionId)
@@ -886,7 +1406,7 @@ class MainActivity : AppCompatActivity() {
             } else {
                 "$liveCount 个直播源 · $webCount 个网页"
             }
-            b.channelPanel.tvPaneEmpty.text = "分区还是空的\n点击下方按钮添加直播源或网页"
+            b.channelPanel.tvPaneEmpty.text = "分区还是空的\n点击下方按钮添加直播源 / 网页，或用 TXT 导入"
         } else {
             val scan = getFolderScan(section)
             b.channelPanel.tvSectionMeta.text = when {
@@ -1020,6 +1540,17 @@ class MainActivity : AppCompatActivity() {
         channelAdapter.submit(emptyList(), null)
         rebuildChannelPanel()
         refreshEdgeHints()
+        if (!store.cursorEnabled) {
+            b.onboarding.root.postDelayed({
+                if (b.onboarding.root.visibility == View.VISIBLE && !store.cursorEnabled) {
+                    b.webView.clearFocus()
+                    b.playerView.clearFocus()
+                    if (!b.onboarding.btnOnboardLive.requestFocus()) {
+                        b.onboarding.btnOnboardLive.requestFocusFromTouch()
+                    }
+                }
+            }, 320)
+        }
     }
 
     private fun activateSection(sectionId: String, preferredItemKey: String? = null) {
@@ -1055,10 +1586,10 @@ class MainActivity : AppCompatActivity() {
                 tintRes = R.color.accent,
                 title = "「${section.name}」还是空的",
                 description = "这个分区里还没有频道。添加直播源或网页后，就会像普通电视频道一样播放。\n网页与直播源可以放在同一个分区。",
-                primaryText = "＋ 添加直播源",
-                onPrimary = { openSourceEditor(ChannelKind.LIVE) },
-                secondaryText = "添加网页",
-                onSecondary = { openSourceEditor(ChannelKind.WEB) }
+                primaryText = "＋ 添加直播源 / 网页",
+                onPrimary = { openUnifiedSourceEditor() },
+                secondaryText = "＋ 添加 TXT",
+                onSecondary = { showAddTxtOptions() }
             )
         } else {
             val scan = getFolderScan(section)
@@ -1124,8 +1655,16 @@ class MainActivity : AppCompatActivity() {
         refreshEdgeHints()
     }
 
-    private fun playItem(item: PlayItem) {
+    private fun playItem(
+        item: PlayItem,
+        sniffFallback: PlayItem? = null,
+        playHeaders: Map<String, String> = emptyMap()
+    ) {
         cancelAutoRetry()
+        nativeSniffFallback = sniffFallback
+        currentPlayHeaders = playHeaders
+        sniffNudgeCount = 0
+        cancelSniffNativeStallWatch()
         hideHud()
         hideLoading()
         hideError()
@@ -1146,6 +1685,8 @@ class MainActivity : AppCompatActivity() {
         b.btnExitFullscreen.visibility = View.GONE
 
         if (item.kind == PlayKind.WEB) {
+            sniffPrompted = sniffSuppressNextWebPlay
+            sniffSuppressNextWebPlay = false
             player.stop()
             player.clearMediaItems()
             b.playerView.visibility = View.GONE
@@ -1180,7 +1721,7 @@ class MainActivity : AppCompatActivity() {
                 b.videoOverlay.visibility = View.GONE
                 showLoading("正在连接直播源…")
             }
-            prepareAndPlay(item)
+            prepareAndPlay(item, playHeaders)
         }
         refreshEdgeHints()
         channelAdapter.submit(currentItems, if (currentItem?.sectionId == currentSectionId) currentItem?.key else null)
@@ -1194,10 +1735,10 @@ class MainActivity : AppCompatActivity() {
         if (store.language == I18n.SYSTEM_CODE) I18n.t("系统默认语言") else I18n.currentLanguage().nativeName
 
     private fun setupOnboarding() {
-        b.onboarding.btnOnboardLive.setOnClickListener { openSourceEditor(ChannelKind.LIVE) }
-        b.onboarding.btnOnboardWeb.setOnClickListener { openSourceEditor(ChannelKind.WEB) }
+        b.onboarding.btnOnboardLive.setOnClickListener { openUnifiedSourceEditor() }
+        b.onboarding.btnOnboardWeb.setOnClickListener { showAddTxtOptions() }
         b.onboarding.btnOnboardVideo.setOnClickListener { openVideoSectionDialog() }
-        b.onboarding.btnOnboardImport.setOnClickListener { m3uFileLauncher.launch(arrayOf("*/*")) }
+        b.onboarding.btnOnboardImport.setOnClickListener { launchTextPickerOrBrowser(null) }
         b.onboarding.btnOnboardLanguage.text = "${languageSelectionLabel()}  ▾"
         b.onboarding.btnOnboardLanguage.setOnClickListener { showLanguageDialog() }
         if (AppThemeManager.isMc()) {
@@ -1305,14 +1846,123 @@ class MainActivity : AppCompatActivity() {
                 initialSection = initialSection,
                 initialContent = initialContent,
                 onPickM3u = { dialog ->
-                    pendingEditorDialog = dialog
-                    m3uFileLauncher.launch(arrayOf("*/*"))
+                    launchTextPickerOrBrowser(dialog)
                 },
                 onAdded = { section, added, _ -> onSourcesAdded(section, added) }
             )
         }
         pendingEditorDialog = editor
         editor.show()
+    }
+
+    /** One add dialog for both live sources and webpages; kind is detected per line. */
+    private fun openUnifiedSourceEditor(
+        initialContent: String = "",
+        initialSectionOverride: String? = null
+    ) {
+        val initialSection = initialSectionOverride
+            ?: store.sectionById(currentSectionId)?.takeIf { it.kind == SectionKind.CHANNELS }?.name.orEmpty()
+        val editor = SourceEditorDialog(
+            activity = this,
+            store = store,
+            kind = null,
+            initialSection = initialSection,
+            initialContent = initialContent,
+            onPickM3u = { dialog ->
+                launchTextPickerOrBrowser(dialog)
+            },
+            onAdded = { section, added, _ -> onSourcesAdded(section, added) }
+        )
+        pendingEditorDialog = editor
+        editor.show()
+    }
+
+    private fun showAddTxtOptions() {
+        Dialogs.showActions(
+            this,
+            "添加 TXT 直播源 / 网页",
+            "每行“频道名 链接”，自动识别直播源与网页 · 选择 TXT 来源",
+            listOf(
+                ActionSpec("从电视内部文件选择", R.drawable.ic_folder) {
+                    launchTextPickerOrBrowser(null)
+                },
+                ActionSpec("通过网页传送到电视", R.drawable.ic_globe) {
+                    showTxtTransferDialog()
+                }
+            )
+        )
+    }
+
+    private fun showTxtTransferDialog() {
+        val ip = localLanIpv4()
+        if (ip == null) {
+            UiKit.toast(this, "没有找到局域网地址，请确认电视已连接 Wi‑Fi")
+            return
+        }
+        stopTxtTransferServer()
+        txtTransferDialog?.dismiss()
+        val server = TxtUploadServer { text ->
+            mainHandler.post { onTxtUploaded(text) }
+        }
+        val port = try {
+            server.start()
+        } catch (t: Throwable) {
+            UiKit.toast(this, "无法启动网页传输：${t.message ?: "端口不可用"}")
+            return
+        }
+        txtUploadServer = server
+        val db = DialogTxtTransferBinding.inflate(layoutInflater)
+        db.tvTxtTransferUrl.text = "http://$ip:$port/"
+        db.tvTxtTransferStatus.text = "等待手机上传 TXT…"
+        val dialog = Dialogs.createWrapped(this, db.root, 560)
+        txtTransferDialog = dialog
+        db.btnTxtTransferClose.setOnClickListener { dialog.dismiss() }
+        db.btnTxtTransferCancel.setOnClickListener { dialog.dismiss() }
+        dialog.setOnDismissListener {
+            if (txtTransferDialog === dialog) {
+                txtTransferDialog = null
+                stopTxtTransferServer()
+            }
+        }
+        dialog.show()
+    }
+
+    private fun stopTxtTransferServer() {
+        txtUploadServer?.stop()
+        txtUploadServer = null
+    }
+
+    private fun onTxtUploaded(text: String) {
+        val dialog = txtTransferDialog
+        if (dialog == null || !dialog.isShowing) return
+        dialog.dismiss()
+        UiKit.toast(this, "已收到 TXT，正在打开导入预览…")
+        openUnifiedSourceEditor(initialContent = text)
+    }
+
+    private fun localLanIpv4(): String? {
+        val candidates = mutableListOf<Pair<Int, String>>()
+        val interfaces = try {
+            NetworkInterface.getNetworkInterfaces()
+        } catch (_: Throwable) {
+            null
+        } ?: return null
+        while (interfaces.hasMoreElements()) {
+            val ni = interfaces.nextElement()
+            if (!ni.isUp || ni.isLoopback) continue
+            val score = when {
+                ni.name.startsWith("wlan", ignoreCase = true) -> 0
+                ni.name.startsWith("eth", ignoreCase = true) -> 1
+                else -> 2
+            }
+            val addresses = try { java.util.Collections.list(ni.inetAddresses) } catch (_: Throwable) { continue }
+            for (address in addresses) {
+                if (address is Inet4Address && !address.isLoopbackAddress && address.isSiteLocalAddress) {
+                    address.hostAddress?.let { candidates.add(score to it) }
+                }
+            }
+        }
+        return candidates.sortedBy { it.first }.firstOrNull()?.second
     }
 
     private fun onSourcesAdded(section: TvSection, added: List<ChannelItem>) {
@@ -1331,9 +1981,16 @@ class MainActivity : AppCompatActivity() {
         currentItem = items.getOrNull(idx)
         if (currentItem != null) {
             playItem(currentItem!!)
+            val liveCount = added.count { it.kind == ChannelKind.LIVE }
+            val webCount = added.count { it.kind == ChannelKind.WEB }
+            val saved = when {
+                liveCount > 0 && webCount > 0 -> "$liveCount 个直播源 · $webCount 个网页"
+                webCount > 0 -> "$webCount 个网页"
+                else -> "$liveCount 个直播源"
+            }
             showHud(
                 currentItem!!.title,
-                "「${section.name}」· 已保存 ${added.size} 个${if (added.first().kind == ChannelKind.WEB) "网页" else "直播源"}"
+                "「${section.name}」· 已保存 $saved"
             )
         }
         rebuildChannelPanel()
@@ -1363,20 +2020,44 @@ class MainActivity : AppCompatActivity() {
     private fun openWebSettingsFor(item: PlayItem) {
         val section = store.sectionById(item.sectionId) ?: return
         val channel = section.items.firstOrNull { it.id == item.sourceItemId } ?: return
+        val previousPrefs = channel.web
         val dialog = WebSettingsDialog(this, store, channel) { saved, modeChanged ->
             val activeSection = store.sectionById(currentSectionId)
             if (activeSection?.id == section.id) {
-                val wasCurrent = currentItem?.sourceItemId == saved.id && currentMode == PlayKind.WEB
+                val wasCurrent = currentItem?.sourceItemId == saved.id
+                val nativeChanged = previousPrefs.nativePlayer != saved.web.nativePlayer
                 currentItems = resolveItems(section)
                 val index = currentItems.indexOfFirst { it.key == "item:${saved.id}" }
                 if (wasCurrent && index >= 0) {
                     currentIndex = index
-                    currentItem = currentItems[index]
-                    webController?.applyEditedPreferences(currentItem!!.webPrefs, modeChanged)
-                    showHud(
-                        currentItem!!.title,
-                        if (currentItem!!.webPrefs.autoFullscreen) "网页设置已保存 · 自动全屏已开启" else "网页设置已保存"
-                    )
+                    val updated = currentItems[index]
+                    when {
+                        currentMode == PlayKind.WEB -> {
+                            currentItem = updated
+                            if (nativeChanged) {
+                                sniffPrompted = false
+                                sniffSuppressNextWebPlay = false
+                                cancelSniffNativeStallWatch()
+                            }
+                            webController?.applyEditedPreferences(saved.web, modeChanged || nativeChanged)
+                            val extra = buildString {
+                                if (saved.web.nativePlayer) append(" · 原生优先已开启")
+                                if (saved.web.autoFullscreen) append(" · 自动全屏已开启")
+                            }
+                            showHud(saved.name, "网页设置已保存$extra")
+                        }
+                        currentMode == PlayKind.LIVE && nativeSniffFallback != null -> {
+                            if (!saved.web.nativePlayer) {
+                                playItem(updated)
+                                UiKit.toast(this, "已切换回原网页播放")
+                            } else {
+                                nativeSniffFallback = updated
+                                currentItem = currentItem?.copy(webPrefs = saved.web)
+                                showHud(saved.name, "网页设置已保存")
+                            }
+                        }
+                        else -> currentItem = updated
+                    }
                 }
                 channelAdapter.submit(currentItems, currentItem?.key)
             }
@@ -1547,6 +2228,25 @@ class MainActivity : AppCompatActivity() {
             actions.add(ActionSpec("分区下移", R.drawable.ic_arrow_down) { moveSectionAndRefresh(section, 1) })
         }
         actions.add(ActionSpec("重命名分区", R.drawable.ic_edit) { showRenameSectionDialog(section) })
+        if (section.kind == SectionKind.CHANNELS && section.items.isNotEmpty()) {
+            val liveLines = sectionCopyLines(section.items, ChannelKind.LIVE)
+            val webLines = sectionCopyLines(section.items, ChannelKind.WEB)
+            if (liveLines.isNotEmpty()) {
+                actions.add(ActionSpec("复制全部直播源（名称+链接）", R.drawable.ic_link) {
+                    copySectionLines("live", liveLines)
+                })
+            }
+            if (webLines.isNotEmpty()) {
+                actions.add(ActionSpec("复制全部网页（名称+链接）", R.drawable.ic_link) {
+                    copySectionLines("web", webLines)
+                })
+            }
+            if (liveLines.isNotEmpty() && webLines.isNotEmpty()) {
+                actions.add(ActionSpec("复制全部（名称+链接）", R.drawable.ic_link) {
+                    copySectionLines("all", sectionCopyLines(section.items))
+                })
+            }
+        }
         if (section.kind == SectionKind.VIDEO_FOLDER) {
             actions.add(ActionSpec("重新扫描文件夹", R.drawable.ic_refresh) {
                 folderCache.remove(section.id)
@@ -1569,8 +2269,39 @@ class MainActivity : AppCompatActivity() {
             section.name,
             if (section.kind == SectionKind.CHANNELS) "直播源与网页分区 · ${section.items.size} 个频道"
             else "视频分区 · ${com.yunxi.tv.util.folderShortName(section.folder)}",
-            actions
+            actions,
+            compact = true
         )
+    }
+
+    /** Copy "name URL" lines in section order; suitable for pasting back into 添加直播源. */
+    private fun copySectionLines(kind: String, lines: List<String>) {
+        val label = when (kind) {
+            "live" -> "直播源"
+            "web" -> "网页"
+            else -> "全部"
+        }
+        try {
+            val clipboard = getSystemService(ClipboardManager::class.java)
+            if (clipboard == null) {
+                Log.w("YunxiSectionCopy", "Clipboard service unavailable")
+                UiKit.toast(this, "无法复制到剪贴板")
+                return
+            }
+            clipboard.setPrimaryClip(ClipData.newPlainText("YunxiTV $label", lines.joinToString("\n")))
+            Log.i("YunxiSectionCopy", "Copied ${lines.size} $kind entries (name + url)")
+            UiKit.toast(
+                this,
+                when (kind) {
+                    "live" -> "已复制全部直播源（名称+链接）"
+                    "web" -> "已复制全部网页（名称+链接）"
+                    else -> "已复制全部（名称+链接）"
+                }
+            )
+        } catch (t: Throwable) {
+            Log.w("YunxiSectionCopy", "Failed to copy section links", t)
+            UiKit.toast(this, "无法复制到剪贴板")
+        }
     }
 
     private fun moveSectionAndRefresh(section: TvSection, delta: Int) {
@@ -1636,7 +2367,11 @@ class MainActivity : AppCompatActivity() {
             store = store,
             onPickFolder = { d ->
                 pendingVideoDialog = d
-                pickVideoTextFolderLauncher.launch(null)
+                try {
+                    pickVideoTextFolderLauncher.launch(null)
+                } catch (t: RuntimeException) {
+                    UiKit.toast(this, "这台电视没有可用的系统文件夹选择器，可在对话框里手动填写视频文件夹路径")
+                }
             },
             onRequestStorage = { requestStorageAccess() },
             onSaved = { touched -> onVideoSectionsSaved(touched) }
@@ -1661,7 +2396,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun requestReplaceFolder(section: TvSection) {
         pendingReplaceSectionId = section.id
-        replaceFolderLauncher.launch(null)
+        try {
+            replaceFolderLauncher.launch(null)
+        } catch (t: RuntimeException) {
+            pendingReplaceSectionId = null
+            UiKit.toast(this, "这台电视没有可用的系统文件夹选择器")
+        }
     }
 
     private fun handleReplaceFolderResult(sectionId: String, uri: Uri) {
@@ -1742,6 +2482,10 @@ class MainActivity : AppCompatActivity() {
     private fun onStorageAccessGained() {
         folderCache.clear()
         pendingVideoDialog?.takeIf { it.isShowing() }?.refreshStorageButton()
+        if (pendingOpenTxtBrowser && !storageAccessNeeded(this)) {
+            pendingOpenTxtBrowser = false
+            showTxtFileBrowser()
+        }
         val section = store.sectionById(currentSectionId)
         if (section != null && section.kind == SectionKind.VIDEO_FOLDER &&
             b.messageState.root.visibility == View.VISIBLE
@@ -1752,25 +2496,182 @@ class MainActivity : AppCompatActivity() {
 
     private fun handlePickedM3u(uri: Uri) {
         val text = readPickedTextOrToast(uri) ?: return
+        applyPickedText(text)
+    }
+
+    private fun applyPickedText(text: String) {
         val editor = pendingEditorDialog
         if (editor != null && editor.isShowing()) {
             editor.applyLoadedM3u(text)
         } else {
             val group = SourceParser.inferGroupTitle(text)
-            val newEditor = SourceEditorDialog(
-                activity = this,
-                store = store,
-                kind = ChannelKind.LIVE,
-                initialSection = group,
-                initialContent = text,
-                onPickM3u = { dialog ->
-                    pendingEditorDialog = dialog
-                    m3uFileLauncher.launch(arrayOf("*/*"))
+            openUnifiedSourceEditor(initialContent = text, initialSectionOverride = group)
+        }
+    }
+
+    /**
+     * Prefer Android's document picker on phones. TCL Android 9 has no
+     * DocumentsUI (launching OPEN_DOCUMENT throws ActivityNotFoundException and
+     * kills the app), so fall back to an in-app TXT/M3U browser on TV.
+     */
+    private fun launchTextPickerOrBrowser(editor: SourceEditorDialog?) {
+        pendingEditorDialog = editor
+        val probe = Intent(Intent.ACTION_OPEN_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType("*/*")
+        val hasSystemPicker = try {
+            probe.resolveActivity(packageManager) != null
+        } catch (_: Throwable) {
+            false
+        }
+        if (hasSystemPicker) {
+            try {
+                m3uFileLauncher.launch(arrayOf("*/*"))
+                return
+            } catch (_: ActivityNotFoundException) {
+                // Fall through to the in-app browser.
+            } catch (_: SecurityException) {
+                // Fall through to the in-app browser.
+            }
+        }
+        requestTxtBrowserWithPermission()
+    }
+
+    private fun requestTxtBrowserWithPermission() {
+        if (storageAccessNeeded(this)) {
+            pendingOpenTxtBrowser = true
+            requestStorageAccess()
+        } else {
+            pendingOpenTxtBrowser = false
+            showTxtFileBrowser()
+        }
+    }
+
+    private data class TxtBrowserEntry(
+        val label: String,
+        val iconRes: Int,
+        val tintRes: Int,
+        val onClick: () -> Unit
+    )
+
+    /**
+     * Dedicated scrollable file browser for TV (the generic actions dialog
+     * centres tall content and clips its header, so it is unsuitable here).
+     */
+    private fun showTxtFileBrowser(directory: File = Environment.getExternalStorageDirectory()) {
+        val dir = try {
+            directory.canonicalFile
+        } catch (_: Throwable) {
+            directory
+        }
+        val children = try {
+            dir.listFiles()
+        } catch (_: Throwable) {
+            null
+        }
+        if (children == null) {
+            UiKit.toast(this, "无法读取文件夹：${dir.absolutePath}")
+            return
+        }
+        val dirs = children.filter { it.isDirectory && !it.name.startsWith(".") }
+            .sortedWith(compareBy(
+                {
+                    val n = it.name.lowercase()
+                    if (n == "download" || n == "downloads" || n == "下载") 0 else 1
                 },
-                onAdded = { section, added, _ -> onSourcesAdded(section, added) }
-            )
-            pendingEditorDialog = newEditor
-            newEditor.show()
+                { it.name.lowercase() }
+            ))
+        val files = children.filter {
+            it.isFile && it.name.lowercase().substringAfterLast('.', "") in setOf("txt", "m3u", "m3u8")
+        }.sortedBy { it.name.lowercase() }
+        val ui = DialogTxtBrowserBinding.inflate(layoutInflater)
+        ui.tvTxtBrowserPath.text = dir.absolutePath
+        val list = ui.txtBrowserList
+        list.layoutManager = LinearLayoutManager(this)
+        list.itemAnimator = null
+
+        var dialog: Dialog? = null
+        val entries = mutableListOf<TxtBrowserEntry>()
+        for (child in dirs) {
+            entries.add(TxtBrowserEntry("文件夹  ${child.name}", R.drawable.ic_folder, R.color.warning) {
+                dialog?.dismiss()
+                showTxtFileBrowser(child)
+            })
+        }
+        for (file in files) {
+            val size = when {
+                file.length() >= 1024 * 1024 -> String.format(java.util.Locale.US, "%.1f MB", file.length() / 1048576f)
+                file.length() >= 1024 -> "${file.length() / 1024} KB"
+                else -> "${file.length()} B"
+            }
+            entries.add(TxtBrowserEntry("${file.name}  ·  $size", R.drawable.ic_import, R.color.accent) {
+                dialog?.dismiss()
+                val text = readLocalTextFileOrToast(file)
+                if (text != null) applyPickedText(text)
+            })
+        }
+        if (entries.isEmpty()) {
+            UiKit.toast(this, "这个文件夹里没有 TXT / M3U 文件")
+            return
+        }
+        list.adapter = object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+            override fun onCreateViewHolder(parent: android.view.ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+                val binding = RowActionBinding.inflate(layoutInflater, parent, false)
+                return object : RecyclerView.ViewHolder(binding.root) {}
+            }
+
+            override fun getItemCount(): Int = entries.size
+
+            override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+                val entry = entries[position]
+                val row = RowActionBinding.bind(holder.itemView)
+                row.tvActionLabel.text = entry.label
+                row.tvActionLabel.isSingleLine = true
+                row.tvActionLabel.ellipsize = android.text.TextUtils.TruncateAt.END
+                row.ivActionIcon.setImageResource(entry.iconRes)
+                row.ivActionIcon.imageTintList = ColorStateList.valueOf(UiKit.themedColor(this@MainActivity, entry.tintRes))
+                row.root.setOnClickListener { entry.onClick() }
+            }
+        }
+        val d = Dialogs.createFilled(this, ui.root, 640)
+        dialog = d
+        ui.btnTxtBrowserClose.setOnClickListener { d.dismiss() }
+        ui.btnTxtBrowserCancel.setOnClickListener { d.dismiss() }
+        val parent = dir.parentFile
+        val canGoUp = parent != null &&
+            dir.absolutePath.startsWith("/storage/") && dir.absolutePath != "/storage"
+        ui.btnTxtBrowserUp.visibility = if (canGoUp) View.VISIBLE else View.GONE
+        ui.btnTxtBrowserUp.setOnClickListener {
+            if (canGoUp) {
+                d.dismiss()
+                showTxtFileBrowser(parent!!)
+            }
+        }
+        d.show()
+        list.postDelayed({
+            val first = list.findViewHolderForAdapterPosition(0)?.itemView
+            if (first != null && !first.requestFocus()) first.requestFocusFromTouch()
+            else if (first == null) ui.btnTxtBrowserCancel.requestFocus()
+        }, 350)
+    }
+
+    private fun readLocalTextFileOrToast(file: File): String? {
+        val maxBytes = 2 * 1024 * 1024
+        if (file.length() > maxBytes) {
+            UiKit.toast(this, "文件太大（上限 2 MB），请精简 TXT / M3U 文件后再导入", Toast.LENGTH_LONG)
+            return null
+        }
+        return try {
+            val text = file.readText(Charsets.UTF_8).trimStart('\uFEFF')
+            if (text.isBlank()) {
+                UiKit.toast(this, "这个文件是空的")
+                null
+            } else {
+                text
+            }
+        } catch (t: Throwable) {
+            UiKit.toast(this, "读取文件失败：${t.message ?: "未知错误"}")
+            null
         }
     }
 
@@ -1791,7 +2692,7 @@ class MainActivity : AppCompatActivity() {
                         if (read < 0) break
                         total += read
                         if (total > maxBytes) {
-                UiKit.toast(this, "文件太大（上限 2 MB），请精简 M3U 文件后再导入", Toast.LENGTH_LONG)
+                UiKit.toast(this, "文件太大（上限 2 MB），请精简 TXT / M3U 文件后再导入", Toast.LENGTH_LONG)
                             return null
                         }
                         out.write(buffer, 0, read)
@@ -1882,7 +2783,140 @@ class MainActivity : AppCompatActivity() {
         b.settingsPanel.tvVersion.text = "云汐电视 ${BuildConfig.VERSION_NAME}  ·  Android 8.0+"
         setupLanguageSettings()
         setupThemeSettings()
+        setupCursorSettings()
+        setupScrollSettings()
         setupAuthorSection()
+    }
+
+    private fun setupCursorSettings() {
+        val panel = b.settingsPanel
+        panel.switchRemoteCursor.isChecked = store.cursorEnabled
+        panel.switchRemoteCursor.setOnCheckedChangeListener { _, checked ->
+            if (store.cursorEnabled != checked) {
+                store.cursorEnabled = checked
+                store.save()
+                applyCursorMode()
+            }
+        }
+        panel.cursorSpeedRow.removeAllViews()
+        cursorSpeedChips.clear()
+        val options = listOf(1 to "慢", 2 to "标准", 3 to "快", 4 to "很快")
+        for ((index, option) in options.withIndex()) {
+            val chip = UiKit.chip(this, option.second, store.cursorSpeed == option.first, 30f, 3f, true, 10.8f)
+            panel.cursorSpeedRow.addView(chip)
+            UiKit.setMargins(chip, if (index == 0) 0 else UiKit.dp(this, 5), 0, 0, 0)
+            chip.setOnClickListener {
+                if (store.cursorSpeed == option.first) return@setOnClickListener
+                store.cursorSpeed = option.first
+                store.save()
+                refreshCursorSpeedChips()
+            }
+            cursorSpeedChips.add(option.first to chip)
+        }
+    }
+
+    private fun refreshCursorSpeedChips() {
+        for ((value, chip) in cursorSpeedChips) {
+            UiKit.styleChip(this, chip, value == store.cursorSpeed)
+        }
+    }
+
+    private fun setupScrollSettings() {
+        val panel = b.settingsPanel
+        panel.scrollKeyRow.removeAllViews()
+        val up = UiKit.chip(this, "", false, 31f, 4f, true, 10.8f)
+        val down = UiKit.chip(this, "", false, 31f, 4f, true, 10.8f)
+        panel.scrollKeyRow.addView(up)
+        panel.scrollKeyRow.addView(down)
+        UiKit.setMargins(up, 0, 0, 0, 0)
+        UiKit.setMargins(down, UiKit.dp(this, 6), 0, 0, 0)
+        up.setOnClickListener { beginScrollKeyCapture(-1) }
+        down.setOnClickListener { beginScrollKeyCapture(1) }
+        scrollUpKeyChip = up
+        scrollDownKeyChip = down
+
+        panel.scrollSpeedRow.removeAllViews()
+        scrollSpeedChips.clear()
+        val options = listOf(1 to "慢", 2 to "标准", 3 to "快", 4 to "很快")
+        for ((index, option) in options.withIndex()) {
+            val chip = UiKit.chip(this, option.second, store.scrollSpeed == option.first, 30f, 3f, true, 10.8f)
+            panel.scrollSpeedRow.addView(chip)
+            UiKit.setMargins(chip, if (index == 0) 0 else UiKit.dp(this, 5), 0, 0, 0)
+            chip.setOnClickListener {
+                if (store.scrollSpeed != option.first) {
+                    store.scrollSpeed = option.first
+                    store.save()
+                    refreshScrollControls()
+                }
+            }
+            scrollSpeedChips.add(option.first to chip)
+        }
+        refreshScrollControls()
+    }
+
+    private fun scrollKeyHintDefault(): String =
+        "默认按 8 向上滚动、按 0 向下滚动。点下面的按键，可以改成遥控器上其他未被占用的按键。"
+
+    private fun refreshScrollControls() {
+        val up = scrollUpKeyChip ?: return
+        val down = scrollDownKeyChip ?: return
+        up.text = when (pendingScrollKeyDir) {
+            -1 -> "向上滚动：按遥控器按键…"
+            else -> "向上滚动：${RemoteScroll.label(store.scrollUpKey)}"
+        }
+        down.text = when (pendingScrollKeyDir) {
+            1 -> "向下滚动：按遥控器按键…"
+            else -> "向下滚动：${RemoteScroll.label(store.scrollDownKey)}"
+        }
+        for ((value, chip) in scrollSpeedChips) {
+            UiKit.styleChip(this, chip, value == store.scrollSpeed)
+        }
+    }
+
+    private fun beginScrollKeyCapture(direction: Int) {
+        if (!settingsPanelOpen) return
+        pendingScrollKeyDir = if (direction < 0) -1 else 1
+        val label = if (direction < 0) "向上滚动" else "向下滚动"
+        b.settingsPanel.tvScrollKeyHint.text =
+            "请按遥控器上想用作「$label」的按键；按返回或三道杠菜单键取消。方向键、OK、音量等已有功能的按键不能选用。"
+        refreshScrollControls()
+        UiKit.toast(this, "请按遥控器上的新${label}按键")
+    }
+
+    private fun cancelScrollKeyCapture() {
+        if (pendingScrollKeyDir == 0) return
+        pendingScrollKeyDir = 0
+        b.settingsPanel.tvScrollKeyHint.text = scrollKeyHintDefault()
+        refreshScrollControls()
+    }
+
+    private fun handleScrollKeyCapture(event: KeyEvent): Boolean {
+        if (event.action != KeyEvent.ACTION_DOWN) return true
+        if (event.repeatCount > 0) return true
+        val code = event.keyCode
+        if (code == KeyEvent.KEYCODE_BACK || code == KeyEvent.KEYCODE_MENU) {
+            cancelScrollKeyCapture()
+            UiKit.toast(this, "已取消设置滚轮按键")
+            return true
+        }
+        if (!RemoteScroll.isBindable(code)) {
+            UiKit.toast(this, "这个按键已经被方向键/系统功能占用，请换一个未使用的按键")
+            return true
+        }
+        val dir = pendingScrollKeyDir
+        if (dir < 0) {
+            if (store.scrollDownKey == code) store.scrollDownKey = store.scrollUpKey
+            store.scrollUpKey = code
+        } else {
+            if (store.scrollUpKey == code) store.scrollUpKey = store.scrollDownKey
+            store.scrollDownKey = code
+        }
+        store.save()
+        pendingScrollKeyDir = 0
+        b.settingsPanel.tvScrollKeyHint.text = scrollKeyHintDefault()
+        refreshScrollControls()
+        UiKit.toast(this, "滚轮按键已设为「${RemoteScroll.label(code)}」")
+        return true
     }
 
     private fun setupAuthorSection() {
@@ -2122,7 +3156,10 @@ class MainActivity : AppCompatActivity() {
     private fun refreshSettingsUi() {
         b.settingsPanel.switchAutoRetry.isChecked = store.autoReconnect
         b.settingsPanel.switchWebTouch.isChecked = store.allowWebTouch
+        b.settingsPanel.switchRemoteCursor.isChecked = store.cursorEnabled
         refreshSettingsChips()
+        refreshCursorSpeedChips()
+        refreshScrollControls()
     }
 
     private fun showSpeedTest() {
@@ -2210,7 +3247,8 @@ class MainActivity : AppCompatActivity() {
                 playbackErrors = 0
                 showLoading("正在重新连接直播源…")
                 b.videoOverlay.visibility = View.GONE
-                prepareAndPlay(item)
+                prepareAndPlay(item, currentPlayHeaders)
+                if (nativeSniffFallback != null) armSniffNativeStallWatch()
             }
             PlayKind.LOCAL -> {
                 playbackErrors = 0
@@ -2647,6 +3685,65 @@ class MainActivity : AppCompatActivity() {
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val keyCode = event.keyCode
+        // Dialogs are separate windows with their own focus tree; never let
+        // main-screen shortcuts switch channels underneath an open dialog.
+        if (I18n.hasVisibleDialog()) return super.dispatchKeyEvent(event)
+        if (pendingScrollKeyDir != 0) return handleScrollKeyCapture(event)
+
+        // The three-line menu key on TV remotes (not the TV's gear/settings
+        // key) opens/closes our right-hand Settings panel.
+        if (keyCode == KeyEvent.KEYCODE_MENU) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0 &&
+                b.onboarding.root.visibility != View.VISIBLE
+            ) {
+                if (settingsPanelOpen) closeSettings() else openSettings()
+            }
+            return true
+        }
+
+        val scrollDir = when (keyCode) {
+            store.scrollUpKey -> -1
+            store.scrollDownKey -> 1
+            else -> 0
+        }
+        if (scrollDir != 0) {
+            if (event.action == KeyEvent.ACTION_DOWN &&
+                b.onboarding.root.visibility != View.VISIBLE
+            ) {
+                scrollContentBy(scrollDir, event.repeatCount)
+            }
+            return true
+        }
+
+        val cursorKey = keyCode == KeyEvent.KEYCODE_DPAD_UP ||
+            keyCode == KeyEvent.KEYCODE_DPAD_DOWN ||
+            keyCode == KeyEvent.KEYCODE_DPAD_LEFT ||
+            keyCode == KeyEvent.KEYCODE_DPAD_RIGHT ||
+            keyCode == KeyEvent.KEYCODE_DPAD_CENTER ||
+            keyCode == KeyEvent.KEYCODE_ENTER ||
+            keyCode == KeyEvent.KEYCODE_SPACE
+        if (store.cursorEnabled && cursorKey) {
+            if (event.action == KeyEvent.ACTION_DOWN) {
+                when (keyCode) {
+                    KeyEvent.KEYCODE_DPAD_UP -> moveCursorBy(0, -1, event.repeatCount)
+                    KeyEvent.KEYCODE_DPAD_DOWN -> moveCursorBy(0, 1, event.repeatCount)
+                    KeyEvent.KEYCODE_DPAD_LEFT -> moveCursorBy(-1, 0, event.repeatCount)
+                    KeyEvent.KEYCODE_DPAD_RIGHT -> moveCursorBy(1, 0, event.repeatCount)
+                    KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_SPACE -> {
+                        if (event.repeatCount == 0) clickAtRemoteCursor()
+                    }
+                }
+            }
+            return true
+        }
+
+        if (channelPanelOpen && !store.cursorEnabled &&
+            (keyCode == KeyEvent.KEYCODE_DPAD_RIGHT || keyCode == KeyEvent.KEYCODE_DPAD_LEFT) &&
+            event.action == KeyEvent.ACTION_DOWN
+        ) {
+            if (handleChannelRowHorizontalFocus(keyCode)) return true
+        }
+
         val isHandledKey = keyCode == KeyEvent.KEYCODE_DPAD_UP ||
             keyCode == KeyEvent.KEYCODE_DPAD_DOWN ||
             keyCode == KeyEvent.KEYCODE_DPAD_LEFT ||
@@ -2680,7 +3777,9 @@ class MainActivity : AppCompatActivity() {
                     return true
                 }
                 KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_SPACE -> {
-                    if (event.repeatCount == 0) handleRemoteCenter()
+                    // Remote OK opens Channels; side pills and the three-line
+                    // menu key cover Settings. (Cursor mode is handled above.)
+                    if (event.repeatCount == 0) openChannels()
                     return true
                 }
             }

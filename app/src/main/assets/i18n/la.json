@@ -359,7 +359,21 @@
     "无法打开浏览器": "Navigatrum aperire non potest",
     "无法复制到剪贴板": "In scrinium temporarium transferre non potest",
     "jini 的 B 站头像": "Imago Bilibili jini",
-    "下次打开接着播放上一次的频道；上下滑换台。": "Proxima applicatione aperta, canalis quem ultimo vidisti reiterabitur; sursum deorsumve gestu muta."
+    "下次打开接着播放上一次的频道；上下滑换台。": "Proxima applicatione aperta, canalis quem ultimo vidisti reiterabitur; sursum deorsumve gestu muta.",
+    "遥控器与光标": "Remotio et cursor",
+    "打开光标": "Cursorem monstrare",
+    "开启后，用遥控器方向键移动光标，按 OK 点击光标所在位置；屏幕两侧会出现「频道」「设置」按钮供光标点击。": "Cum excitatur, sagittae remotioni cursorem movent, OK in loco eius premit. In utroque margine visionis globi Canales et Optiones apparent, quos cursor premere potest.",
+    "光标移动速度": "Celeritas cursoris",
+    "慢": "Tarda",
+    "标准": "Media",
+    "快": "Celeris",
+    "很快": "Celerrime",
+    "复制全部直播源链接": "Omnia vincula fontium vivorum exscribe",
+    "复制全部网页链接": "Omnia vincula paginarum exscribe",
+    "复制全部链接": "Omnia vincula exscribe",
+    "已复制全部直播源链接": "Omnia vincula fontium vivorum exscripta sunt",
+    "已复制全部网页链接": "Omnia vincula paginarum exscripta sunt",
+    "已复制全部链接": "Omnia vincula exscripta sunt"
   },
   "patterns": [
     {
