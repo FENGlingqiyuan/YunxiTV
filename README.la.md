@@ -6,7 +6,7 @@ Yunxi TV est levis lusor Androidis pro canalibus vivis, paginis interretialibus 
 
 > **Nota de televisione:** Yunxi TV maxime ad usum in televisione destinatur. Solum in **TCL 65V69E (Android 9)** probata est. **Aliae notae televisionum nondum probatae sunt**; claves remotae, cursus et dispositio imaginis differre possunt. Nomen televisionis et versionem Android nuntia.
 
-**Versio novissima:** 1.16.0 · **Systema:** Android 8.0 vel superius (API 26) · **Orientatio:** transversa
+**Versio novissima:** 1.17.0 · **Systema:** Android 8.0 vel superius (API 26) · **Orientatio:** transversa
 
 **[Librum APK novissimum descende](https://github.com/FENGlingqiyuan/YunxiTV/releases/latest)** · [Omnes versiones](https://github.com/FENGlingqiyuan/YunxiTV/releases) · [Notae versionis](docs/RELEASE_NOTES.md)
 
@@ -53,9 +53,21 @@ Quaeque pagina sua **Optiones paginae** habet.
 
 > **Nota limitis:** in examinatione, m3u8 mobile quod lusor publicus CCTV pro CCTV14 petivit, in ExoPlayer diu in statu exspectandi mansit, quamquam data iam in memoria erant et decodificatores parati erant, nec imago apparuit. Pro CCTV14, **Lusio nativa ExoPlayer** clausa teneatur et pagina originalis adhibeatur. Aliae paginae HLS ordinariae probari possunt.
 
+### 4. Novam versionem quaere
+
+- Aperi **Optiones**, ad infimum labere, atque **Novam versionem quaere** preme.
+- Quotiens applicatio incipit, GitHub Releases etiam tacite petitur. Solum si versio recentior exstat, fenestra renovationis claudi potest; si iam novissima habetur, nihil apparet.
+- **Descende et renovare** preme: APK ex GitHub descende; ubi perfectum est, systema installatorem aperiet. In Android 8+, si rogatur, Yunxi TV installationem applicationum ex fonte ignoto permitte, dein confirma.
+
 ## Quid novi
 
-### Yunxi TV 1.16.0
+### Yunxi TV 1.17.0
+
+- **Nova res: versionem in applicatione quaerere.** In imo **Optionum** preme **Novam versionem quaere**; applicatio versionem novissimam GitHub petet et cum tua comparabit.
+- **Quaestio sponte in initio:** quotiens applicatio incipit, GitHub Releases tacite petitur. Solum si versio recentior exstat, fenestra renovationis claudi potest; si iam novissima est, nihil apparet.
+- **Descendere et installare:** post confirmationem APK novum ex GitHub descenditur (progressus ostenditur, abrumpere potes), deinde installator systematis aperietur. In Android 8+, si rogatur, Yunxi TV installationem applicationum ex fonte ignoto permitte.
+
+#### Yunxi TV 1.16.0
 
 - **Correctio telephoni:** rotella sectionis in Canales et sectiones nunc compacta est. Ad octo actiones simul in tabula ostenduntur; actio ultima **Sectionem dele** non amplius abscisa est.
 - Ab 1.15.0: fenestra Optionum paginae in parvis telephonis tabulis volvi potest, ut clavis infima et **Servare optiones** attingantur.

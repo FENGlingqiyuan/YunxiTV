@@ -6,7 +6,7 @@ Yunxi TV is a lightweight native Android player for live streams, web pages and 
 
 > **TV compatibility:** Yunxi TV is mainly designed for TV use. It has been tested on a **TCL 65V69E (Android 9)**. Other TV brands have **not been tested yet**; remote keys, focus movement and layouts may differ. Please report issues with your TV brand and Android version.
 
-**Latest version:** 1.16.0 · **Android:** 8.0+ (API 26) · **Orientation:** landscape
+**Latest version:** 1.17.0 · **Android:** 8.0+ (API 26) · **Orientation:** landscape
 
 **[Download the latest APK](https://github.com/FENGlingqiyuan/YunxiTV/releases/latest)** · [All releases](https://github.com/FENGlingqiyuan/YunxiTV/releases) · [Release notes](docs/RELEASE_NOTES.md)
 
@@ -54,9 +54,21 @@ Each web channel has its own **Web settings** dialog:
 
 > **Known limitation:** in testing, CCTV14's rolling m3u8 from the official CCTV web player stayed in a buffering state in ExoPlayer even though it had buffered data and initialized its decoders. Keep **Native ExoPlayer playback** off for CCTV14 and use the original web page. Other standard HLS pages may work.
 
+### 4. Check for updates
+
+- Open **Settings** → scroll to the bottom → **Check for updates**.
+- The app also checks GitHub Releases silently once each time it starts. If a newer version exists, a closable update dialog appears; if you already have the latest version, nothing pops up.
+- Choose **Download and update**: the APK is downloaded from GitHub. After it finishes, the system installer opens. On Android 8+, allow "Install unknown apps" for Yunxi TV if asked, then confirm the installation.
+
 ## What's new
 
-### Yunxi TV 1.16.0
+### Yunxi TV 1.17.0
+
+- **New: in-app update check.** Settings → bottom → **Check for updates** asks GitHub for the latest version and compares it with yours.
+- **Startup check:** the app checks GitHub Releases silently each time it opens. Only a newer version shows a closable update dialog; if you are on the latest version, nothing appears.
+- **Download and install:** after confirming, the app downloads the new APK from GitHub with progress and a Cancel button, then opens the system installer. On Android 8+, allow "Install unknown apps" for Yunxi TV when asked.
+
+#### Yunxi TV 1.16.0
 
 - **Phone fix:** the channel/section gear menu is now compact. Up to 8 actions fit on screen without clipping the bottom **Delete section** action.
 - The web settings dialog is scrollable on short phone screens (1.15.0), so the bottom switch and **Save settings** are reachable.

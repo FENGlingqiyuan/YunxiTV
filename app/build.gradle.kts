@@ -14,8 +14,8 @@ android {
         // Mimic the TV-compatible reference app (骆驼Live, targetSdk 23) for
         // TCL TV+OS 3.0 installers. compileSdk stays on 35 for modern APIs.
         targetSdk = 23
-    versionCode = 18
-    versionName = "1.16.0"
+    versionCode = 19
+    versionName = "1.17.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

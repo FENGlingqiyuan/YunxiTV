@@ -39,6 +39,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.content.FileProvider
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -60,6 +61,7 @@ import com.yunxi.tv.databinding.ActivityMainBinding
 import com.yunxi.tv.databinding.DialogLanguageBinding
 import com.yunxi.tv.databinding.DialogTxtBrowserBinding
 import com.yunxi.tv.databinding.DialogTxtTransferBinding
+import com.yunxi.tv.databinding.DialogUpdateProgressBinding
 import com.yunxi.tv.databinding.RowActionBinding
 import com.yunxi.tv.i18n.AppLanguage
 import com.yunxi.tv.i18n.I18n
@@ -87,11 +89,14 @@ import com.yunxi.tv.ui.showNameDialog
 import com.yunxi.tv.ui.storageAccessNeeded
 import com.yunxi.tv.util.AuthorAvatarLoader
 import com.yunxi.tv.util.AuthorInfo
+import com.yunxi.tv.util.AvailableUpdate
 import com.yunxi.tv.util.MediaScanner
 import com.yunxi.tv.util.RemoteScroll
 import com.yunxi.tv.util.ScanResult
 import com.yunxi.tv.util.SourceParser
 import com.yunxi.tv.util.TxtUploadServer
+import com.yunxi.tv.util.UpdateChecker
+import com.yunxi.tv.util.UpdateClient
 import com.yunxi.tv.util.sectionCopyLines
 import com.yunxi.tv.web.WebController
 import java.io.ByteArrayOutputStream
@@ -173,6 +178,13 @@ class MainActivity : AppCompatActivity() {
     private var hideHudRunnable: Runnable? = null
     private var hideControlsTask: Runnable? = null
     private var autoRetryTask: Runnable? = null
+    private var updateCheckRunning = false
+    private var updatePromptShown = false
+    private var updateDownloadThread: Thread? = null
+    private var updateDownloadDialog: Dialog? = null
+    @Volatile private var updateDownloadCancelled = false
+    private var updateDownloadGeneration = 0
+    private var pendingInstallApkPath: String? = null
 
     // Gesture state
     private var gestureTracking = false
@@ -259,6 +271,10 @@ class MainActivity : AppCompatActivity() {
             openSettings()
         }
         reconcileLauncherIconIfNeeded()
+        if (savedInstanceState == null) {
+            // Startup check is silent unless a newer GitHub release exists.
+            mainHandler.postDelayed({ checkForUpdates(manual = false) }, 1_600L)
+        }
     }
 
     /**
@@ -326,6 +342,7 @@ class MainActivity : AppCompatActivity() {
             onStorageAccessGained()
         }
         lastStorageAccess = needed
+        resumePendingUpdateInstallIfAllowed()
     }
 
     override fun onStop() {
@@ -342,6 +359,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        updateDownloadGeneration++
+        updateDownloadCancelled = true
+        updateDownloadDialog?.takeIf { it.isShowing }?.dismiss()
+        updateDownloadDialog = null
         mainHandler.removeCallbacksAndMessages(null)
         cancelAutoRetry()
         stopTxtTransferServer()
@@ -2781,11 +2802,203 @@ class MainActivity : AppCompatActivity() {
             }
         }
         b.settingsPanel.tvVersion.text = "云汐电视 ${BuildConfig.VERSION_NAME}  ·  Android 8.0+"
+        b.settingsPanel.tvUpdateStatus.text = "当前版本 ${currentVersionName()} · 点击检查 GitHub 最新版本"
+        b.settingsPanel.btnCheckUpdate.setOnClickListener { checkForUpdates(manual = true) }
         setupLanguageSettings()
         setupThemeSettings()
         setupCursorSettings()
         setupScrollSettings()
         setupAuthorSection()
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // GitHub updates
+    // ---------------------------------------------------------------------------------------------
+
+    private fun currentVersionName(): String = UpdateChecker.normalizeVersion(BuildConfig.VERSION_NAME)
+
+    private fun checkForUpdates(manual: Boolean) {
+        if (updateCheckRunning) {
+            if (manual) UiKit.toast(this, "正在检查更新…")
+            return
+        }
+        updateCheckRunning = true
+        if (manual) b.settingsPanel.tvUpdateStatus.text = "正在检查 GitHub 最新版本…"
+        Thread({
+            val result = runCatching { UpdateClient.fetchLatest() }
+            mainHandler.post {
+                updateCheckRunning = false
+                if (isFinishing || isDestroyed) return@post
+                val info = result.getOrNull()
+                if (info == null) {
+                    Log.w("YunxiUpdate", "check failed manual=$manual: ${result.exceptionOrNull()?.message}")
+                    if (manual) {
+                        b.settingsPanel.tvUpdateStatus.text = "检查失败 · 请检查网络后重试"
+                        UiKit.toast(this, "检查更新失败，请检查网络后重试", Toast.LENGTH_LONG)
+                    }
+                    return@post
+                }
+                val current = currentVersionName()
+                val newer = UpdateChecker.isNewer(info.tagName, current)
+                Log.i("YunxiUpdate", "manual=$manual current=$current latest=${info.tagName} newer=$newer")
+                if (newer) {
+                    b.settingsPanel.tvUpdateStatus.text = "发现新版本 ${info.versionName} · 点击查看"
+                    if (manual || !updatePromptShown) {
+                        updatePromptShown = true
+                        showUpdateAvailableDialog(info)
+                    }
+                } else {
+                    b.settingsPanel.tvUpdateStatus.text = "已是最新版本（$current）"
+                    if (manual) UiKit.toast(this, "当前已是最新版本 $current")
+                }
+            }
+        }, "YunxiUpdateCheck").apply { isDaemon = true }.start()
+    }
+
+    private fun showUpdateAvailableDialog(info: AvailableUpdate) {
+        if (isFinishing || isDestroyed) return
+        val current = currentVersionName()
+        Dialogs.confirm(
+            this,
+            "发现新版本 ${info.versionName}",
+            "当前版本：$current\n最新版本：${info.versionName}\n\n是否从 GitHub 下载并安装新版本？\n下载完成后会打开系统安装器，确认安装即可完成更新。",
+            positiveText = "下载并更新"
+        ) {
+            startUpdateDownload(info)
+        }
+    }
+
+    private fun startUpdateDownload(info: AvailableUpdate) {
+        if (updateDownloadThread?.isAlive == true) {
+            UiKit.toast(this, "正在下载更新…")
+            return
+        }
+        val dir = File(cacheDir, "updates")
+        dir.mkdirs()
+        dir.listFiles()?.forEach { it.delete() }
+        val destination = File(dir, "YunxiTV-update-${info.versionName}.apk")
+        val db = DialogUpdateProgressBinding.inflate(layoutInflater)
+        val dialog = Dialogs.createWrapped(this, db.root, 430)
+        db.progressUpdateDownload.max = 100
+        db.progressUpdateDownload.progress = 0
+        updateDownloadGeneration++
+        val generation = updateDownloadGeneration
+        updateDownloadCancelled = false
+        updateDownloadDialog = dialog
+        db.btnUpdateDownloadCancel.setOnClickListener { cancelUpdateDownload() }
+        dialog.setOnCancelListener { cancelUpdateDownload() }
+        dialog.show()
+        val downloadWorker = Thread({
+            try {
+                val file = UpdateClient.downloadApk(info.apkUrl, destination, { downloaded, total ->
+                    mainHandler.post {
+                        if (generation != updateDownloadGeneration || !dialog.isShowing) return@post
+                        if (total > 0) {
+                            val percent = ((downloaded * 100) / total).toInt().coerceIn(0, 100)
+                            db.progressUpdateDownload.progress = percent
+                            db.tvUpdateDownloadStatus.text =
+                                "正在下载更新 $percent% · ${formatUpdateSize(downloaded)} / ${formatUpdateSize(total)}"
+                        } else {
+                            db.tvUpdateDownloadStatus.text = "正在下载更新 · ${formatUpdateSize(downloaded)}"
+                        }
+                    }
+                }, { updateDownloadCancelled || generation != updateDownloadGeneration })
+                mainHandler.post {
+                    if (generation != updateDownloadGeneration) return@post
+                    updateDownloadThread = null
+                    if (dialog.isShowing) dialog.dismiss()
+                    updateDownloadDialog = null
+                    if (isFinishing || isDestroyed) return@post
+                    Log.i("YunxiUpdate", "download complete: ${file.length()} bytes")
+                    installDownloadedApk(file)
+                }
+            } catch (t: Throwable) {
+                mainHandler.post {
+                    if (generation != updateDownloadGeneration) return@post
+                    updateDownloadThread = null
+                    if (dialog.isShowing) dialog.dismiss()
+                    updateDownloadDialog = null
+                    if (isFinishing || isDestroyed) return@post
+                    if (updateDownloadCancelled) {
+                        UiKit.toast(this, "已取消更新下载")
+                    } else {
+                        Log.w("YunxiUpdate", "download failed", t)
+                        UiKit.toast(this, "下载更新失败：${updateDownloadErrorText(t)}", Toast.LENGTH_LONG)
+                    }
+                }
+            }
+        }, "YunxiUpdateDownload").apply { isDaemon = true }
+        updateDownloadThread = downloadWorker
+        downloadWorker.start()
+    }
+
+    private fun cancelUpdateDownload() {
+        if (updateDownloadDialog == null && updateDownloadThread == null) return
+        updateDownloadCancelled = true
+        updateDownloadGeneration++
+        updateDownloadThread = null
+        updateDownloadDialog?.takeIf { it.isShowing }?.dismiss()
+        updateDownloadDialog = null
+        UiKit.toast(this, "已取消更新下载")
+    }
+
+    private fun updateDownloadErrorText(t: Throwable): String = when (t) {
+        is java.net.SocketTimeoutException -> "连接超时，请检查网络后重试"
+        is java.net.UnknownHostException -> "无法连接 GitHub，请检查网络"
+        else -> t.message?.takeIf { it.isNotBlank() } ?: "未知错误"
+    }
+
+    private fun formatUpdateSize(bytes: Long): String =
+        String.format(Locale.US, "%.1f MB", bytes / 1048576.0)
+
+    private fun installDownloadedApk(file: File) {
+        if (!file.exists() || file.length() < 100_000) {
+            UiKit.toast(this, "更新安装包不存在或已损坏", Toast.LENGTH_LONG)
+            return
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
+            pendingInstallApkPath = file.absolutePath
+            UiKit.toast(this, "请允许云汐电视安装未知应用，授权后会自动继续", Toast.LENGTH_LONG)
+            val opened = try {
+                startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
+                true
+            } catch (_: Throwable) {
+                try {
+                    startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS))
+                    true
+                } catch (_: Throwable) {
+                    false
+                }
+            }
+            if (!opened) {
+                pendingInstallApkPath = null
+                UiKit.toast(this, "无法打开安装权限设置，请手动允许安装未知应用后重试", Toast.LENGTH_LONG)
+            }
+            return
+        }
+        try {
+            val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
+            val intent = Intent(Intent.ACTION_VIEW)
+                .setDataAndType(uri, "application/vnd.android.package-archive")
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+            intent.clipData = ClipData.newRawUri("YunxiTV update", uri)
+            startActivity(intent)
+        } catch (t: Throwable) {
+            Log.w("YunxiUpdate", "install intent failed", t)
+            UiKit.toast(this, "无法打开系统安装器：${t.message ?: "未知错误"}", Toast.LENGTH_LONG)
+        }
+    }
+
+    private fun resumePendingUpdateInstallIfAllowed() {
+        val path = pendingInstallApkPath ?: return
+        pendingInstallApkPath = null
+        val file = File(path)
+        if (!file.exists()) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
+            UiKit.toast(this, "未授予安装未知应用的权限，更新已取消")
+            return
+        }
+        installDownloadedApk(file)
     }
 
     private fun setupCursorSettings() {
